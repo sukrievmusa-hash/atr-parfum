@@ -333,4 +333,29 @@ renderStatic();renderChips();renderCatalog();renderWhen();badge();
 T.after&&T.after({P,FAM,bottle,BY});
 }
 </script>
-<a href="./" style="position:fixed;top:calc(2px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:99;font:11px/1 sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:0 0 10px 10px;text-decoration:none">← все варианты</a></body></html>
+<style>
+#vsb{position:fixed;left:0;top:42%;z-index:90;width:30px;height:140px;padding:0;border:0;border-radius:0 12px 12px 0;background:#c9a45c;color:#14110c;font:700 12px/1 system-ui,sans-serif;letter-spacing:.12em;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45);display:grid;place-items:center}
+#vsb span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+#vso{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);display:none}
+#vso.on{display:block}
+#vsp{position:absolute;left:0;top:0;bottom:0;width:min(88vw,340px);background:#14110c;color:#f0e9db;padding:calc(14px + env(safe-area-inset-top)) 14px 20px;overflow-y:auto;font-family:system-ui,sans-serif;box-shadow:12px 0 40px rgba(0,0,0,.5)}
+#vsp h2{font:500 26px/1.1 Georgia,serif;margin:6px 0 4px}
+#vsp p{margin:0 0 14px;color:#a89f8c;font-size:13px}
+#vsp a{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:8px;border-radius:12px;text-decoration:none;color:inherit;min-height:64px;border:1px solid transparent}
+#vsp a.cur{border-color:#c9a45c;background:rgba(201,164,92,.12)}
+#vsp img,#vsp .t{width:52px;height:90px;object-fit:cover;border-radius:8px;background:#222;display:grid;place-items:center;font-size:11px;color:#a89f8c;text-align:center}
+#vsp b{display:block;font:500 20px/1.1 Georgia,serif}
+#vsp small{color:#a89f8c;font-size:12px}
+#vsx{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer}
+</style>
+<button id="vsb" type="button" aria-label="Все варианты дизайна"><span>‹ ВАРИАНТЫ</span></button>
+<div id="vso"><nav id="vsp"><button id="vsx" type="button" aria-label="Закрыть">✕</button><h2>Варианты</h2><p>Нажмите, чтобы переключиться.</p>
+<a href="../"><span class="t">Сайт</span><span><b>Основной</b><small>Как у покупателей</small></span></a>
+<a href="noch.html"><img src="img/th-noch.jpg" alt=""><span><b>Ночь</b><small>Чёрное золото</small></span></a>
+<a href="plenka.html"><img src="img/th-plenka.jpg" alt=""><span><b>Плёнка</b><small>Экран на аромат</small></span></a>
+<a href="chisto.html"><img src="img/th-chisto.jpg" alt=""><span><b>Чисто</b><small>Светлое, как приложение</small></span></a>
+<a href="siyanie.html"><img src="img/th-siyanie.jpg" alt=""><span><b>Сияние</b><small>Стекло и свечение</small></span></a>
+<a href="vostok.html"><img src="img/th-vostok.jpg" alt=""><span><b>Восток</b><small>Арки и орнамент</small></span></a>
+<a href="./"><span class="t">Все</span><span><b>Обзор</b><small>Страница со всеми</small></span></a></nav></div>
+<script>{const o=document.getElementById('vso'),f=location.pathname.split('/').pop();document.getElementById('vsb').onclick=()=>o.classList.add('on');document.getElementById('vsx').onclick=()=>o.classList.remove('on');o.onclick=e=>{if(e.target===o)o.classList.remove('on')};document.querySelectorAll('#vsp a').forEach(a=>{if(f&&a.getAttribute('href')===f)a.classList.add('cur')})}</script>
+</body></html>
