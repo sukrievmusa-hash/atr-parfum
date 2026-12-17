@@ -192,7 +192,7 @@ function openGift(){
   <label>Название</label><input type="text" id="g-title" value="${esc(w.title)}">
   <label>Подпись над названием</label><input type="text" id="g-sub" value="${esc(w.sub)}">
   <label>Описание</label><textarea id="g-text">${esc(w.text)}</textarea>
-  <label>Текст кнопки</label><input type="text" id="g-btn" value="${esc(D.texts.gift_btn||"Собрать набор")}">
+  <label>Текст кнопки</label><input type="text" id="g-btn" value="${esc(D.texts.gift_btn||"Выбрать три аромата")}">
   <div class="ed-row"><div style="flex:1"><label>Цена набора, ₸</label><input type="number" inputmode="numeric" id="g-price" value="${w.price}"></div><div style="flex:1"><label>Флаконов в наборе</label><input type="number" inputmode="numeric" id="g-count" value="${w.count}"></div><div style="flex:1"><label>Объём каждого, мл</label><input type="number" inputmode="numeric" id="g-ml" value="${w.ml}"></div></div>
   <label>Фото набора</label><div class="ed-ph">${w.photos.slice(0,1).map(k=>`<div class="p"><img src="${esc(imgSrc(k))}" alt=""></div>`).join("")}<label class="add" style="margin:0"><input type="file" accept="image/*" id="g-file" hidden>Заменить фото</label></div>
   <p class="ed-st" id="shst"></p>
@@ -200,7 +200,7 @@ function openGift(){
   const bind=b=>{
     b.onclick=e=>{const t=e.target.closest("button");if(!t)return;
       if(t.id==="g-x")closeSheet();
-      else if(t.id==="g-ok"){read();if(!w.title.trim()||!w.photos.length){$("#shst").className="ed-st err";$("#shst").textContent="Нужны название и фото.";return}const btn=w.btn;delete w.btn;Object.assign(S,w);if(btn&&btn!=="Собрать набор")D.texts.gift_btn=btn;else delete D.texts.gift_btn;persist();closer&&closer();reload()}};
+      else if(t.id==="g-ok"){read();if(!w.title.trim()||!w.photos.length){$("#shst").className="ed-st err";$("#shst").textContent="Нужны название и фото.";return}const btn=w.btn;delete w.btn;Object.assign(S,w);if(btn&&btn!=="Выбрать три аромата")D.texts.gift_btn=btn;else delete D.texts.gift_btn;persist();closer&&closer();reload()}};
     const f=b.querySelector("#g-file");
     if(f)f.onchange=async()=>{read();const s=$("#shst");try{s.className="ed-st";s.textContent="Загружаю фото…";w.photos=[await upload(f.files[0])]}catch(er){s.className="ed-st err";s.textContent=er.message;return}rerender(view(),bind)};
   };
