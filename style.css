@@ -188,3 +188,6 @@ dialog>div{display:grid;gap:18px}
  .stop{align-items:flex-end;padding-bottom:84px}.stop.first{min-height:calc(100svh - 166px)}.stop .in,.lead .in{margin-block:0}.stop.first{align-items:flex-end;padding-bottom:22px}.stop.first .in{padding-top:0;gap:10px}.say{width:100%;gap:12px}.stop p{font-size:16px}
  .lead{min-height:54vh;align-items:flex-end;padding-bottom:18px}.lead h1,.lead p{max-width:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.noscene .dim #bgimg,.noscene .cat #bgimg{opacity:1}
+.noscene #bg:after{opacity:0}
+.noscene #bg:before{content:"";position:absolute;inset:0;z-index:1;background:#050505b8}

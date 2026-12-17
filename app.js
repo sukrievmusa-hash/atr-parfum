@@ -145,7 +145,7 @@
     if (!on) { cv.remove(); return { scroll() {}, route() {} } }
     const ok = i => im[i]?.complete && im[i].naturalWidth;
     const near = i => { for (let d = 0; d < N; d++) { if (ok(i - d)) return i - d; if (ok(i + d)) return i + d } return -1 };
-    const get = i => im[i] ? Promise.resolve() : new Promise(r => { const x = im[i] = new Image; x.onload = () => { if (Math.abs(i - cur) < S) draw(); r() }; x.onerror = r; x.src = fill(SC.url, { set, n: String(i).padStart(3, "0") }) });
+    const get = i => im[i] ? Promise.resolve() : new Promise(r => { const x = im[i] = new Image; x.onload = () => { if (Math.abs(i - cur) < S) draw(); r() }; x.onerror = () => { if (i === 0) document.documentElement.classList.add("noscene"); r() }; x.src = fill(SC.url, { set, n: String(i).padStart(3, "0") }) });
     async function load() {
       const me = set; await get(Math.round(to / S) * S);
       await Promise.all([...Array(Math.ceil(N / S)).keys()].map(k => get(k * S)));
@@ -183,6 +183,14 @@
     bgimg.style.transform = `scale(${1.06 + k * .08})`;
   }
   addEventListener("scroll", bgScroll, { passive: true });
+
+  // если внешние картинки (фото, логотип, кадры сцены) не загрузились, показываем запасной вид, а не пустые плитки
+  document.addEventListener("error", e => {
+    const im = e.target; if (!im || im.tagName !== "IMG" || im.id === "bgimg" || im.dataset.fb) return;
+    im.dataset.fb = 1;
+    if (im.closest(".logo,.flogo")) { im.outerHTML = `<b class="wm">${esc(C.brand.name)}</b>${C.brand.sub ? `<small class="wm2">${esc(C.brand.sub)}</small>` : ""}`; return }
+    if (im.closest(".pic")) { const w = im.closest("figure") || im; w.outerHTML = bottle(null, "bt"); }
+  }, true);
 
   let last = null;
   function render(keep) {
