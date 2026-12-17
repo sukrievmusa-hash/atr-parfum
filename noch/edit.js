@@ -25,7 +25,7 @@ body.ed main{padding-top:30px}
 .eb.sm{min-height:36px;padding:0 12px;font-size:14px}
 .eb:disabled{opacity:.5}
 .eb.grow{flex:1}
-body.ed [data-t],body.ed .inf,body.ed .card,body.ed .qb,body.ed .when .mini,body.ed #info,body.ed [data-wa]{outline:1px dashed rgba(212,173,98,.6);outline-offset:3px;cursor:pointer}
+body.ed #gift,body.ed [data-t],body.ed .inf,body.ed .card,body.ed .qb,body.ed .when .mini,body.ed #info,body.ed [data-wa]{outline:1px dashed rgba(212,173,98,.6);outline-offset:3px;cursor:pointer}
 body.ed .ed-off{opacity:.4}
 body.ed .ed-off::before{content:"скрыт";position:absolute;z-index:3;left:6px;top:6px;background:#e0645c;color:#fff;font:600 12px system-ui,sans-serif;padding:2px 8px;border-radius:6px}
 body.ed .card{position:relative}
@@ -158,22 +158,48 @@ function openPrices(){
 // --- магазин и контакты ---
 function openShop(){
   const s=D.shop,info=D.info.map(x=>({...x}));
-  const read=()=>{const b=body();if(!b.querySelector("#s-phone"))return;s.phone=b.querySelector("#s-phone").value;s.addr=b.querySelector("#s-addr").value;s.ig=b.querySelector("#s-ig").value;$$("#edov [data-ih]").forEach(i=>info[+i.dataset.ih].h=i.value);$$("#edov [data-ip]").forEach(i=>info[+i.dataset.ip].p=i.value)};
+  const read=()=>{const b=body();if(!b.querySelector("#s-phone"))return;s.phone=b.querySelector("#s-phone").value;s.addr=b.querySelector("#s-addr").value;s.ig=b.querySelector("#s-ig").value;s.kaspi=b.querySelector("#s-kaspi").value.trim();s.promo=b.querySelector("#s-promo").checked;$$("#edov [data-ih]").forEach(i=>info[+i.dataset.ih].h=i.value);$$("#edov [data-ip]").forEach(i=>info[+i.dataset.ip].p=i.value)};
   const view=()=>`<h3>Контакты магазина</h3>
   <label>Телефон (он же WhatsApp для заказов)</label><input type="tel" id="s-phone" value="${esc(s.phone)}">
   <label>Адрес</label><input type="text" id="s-addr" value="${esc(s.addr)}">
   <label>Instagram (ссылка на страницу)</label><input type="text" id="s-ig" value="${esc(s.ig||"")}" placeholder="https://www.instagram.com/имя/" autocapitalize="off">
+  <label>Номер Kaspi Gold для оплаты (показывается в корзине, пусто = не показывать)</label><input type="tel" id="s-kaspi" value="${esc(s.kaspi||"")}">
+  <label style="display:flex;gap:10px;align-items:center;color:#f4efe6;font-size:16px;margin-top:16px"><input type="checkbox" id="s-promo" ${s.promo?"checked":""} style="width:24px;height:24px"> Акция 2+1 включена (из трёх флаконов одного объёма один бесплатно)</label>
   <h4>Блоки текста в «Контактах»</h4>
   ${info.map((x,i)=>`<div class="ed-blk"><label style="margin-top:0">Заголовок</label><input type="text" data-ih="${i}" value="${esc(x.h)}"><label>Текст</label><textarea data-ip="${i}">${esc(x.p)}</textarea><button class="eb red sm" data-idel="${i}" style="margin-top:10px">Удалить блок</button></div>`).join("")}
   <button class="eb sec sm" id="s-add" style="margin-top:10px">+ Добавить блок</button>
   <div class="ed-row" style="margin-top:16px"><button class="eb grow" id="s-ok">Готово</button><button class="eb sec" id="s-x">Отмена</button></div>`;
   // работаем с копией, чтобы «Отмена» ничего не меняла
-  const backup=JSON.stringify({phone:s.phone,addr:s.addr,ig:s.ig});
+  const backup=JSON.stringify({phone:s.phone,addr:s.addr,ig:s.ig,kaspi:s.kaspi,promo:s.promo});
   const bind=b=>{b.onclick=e=>{const t=e.target.closest("button");if(!t)return;
-    if(t.id==="s-x"){const o=JSON.parse(backup);s.phone=o.phone;s.addr=o.addr;s.ig=o.ig;closeSheet()}
+    if(t.id==="s-x"){const o=JSON.parse(backup);s.phone=o.phone;s.addr=o.addr;s.ig=o.ig;s.kaspi=o.kaspi;s.promo=o.promo;closeSheet()}
     else if(t.id==="s-add"){read();info.push({h:"Новый блок",p:""});rerender(view(),bind)}
     else if(t.dataset.idel!==undefined){read();info.splice(+t.dataset.idel,1);rerender(view(),bind)}
     else if(t.id==="s-ok"){read();s.wa=String(s.phone||"").replace(/\D/g,"").replace(/^8/,"7");const m=String(s.ig||"").match(/instagram\.com\/([^/?#]+)/i);s.igName=m?m[1]:"";D.info=info;persist();closer&&closer();reload()}}};
+  sheet(view(),bind);
+}
+
+// --- подарочный набор ---
+function openGift(){
+  const S=D.set=D.set||{on:true,title:"Подарочный набор",sub:"Три аромата, один стиль",text:"",ml:10,count:3,price:24000,photos:[]};
+  const w={...S,photos:[...S.photos]};
+  const read=()=>{const b=body();if(!b.querySelector("#g-title"))return;w.title=b.querySelector("#g-title").value;w.sub=b.querySelector("#g-sub").value;w.text=b.querySelector("#g-text").value;w.price=+b.querySelector("#g-price").value||0;w.ml=+b.querySelector("#g-ml").value||10;w.count=Math.max(1,Math.min(6,+b.querySelector("#g-count").value||3));w.on=b.querySelector("#g-on").checked};
+  const view=()=>`<h3>Подарочный набор</h3>
+  <label style="display:flex;gap:10px;align-items:center;color:#f4efe6;font-size:16px"><input type="checkbox" id="g-on" ${w.on!==false?"checked":""} style="width:24px;height:24px"> Показывать набор на сайте</label>
+  <label>Название</label><input type="text" id="g-title" value="${esc(w.title)}">
+  <label>Подпись над названием</label><input type="text" id="g-sub" value="${esc(w.sub)}">
+  <label>Описание</label><textarea id="g-text">${esc(w.text)}</textarea>
+  <div class="ed-row"><div style="flex:1"><label>Цена набора, ₸</label><input type="number" inputmode="numeric" id="g-price" value="${w.price}"></div><div style="flex:1"><label>Флаконов в наборе</label><input type="number" inputmode="numeric" id="g-count" value="${w.count}"></div><div style="flex:1"><label>Объём каждого, мл</label><input type="number" inputmode="numeric" id="g-ml" value="${w.ml}"></div></div>
+  <label>Фото набора</label><div class="ed-ph">${w.photos.slice(0,1).map(k=>`<div class="p"><img src="${esc(imgSrc(k))}" alt=""></div>`).join("")}<label class="add" style="margin:0"><input type="file" accept="image/*" id="g-file" hidden>Заменить фото</label></div>
+  <p class="ed-st" id="shst"></p>
+  <div class="ed-row" style="margin-top:16px"><button class="eb grow" id="g-ok">Готово</button><button class="eb sec" id="g-x">Отмена</button></div>`;
+  const bind=b=>{
+    b.onclick=e=>{const t=e.target.closest("button");if(!t)return;
+      if(t.id==="g-x")closeSheet();
+      else if(t.id==="g-ok"){read();if(!w.title.trim()||!w.photos.length){$("#shst").className="ed-st err";$("#shst").textContent="Нужны название и фото.";return}Object.assign(S,w);persist();closer&&closer();reload()}};
+    const f=b.querySelector("#g-file");
+    if(f)f.onchange=async()=>{read();const s=$("#shst");try{s.className="ed-st";s.textContent="Загружаю фото…";w.photos=[await upload(f.files[0])]}catch(er){s.className="ed-st err";s.textContent=er.message;return}rerender(view(),bind)};
+  };
   sheet(view(),bind);
 }
 
@@ -232,6 +258,8 @@ function openHelp(){
   <li><b>Скрыть или показать аромат</b>: кнопка-глаз на фото карточки. Скрытый аромат клиенты не видят, например когда он закончился.</li>
   <li><b>Новый аромат</b>: кнопка «+ Аромат» внизу. Нужны название и хотя бы одно фото.</li>
   <li><b>Удалить аромат</b>: нажмите на карточку, затем «Удалить аромат».</li>
+  <li><b>Подарочный набор</b>: нажмите на блок набора. Там цена, описание, фото и состав, можно выключить.</li>
+  <li><b>Акция 2+1</b>: включается в «Контактах» (нажмите на блок контактов внизу).</li>
   <li><b>Цены</b>: нажмите на любую кнопку с ценой на карточке. Цены общие для всех ароматов.</li>
   <li><b>Телефон, адрес, Instagram</b>: нажмите на блок «Контакты» внизу страницы.</li>
   <li><b>Заголовки и подписи</b>: нажмите на сам текст.</li></ul>
@@ -261,6 +289,7 @@ document.addEventListener("click",e=>{
   const eye=t.closest("[data-eye]");
   if(eye){stop();const id=eye.dataset.eye,i=D.hidden.indexOf(id);i<0?D.hidden.push(id):D.hidden.splice(i,1);persist();decorate();return}
   if(t.closest("[data-qadd]")){stop();openPrices();return}
+  if(t.closest("#gift")){stop();openGift();return}
   const c=t.closest("[data-p]");if(c){stop();openProduct(c.dataset.p);return}
   const tx=t.closest("[data-t]");if(tx){stop();openText(tx.dataset.t,tx);return}
   if(t.closest("#info,[data-wa],.phone,.fine")){stop();openShop();return}
