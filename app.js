@@ -152,19 +152,97 @@
       if (still) return;
       for (const st of [7, 2, 1]) for (let i = 0; i < N; i += st * 4) { if (me !== set) return; await Promise.all([0, 1, 2, 3].map(k => i + k * st).filter(x => x < N).map(get)) }
     }
+
+    // ---- собственная анимация: стеклянные флаконы проезжают мимо камеры, цвет меняется по группам запаха. Нужна только эта страница, без чужих файлов.
+    const own = SC.mode !== "seq", fcol = k => k === 0 ? "#d3a353" : (FAM[FKEYS[k - 1]]?.color || "#d3a353");
+    const hex = c => { const n = parseInt(c.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255] };
+    const rgba = (c, a, m = 1) => { const [r, g, b] = hex(c); return `rgba(${Math.round(r * m)},${Math.round(g * m)},${Math.round(b * m)},${a})` };
+    const LAY = [[-.42, 1, .8, "rect"], [-.1, 1.25, 1.1, "round"], [.2, .95, 1.5, "sphere"], [.5, 1.05, .9, "slim"]];
+    const dust = Array.from({ length: 46 }, (_, i) => ({ x: (i * 37 % 100) / 100, y: (i * 61 % 100) / 100, s: .4 + (i % 5) * .35, v: .2 + (i % 7) * .08 }));
+    function glassBottle(g, x, y, w, h, shape, col, t, lab) {
+      // y — линия пола, x — центр, w/h — ширина и высота корпуса
+      const tint = (a, m) => rgba(col, a, m), lw = w * .5;
+      const body = (bx, by, bw, bh, r) => { g.beginPath(); g.roundRect(bx, by, bw, bh, r); };
+      const bt = shape === "sphere" ? h * .78 : h;
+      // корпус
+      const gr = g.createLinearGradient(x - lw, 0, x + lw, 0);
+      gr.addColorStop(0, "#030303"); gr.addColorStop(.12, tint(.9, .35)); gr.addColorStop(.38, tint(.95, 1.05)); gr.addColorStop(.7, tint(.95, .62)); gr.addColorStop(.92, tint(.9, .25)); gr.addColorStop(1, "#020202");
+      g.fillStyle = gr; body(x - lw, y - bt, w, bt, shape === "round" ? w * .16 : shape === "slim" ? w * .12 : w * .08); g.fill();
+      // жидкость и тёмный верх
+      const vg = g.createLinearGradient(0, y - bt, 0, y); vg.addColorStop(0, "rgba(0,0,0,.55)"); vg.addColorStop(.3, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.35)");
+      g.fillStyle = vg; body(x - lw, y - bt, w, bt, w * .08); g.fill();
+      // блик
+      const hl = g.createLinearGradient(0, y - bt, 0, y); hl.addColorStop(0, "rgba(255,255,255,.55)"); hl.addColorStop(1, "rgba(255,255,255,.05)");
+      g.fillStyle = hl; g.fillRect(x - lw + w * .14, y - bt + h * .05, w * .07, bt * .82);
+      g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(x + lw - w * .2, y - bt + h * .08, w * .035, bt * .7);
+      // основание
+      g.fillStyle = "rgba(255,255,255,.55)"; g.fillRect(x - lw, y - h * .035, w, h * .035);
+      // этикетка
+      if (shape === "slim" || shape === "round") {
+        g.fillStyle = "rgba(8,8,8,.92)"; g.fillRect(x - lw, y - bt * .52, w, bt * .3);
+        g.fillStyle = "#c9a45c"; g.textAlign = "center"; g.font = `${w * .34}px Prata, serif`; g.fillText(lab, x, y - bt * .3);
+      }
+      // горлышко, золотой воротник и крышка
+      const nw = w * (shape === "sphere" ? .3 : shape === "slim" ? .86 : .42), top = y - bt;
+      g.fillStyle = tint(.8, .5); g.fillRect(x - nw / 2, top - h * .05, nw, h * .06);
+      const gold = g.createLinearGradient(x - nw / 2, 0, x + nw / 2, 0); gold.addColorStop(0, "#6b4c1b"); gold.addColorStop(.4, "#f3d48a"); gold.addColorStop(1, "#7a5a22");
+      g.fillStyle = gold; g.fillRect(x - nw / 2, top - h * .075, nw, h * .035);
+      if (shape === "sphere") {
+        const r = w * .27, cx = x, cy = top - h * .075 - r, sg = g.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r);
+        sg.addColorStop(0, "#fff0c0"); sg.addColorStop(.35, "#d9a94e"); sg.addColorStop(1, "#4a3210");
+        g.fillStyle = sg; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+      } else {
+        const ch = h * (shape === "round" ? .34 : shape === "slim" ? .24 : .2), cw = nw * (shape === "rect" ? 1.35 : 1.04);
+        const cg = g.createLinearGradient(x - cw / 2, 0, x + cw / 2, 0); cg.addColorStop(0, "#050505"); cg.addColorStop(.3, "#2c2c2c"); cg.addColorStop(.55, "#0b0b0b"); cg.addColorStop(1, "#000");
+        g.fillStyle = cg; body(x - cw / 2, top - h * .075 - ch, cw, ch, 3); g.fill();
+        g.fillStyle = "rgba(255,255,255,.22)"; g.fillRect(x - cw / 2 + cw * .12, top - h * .075 - ch + 3, cw * .08, ch - 6);
+      }
+    }
+    function drawOwn(ts) {
+      const w = cv.width, h = cv.height, g = g2, k0 = cur / S, mob = w / h < .9, t = ts / 1000;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, w, h);
+      const floor = h * (mob ? .5 : .72), unit = Math.min(w * (mob ? .34 : .17), h * .2);
+      // пол
+      const fg = g.createLinearGradient(0, floor, 0, h); fg.addColorStop(0, rgba(fcol(Math.round(k0)), .22)); fg.addColorStop(.4, "rgba(0,0,0,.9)"); fg.addColorStop(1, "#000");
+      // свет за флаконами
+      const lx = w * (mob ? .5 : .7), halo = g.createRadialGradient(lx, floor - unit * 1.5, 0, lx, floor - unit * 1.5, Math.max(w, h) * .55);
+      const ci = Math.floor(k0), cf = k0 - ci, c1 = fcol(Math.min(7, ci)), c2 = fcol(Math.min(7, ci + 1));
+      halo.addColorStop(0, rgba(c1, .26 * (1 - cf))); halo.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = halo; g.fillRect(0, 0, w, h);
+      const h2 = g.createRadialGradient(lx, floor - unit * 1.5, 0, lx, floor - unit * 1.5, Math.max(w, h) * .55); h2.addColorStop(0, rgba(c2, .26 * cf)); h2.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = h2; g.fillRect(0, 0, w, h);
+      for (let k = Math.max(0, Math.floor(k0) - 1); k <= Math.min(7, Math.ceil(k0) + 1); k++) {
+        const d = k - k0, col = fcol(k), cx0 = w * (mob ? .5 : .7) + d * w * .95, alpha = Math.max(0, 1 - Math.abs(d) * .85);
+        if (alpha <= 0) continue;
+        LAY.forEach(([off, sc, hh, sh], i) => {
+          const par = 1 + (i % 2 ? .18 : -.12), bob = Math.sin(t * .7 + k * 1.7 + i) * unit * .025, rot = Math.sin(t * .4 + i + k) * .012;
+          const bw = unit * .95 * sc, bh = unit * 1.9 * hh, x = cx0 + off * unit * (mob ? 2.2 : 3.2) + d * w * .18 * (par - 1) * 3, y = floor - (i % 2 ? unit * .05 : 0) + bob * .3;
+          // отражение
+          g.save(); g.globalAlpha = alpha * .22; g.translate(x, y); g.scale(1, -.62); g.translate(-x, -y); glassBottle(g, x, y, bw, bh, sh, col, t, C.brand.name); g.restore();
+          g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(rot); g.translate(-x, -y); glassBottle(g, x, y, bw, bh, sh, col, t, C.brand.name); g.restore();
+        });
+      }
+      // затемнение пола поверх отражений
+      g.globalAlpha = 1; g.fillStyle = fg; g.fillRect(0, floor + 2, w, h - floor);
+      const fl = g.createLinearGradient(0, floor - 2, 0, floor + 4); fl.addColorStop(0, "rgba(255,255,255,0)"); fl.addColorStop(.5, "rgba(255,255,255,.14)"); fl.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = fl; g.fillRect(0, floor - 2, w, 6);
+      // золотая пыль
+      dust.forEach(p => { const px = ((p.x + t * .006 * p.v - k0 * .04) % 1 + 1) % 1 * w, py = ((p.y - t * .01 * p.v) % 1 + 1) % 1 * h; g.fillStyle = `rgba(243,212,138,${.1 + p.s * .1})`; g.beginPath(); g.arc(px, py, p.s * (w / 700 + 1), 0, 7); g.fill() });
+    }
+    let g2 = null, last = 0;
+    if (own) { g2 = g; const loop = ts => { if (ts - last > 28 || still) { last = ts; drawOwn(ts) } if (!still) requestAnimationFrame(loop) }; requestAnimationFrame(loop); if (still) addEventListener("scroll", () => drawOwn(performance.now()), { passive: true }) }
     function paint(i, a) { const x = im[i], s = Math.max(cv.width / x.naturalWidth, cv.height / x.naturalHeight), w = x.naturalWidth * s, h = x.naturalHeight * s; g.globalAlpha = a; g.drawImage(x, (cv.width - w) * (set === "d" ? .72 : .5), (cv.height - h) * .5, w, h) }
     function draw() {
       const a = Math.floor(cur), f = cur - a, n = near(Math.round(cur));
       // на главной первый экран — ваш фон, дальше плавно появляются флаконы
       cv.style.opacity = mode === 0 && C.background ? Math.min(1, cur / (S * .7)) : "";
       $("#bg").style.setProperty("--s", set === "m" ? 1 : mode === 0 ? Math.min(1, cur / 10) : mode ? 1 : 0);
+      bgimg.style.opacity = own && mode === 0 ? 1 - Math.min(1, cur / (S * .7)) : "";
+      if (own) return;
       if (n < 0) return;
       g.globalAlpha = 1; g.clearRect(0, 0, cv.width, cv.height);
       if (f > .02 && ok(a) && ok(a + 1)) { paint(a, 1); paint(a + 1, f) } else paint(n, 1);
     }
     function tick(now) { const d = Math.min(50, now - t0); t0 = now; cur += (to - cur) * (1 - Math.exp(-d / 130)); if (Math.abs(to - cur) < .03) cur = to; draw(); raf = cur === to ? 0 : requestAnimationFrame(tick) }
     const go = x => { to = Math.max(0, Math.min(N - 1, x)); if (still) { cur = to; return draw() } if (!raf && to !== cur) { t0 = performance.now(); raf = requestAnimationFrame(tick) } };
-    function size() { const r = Math.min(devicePixelRatio || 1, 1.5); cv.width = innerWidth * r; cv.height = innerHeight * r; const s = innerWidth / innerHeight < .9 ? "m" : "d"; if (s !== set) { set = s; im = []; load() } draw() }
+    function size() { const r = Math.min(devicePixelRatio || 1, 1.5); cv.width = innerWidth * r; cv.height = innerHeight * r; const s = innerWidth / innerHeight < .9 ? "m" : "d"; if (s !== set) { set = s; im = []; if (!own) load() } draw() }
     function scroll() {
       if (mode !== 0) return;
       const c = innerHeight / 2, m = [...document.querySelectorAll(".stop")].map(e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2 });

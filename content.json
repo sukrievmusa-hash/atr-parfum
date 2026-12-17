@@ -1337,6 +1337,7 @@
  ],
  "scene": {
   "on": true,
+  "mode": "own",
   "url": "https://bey-perfumelxs.netlify.app/seq/{set}_{n}.webp",
   "frames": 99,
   "step": 14
