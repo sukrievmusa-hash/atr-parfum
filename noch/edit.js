@@ -29,6 +29,7 @@ body.ed #gift,body.ed [data-t],body.ed .inf,body.ed .card,body.ed .qb,body.ed .w
 body.ed .ed-off{opacity:.4}
 body.ed .ed-off::before{content:"скрыт";position:absolute;z-index:3;left:6px;top:6px;background:#e0645c;color:#fff;font:600 12px system-ui,sans-serif;padding:2px 8px;border-radius:6px}
 body.ed .card{position:relative}
+.ed-ctl{position:absolute;z-index:4;left:6px;bottom:6px;display:flex;gap:6px}.ed-ctl button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;font-size:18px;line-height:1;cursor:pointer}.ed-ctl button.on{background:#d4ad62;color:#140e04}
 .ed-eye{position:absolute;z-index:4;right:6px;top:6px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;font-size:20px;line-height:1;cursor:pointer}
 .ed-sh{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
 .ed-sh .in{background:#14120e;border:1px solid #2c2924;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
@@ -83,6 +84,7 @@ function decorate(){
     const id=el.dataset.p;el.classList.toggle("ed-off",D.hidden.includes(id));
     if(el.classList.contains("card")&&!el.querySelector(".ed-eye")){const b=document.createElement("button");b.className="ed-eye";b.dataset.eye=id;b.setAttribute("aria-label","Скрыть или показать");b.textContent=D.hidden.includes(id)?"🚫":"👁";el.querySelector(".art")?.appendChild(b);el.querySelector(".art")&&(el.querySelector(".art").style.position="relative")}
     else{const b=el.querySelector(".ed-eye");if(b)b.textContent=D.hidden.includes(id)?"🚫":"👁"}
+    if(el.classList.contains("card")){const art=el.querySelector(".art");if(art&&!art.querySelector(".ed-ctl")){const d=document.createElement("div");d.className="ed-ctl";d.innerHTML=`<button data-ctl="star" data-id="${id}" aria-label="Топ">☆</button><button data-ctl="up" data-id="${id}" aria-label="Выше">▲</button><button data-ctl="down" data-id="${id}" aria-label="Ниже">▼</button>`;art.appendChild(d)}const sb=el.querySelector('[data-ctl="star"]');if(sb){const on=(D.top||[]).includes(id);sb.textContent=on?"★":"☆";sb.classList.toggle("on",on)}}
   });
   $$("img").forEach(i=>{for(const k in LOCAL){if(i.getAttribute("src")&&i.getAttribute("src").endsWith("img/"+k)&&i.src!==LOCAL[k])i.src=LOCAL[k]}});
 }
@@ -106,8 +108,8 @@ function rerender(html,bind){const b=body();b.innerHTML=html;bind&&bind(b)}
 function openProduct(id){
   const isNew=!id;id=id||"p-"+Date.now().toString(36);
   const x=isNew?[id,"","",D.fam[0].id,[],[],""]:D.p.find(p=>p[0]===id);
-  const w={brand:x[1],name:x[2],fam:x[3],notes:(x[5]||[]).join(", "),desc:x[6]||"",ph:[...(D.ph[id]||[])],hidden:D.hidden.includes(id)};
-  const read=()=>{const b=body();if(!b.querySelector("#f-name"))return;w.name=b.querySelector("#f-name").value;w.brand=b.querySelector("#f-brand").value;w.fam=b.querySelector("#f-fam").value;w.notes=b.querySelector("#f-notes").value;w.desc=b.querySelector("#f-desc").value};
+  const w={brand:x[1],name:x[2],fam:x[3],notes:(x[5]||[]).join(", "),desc:x[6]||"",ph:[...(D.ph[id]||[])],hidden:D.hidden.includes(id),top:(D.top||[]).includes(id)};
+  const read=()=>{const b=body();if(!b.querySelector("#f-name"))return;w.name=b.querySelector("#f-name").value;w.brand=b.querySelector("#f-brand").value;w.fam=b.querySelector("#f-fam").value;w.notes=b.querySelector("#f-notes").value;w.desc=b.querySelector("#f-desc").value;w.top=b.querySelector("#f-top").checked};
   const view=()=>`<h3>${isNew?"Новый аромат":"Изменить аромат"}</h3>
   <label>Название</label><input type="text" id="f-name" value="${esc(w.name)}">
   <label>Бренд</label><input type="text" id="f-brand" value="${esc(w.brand)}">
@@ -116,6 +118,7 @@ function openProduct(id){
   <label>Ноты через запятую (3–4 слова)</label><input type="text" id="f-notes" value="${esc(w.notes)}" placeholder="ваниль, табак, амбра">
   <label>Фото</label><div class="ed-ph">${w.ph.map((k,i)=>`<div class="p"><img src="${esc(imgSrc(k))}" alt="" ${i?`data-main="${i}"`:""}><button data-phdel="${i}" aria-label="Убрать">✕</button>${i?"":"<i>главное</i>"}</div>`).join("")}<label class="add" style="margin:0"><input type="file" accept="image/*" id="f-file" multiple hidden>+ Фото</label></div>
   <p class="mut">Нажмите на второе или третье фото, чтобы сделать его главным.</p>
+  <label style="display:flex;gap:10px;align-items:center;color:#f4efe6;font-size:16px;margin-top:14px"><input type="checkbox" id="f-top" ${w.top?"checked":""} style="width:24px;height:24px"> ТОП: показывать первым в своём разделе</label>
   <p class="ed-st" id="shst"></p>
   <div class="ed-row" style="margin-top:14px"><button class="eb grow" id="f-ok">Готово</button><button class="eb sec" id="f-x">Отмена</button></div>
   <div class="ed-row" style="margin-top:10px"><button class="eb sec sm grow" id="f-vis">${w.hidden?"Показать на сайте":"Скрыть с сайта"}</button>${isNew?"":'<button class="eb red sm grow" id="f-del">Удалить аромат</button>'}</div>`;
@@ -131,6 +134,7 @@ function openProduct(id){
         if(!w.name.trim()||!w.ph.length){$("#shst").className="ed-st err";$("#shst").textContent="Впишите название и добавьте хотя бы одно фото.";return}
         const notes=w.notes.split(",").map(s=>s.trim()).filter(Boolean);
         if(isNew)D.p.unshift([id,w.brand.trim(),w.name.trim(),w.fam,[],notes,w.desc.trim()]);else{x[1]=w.brand.trim();x[2]=w.name.trim();x[3]=w.fam;x[5]=notes;x[6]=w.desc.trim()}
+        D.top=D.top||[];{const ti=D.top.indexOf(id);if(w.top&&ti<0)D.top.unshift(id);if(!w.top&&ti>=0)D.top.splice(ti,1)}
         D.ph[id]=w.ph;const hi=D.hidden.indexOf(id);if(w.hidden&&hi<0)D.hidden.push(id);if(!w.hidden&&hi>=0)D.hidden.splice(hi,1);
         persist();closer&&closer();reload(isNew)}
     };
@@ -213,8 +217,10 @@ function openGift(){
 function openFam(id){
   const f=D.fam.find(x=>x.id===id);if(!f)return;
   sheet(`<h3>Раздел «${esc(f.ru)}»</h3><label>Название раздела</label><input type="text" id="r-ru" value="${esc(f.ru)}"><label>Короткое название (на кнопке-фильтре)</label><input type="text" id="r-short" value="${esc(f.short_ru)}"><label>Описание (под названием раздела и на странице аромата)</label><textarea id="r-desc">${esc(f.desc_ru)}</textarea>
-  <div class="ed-row" style="margin-top:16px"><button class="eb grow" id="r-ok">Готово</button><button class="eb sec" id="r-x">Отмена</button></div>`,b=>{b.onclick=e=>{const t=e.target.closest("button");if(!t)return;
+  <div class="ed-row" style="margin-top:16px"><button class="eb grow" id="r-ok">Готово</button><button class="eb sec" id="r-x">Отмена</button></div>
+  <div class="ed-row" style="margin-top:10px"><button class="eb sec sm grow" id="r-up">▲ Раздел выше</button><button class="eb sec sm grow" id="r-down">▼ Раздел ниже</button></div>`,b=>{b.onclick=e=>{const t=e.target.closest("button");if(!t)return;
     if(t.id==="r-x")closeSheet();
+    else if(t.id==="r-up"||t.id==="r-down"){const i=D.fam.indexOf(f),j=i+(t.id==="r-up"?-1:1);if(j<0||j>=D.fam.length){t.textContent="Дальше некуда";return}[D.fam[i],D.fam[j]]=[D.fam[j],D.fam[i]];persist();closer&&closer();reload()}
     else if(t.id==="r-ok"){f.ru=$("#r-ru").value.trim()||f.ru;f.short_ru=$("#r-short").value.trim()||f.ru;f.desc_ru=$("#r-desc").value.trim();persist();closer&&closer();reload()}}});
 }
 // --- тексты ---
@@ -269,6 +275,7 @@ function openHelp(){
   <ol><li>Нажмите на то, что хотите поменять, и внесите правку в окне.</li><li>Нажмите «Готово». Правка появится на странице, но пока только у вас.</li><li>Внизу нажмите «Сохранить на сайт». Через 1–2 минуты обновите сайт, и клиенты увидят новое.</li></ol>
   <h4>Что где менять</h4><ul>
   <li><b>Аромат</b> (название, бренд, раздел, ноты, фото): нажмите на карточку.</li>
+  <li><b>Топ и порядок</b>: на карточке слева внизу кнопки: звёздочка (★ делает аромат «ТОП», он встаёт первым в своём разделе и получает метку), стрелки ▲ ▼ двигают аромат выше или ниже. Порядок разделов: нажмите на заголовок раздела, кнопки «Раздел выше / ниже».</li>
   <li><b>Скрыть или показать аромат</b>: кнопка-глаз на фото карточки. Скрытый аромат клиенты не видят, например когда он закончился.</li>
   <li><b>Новый аромат</b>: кнопка «+ Аромат» внизу. Нужны название и хотя бы одно фото.</li>
   <li><b>Удалить аромат</b>: нажмите на карточку, затем «Удалить аромат».</li>
@@ -298,10 +305,25 @@ function openMenu(){
     else if(t.id==="m-out"){localStorage.removeItem("shop_gh");localStorage.removeItem("noch_draft");location.href="admin.html"}}});
 }
 
+// ---------- порядок ----------
+function fam(id){const x=D.p.find(p=>p[0]===id);return x&&x[3]}
+function move(id,dir){
+  D.top=D.top||[];const f=fam(id);
+  if(D.top.includes(id)){
+    const ids=D.top.filter(t=>fam(t)===f),i=ids.indexOf(id),n=ids[i+dir];if(!n)return false;
+    const a=D.top.indexOf(id),b=D.top.indexOf(n);[D.top[a],D.top[b]]=[D.top[b],D.top[a]];return true;
+  }
+  const idx=D.p.map((p,i)=>({id:p[0],f:p[3],i})).filter(o=>o.f===f&&!D.top.includes(o.id)),k=idx.findIndex(o=>o.id===id),n=idx[k+dir];if(!n)return false;
+  const a=idx[k].i,b=n.i;[D.p[a],D.p[b]]=[D.p[b],D.p[a]];return true;
+}
 // ---------- клики ----------
 document.addEventListener("click",e=>{
   const t=e.target;if(t.closest("#edui"))return;
   const stop=()=>{e.preventDefault();e.stopPropagation()};
+  const ctl=t.closest("[data-ctl]");
+  if(ctl){stop();const id=ctl.dataset.id,k=ctl.dataset.ctl;D.top=D.top||[];
+    if(k==="star"){const i=D.top.indexOf(id);if(i<0)D.top.unshift(id);else D.top.splice(i,1);persist();reload();return}
+    if(move(id,k==="up"?-1:1)){persist();reload()}else status("Дальше двигать некуда: аромат уже крайний в своём разделе.");return}
   const eye=t.closest("[data-eye]");
   if(eye){stop();const id=eye.dataset.eye,i=D.hidden.indexOf(id);i<0?D.hidden.push(id):D.hidden.splice(i,1);persist();decorate();return}
   if(t.closest("[data-qadd]")){stop();openPrices();return}
