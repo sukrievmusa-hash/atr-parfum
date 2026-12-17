@@ -1,0 +1,208 @@
+// Магазин парфюмерии. Все тексты, товары, цены и фото берутся из content.json.
+// content.json меняется через админку (admin.html) прямо с телефона.
+(async () => {
+  const $ = s => document.querySelector(s), app = $("#app");
+  const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem("shop_" + k)) ?? d } catch { return d } },
+    set(k, v) { try { localStorage.setItem("shop_" + k, JSON.stringify(v)) } catch {} }
+  };
+
+  // ?preview — показать черновик из админки (на этом же телефоне), ещё не сохранённый на сайт
+  let C = null;
+  if (new URLSearchParams(location.search).has("preview")) C = store.get("draft", null);
+  if (!C) {
+    try { C = await (await fetch("content.json?v=" + Date.now(), { cache: "no-store" })).json() }
+    catch (e) { app.innerHTML = '<p class="in" style="padding:80px 0">Не удалось загрузить content.json</p>'; return }
+  }
+
+  const FAM = Object.fromEntries(C.families.map(f => [f.id, f])), FKEYS = C.families.map(f => f.id);
+  const P = C.products.filter(p => !p.hidden && FAM[p.family]);
+  const PR = Object.fromEntries(C.shop.prices.map(x => [x.ml, x.price])), VOL = C.shop.prices.map(x => x.ml);
+  const V10 = VOL.includes(10) ? 10 : VOL[Math.min(1, VOL.length - 1)];
+  const by = id => P.find(p => p.id === id), isP = id => !!by(id);
+
+  let L = store.get("lang", "ru") === "kk" ? "kk" : "ru";
+  let fav = store.get("fav", []).filter(isP);
+  let cart = Object.fromEntries(Object.entries(store.get("cart", {})).filter(([k, q]) => { const [id, v] = k.split("|"); return q > 0 && isP(id) && PR[v] }));
+  let st = { brand: "", also: true };
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
+  const tx = (k, o = {}) => { const v = C.texts[k] || {}; return esc(fill(v[L] || v.ru || "", { brand: C.brand.name, ...o })) };
+  const raw = (k, o = {}) => { const v = C.texts[k] || {}; return fill(v[L] || v.ru || "", { brand: C.brand.name, ...o }) };
+  const UI = {
+    ru: { fav: "Избранное", cart: "Корзина", home: "Главная", cat: "Каталог", search: "Аромат или бренд", brand: "Все бренды", also: "Показать и похожие группы", none: "Здесь пока пусто", reset: "Открыть каталог", choose: "Выбрать", fam: "Группа", alsoS: "Также звучит", notes: "Ноты", deliv: "Доставка", added: "Добавлено в корзину", goCart: "Перейти в корзину", favA: "Добавлено в избранное", goFav: "Открыть избранное", goods: "Товары", disc: "Подарок 1 + 1", tot: "Итого", copy: "Скопировать заказ", copied: "Заказ скопирован", nf: "Ничего не нашлось. Попробуйте другое название.", rm: "Убрать", nowa: "Номер WhatsApp ещё не указан", ml: "мл",
+      pcs: n => n + " " + (n % 10 == 1 && n % 100 != 11 ? "аромат" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? "аромата" : "ароматов"), seeAll: s => "Смотреть все: " + s, from: m => "от " + m },
+    kk: { fav: "Таңдаулы", cart: "Себет", home: "Басты бет", cat: "Каталог", search: "Иіс немесе бренд", brand: "Барлық брендтер", also: "Ұқсас топтарды да көрсету", none: "Мұнда әзірге бос", reset: "Каталогты ашу", choose: "Таңдау", fam: "Тобы", alsoS: "Қосымша реңкі", notes: "Ноталары", deliv: "Жеткізу", added: "Себетке қосылды", goCart: "Себетке өту", favA: "Таңдаулыға қосылды", goFav: "Таңдаулыны ашу", goods: "Тауарлар", disc: "1 + 1 сыйлығы", tot: "Барлығы", copy: "Тапсырысты көшіру", copied: "Тапсырыс көшірілді", nf: "Ештеңе табылмады. Басқа атауды жазып көріңіз.", rm: "Алып тастау", nowa: "WhatsApp нөмірі әлі көрсетілмеген", ml: "мл",
+      pcs: n => n + " иіс", seeAll: s => "Барлығын көру: " + s, from: m => m + " бастап" }
+  };
+  const u = () => UI[L];
+  const fName = (f, short) => esc(short ? (f["short_" + L] || f["short_ru"]) : (f[L] || f.ru));
+  const fDesc = f => esc(f["desc_" + L] || f.desc_ru || "");
+  const noteName = n => L === "ru" ? n : (C.notesKk?.[n] || n);
+  const plain = n => Number(n).toLocaleString("ru-RU").replace(/\s/g, " ") + " ₸";
+  const money = n => `<span class="num">${plain(n)}</span>`;
+  const minPrice = () => Math.min(...C.shop.prices.map(x => x.price));
+  const promo = () => C.shop.promo11 && VOL.includes(10);
+  const waNum = () => String(C.shop.wa || C.shop.phone || "").replace(/\D/g, "");
+  const wa = m => waNum() ? `https://wa.me/${waNum()}?text=${encodeURIComponent(m)}` : "#nowa";
+  const famS = f => `--c:${FAM[f].color};--bg:${FAM[f].bg}`;
+
+  // флакон-заглушка в стиле фона (чёрное стекло, золото), пока нет фото
+  const bottle = (p, cls = "bt") => {
+    const nm = esc((p ? p.name : "").slice(0, 22).toUpperCase()), br = esc(C.brand.name);
+    return `<svg class="${cls}" viewBox="0 0 200 270" aria-hidden="true"><rect x="66" y="14" width="68" height="70" rx="9" fill="url(#gBlack)"/><rect x="66" y="14" width="68" height="30" rx="9" fill="url(#gShine)"/><rect x="70" y="82" width="60" height="12" rx="2" fill="url(#gGold)"/><rect x="40" y="92" width="120" height="168" rx="16" fill="url(#gBlack)"/><rect x="48" y="96" width="18" height="150" rx="9" fill="url(#gShine)" opacity=".7"/><text x="100" y="166" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="${br.length > 5 ? 22 : 34}" fill="url(#gGold)" letter-spacing="1">${br}</text><text x="100" y="186" text-anchor="middle" font-family="Manrope,sans-serif" font-size="${nm.length > 14 ? 6.5 : 8}" fill="#d9b874" letter-spacing="1.5">${nm}</text><rect x="78" y="200" width="44" height="1" fill="#c9a45c"/><text x="100" y="218" text-anchor="middle" font-family="Manrope,sans-serif" font-size="6.5" fill="#c9a45c" letter-spacing="1.6">EAU DE PARFUM</text></svg>`;
+  };
+  // картинка флакона магазина по шаблону (например img/{family}_{vol}.webp), иначе рисованный флакон
+  const bimg = (fam, vol) => C.brand.bottle ? fill(C.brand.bottle, { family: fam, vol }) : "";
+  const bottleEl = (p, vol, cls = "") => bimg(p.family, vol) ? `<img class="${cls}" src="${esc(bimg(p.family, vol))}" alt="" loading="lazy">` : bottle(p, cls || "bt");
+  const pic = (p, vol = 30) => p.photo
+    ? `<div class="pic ph" style="${famS(p.family)}"><img src="${esc(p.photo)}" alt="${esc(p.brand + " " + p.name)}" loading="lazy"></div>`
+    : `<div class="pic ${bimg(p.family, vol) ? "ph" : ""}" style="${famS(p.family)}">${bottleEl(p, vol)}</div>`;
+
+  const heartI = '<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/></svg>';
+  const heart = id => `<button class="heart" data-fav="${id}" aria-pressed="${fav.includes(id)}" aria-label="${u().fav}">${heartI}</button>`;
+  const one = (p, v) => wa([raw("hello"), `${p.brand} ${p.name}, ${v} ${u().ml}: ${plain(PR[v])}`, ...(promo() && v === 10 ? [raw("promoChat")] : [])].join("\n"));
+  const buyB = (p, v) => `<a class="btn now" target="_blank" rel="noopener" href="${one(p, v)}">${tx("orderNow")}</a>`;
+  const card = p => `<article class="card" style="${famS(p.family)}"><a href="#${p.id}">${pic(p)}<div class="t"><div class="b">${esc(p.brand)}</div><div>${esc(p.name)}</div><div class="fm"><i class="dot"></i>${fName(FAM[p.family])}</div></div></a>${heart(p.id)}<div class="row"><span>${u().from(money(minPrice()))}</span><button class="add" data-quick="${p.id}">${u().choose}</button></div></article>`;
+  const volB = (v, on) => `<button type="button" data-vol="${v}" class="${v === on ? "on" : ""}" aria-pressed="${v === on}">${v} ${u().ml}<small>${plain(PR[v])}</small></button>`;
+  const order = p => (p.photo ? 0 : 1);
+
+  function home() {
+    return `<section class="stop first"><div class="in"><h1>${tx("heroTitle")}</h1><p>${tx("heroSub")}</p><div class="fams">${C.families.map(f => `<a href="#${f.id}" style="--c:${f.color}"><i class="dot"></i>${fName(f, 1)}</a>`).join("")}</div></div></section>
+    ${C.families.map(f => { const l = P.filter(p => p.family === f.id); if (!l.length) return ""; return `<section class="stop" style="${famS(f.id)}"><div class="in"><div class="say"><h2>${fName(f)}</h2><p>${fDesc(f)}</p><div class="mini">${[...l].sort((a, b) => order(a) - order(b)).slice(0, 4).map(p => `<a href="#${p.id}">${pic(p)}<span>${esc(p.name)}</span></a>`).join("")}</div><a class="btn" href="#${f.id}">${u().seeAll(u().pcs(l.length))}</a></div></div></section>` }).join("")}
+    <div class="solid"><section class="sec in"><div class="head"><h2>${tx("onePriceTitle")}</h2><p class="mut">${tx("onePriceSub")}</p></div><div class="sizes">${VOL.map((v, i) => { const f = FAM.sweet ? "sweet" : FKEYS[0], im = bimg(f, v); return `<div>${im ? `<div class="pic ph" style="--bg:${FAM[f].bg}"><img src="${esc(im)}" alt="" loading="lazy"></div>` : `<div class="pic" style="--c:#d4ad62">${bottle(null, "bt").replace('class="bt"', `class="bt" style="width:${38 + i * 9}%"`)}</div>`}<b>${money(PR[v])}</b><span>${v} ${u().ml}</span></div>` }).join("")}</div></section>
+    ${C.when?.length ? `<section class="in" style="padding-bottom:clamp(44px,6vw,88px)"><div class="head"><h2>${tx("whenTitle")}</h2></div><div class="when">${C.when.map(w => `<div><h3>${esc(w[L] || w.ru)}</h3>${w.items.map(by).filter(Boolean).map(p => `<a href="#${p.id}">${pic(p)}<span><b>${esc(p.name)}</b><small>${esc(p.brand)}</small></span></a>`).join("")}</div>`).join("")}</div></section>` : ""}
+    ${info()}</div>`;
+  }
+  const infoItems = () => [[raw("addressTitle"), C.shop.address?.[L] || C.shop.address?.ru || ""], ...(C.info || []).map(i => [i.h[L] || i.h.ru, i.p[L] || i.p.ru])];
+  const info = () => `<section class="sec in info" id="where">${infoItems().map(([h, x]) => `<div><h3>${esc(h)}</h3><p class="mut">${esc(x)}</p></div>`).join("")}</section>`;
+
+  function catalog(f) {
+    const hit = p => !f || p.family === f || (st.also && p.also.includes(f));
+    const brands = [...new Set(P.filter(hit).map(p => p.brand))].sort();
+    if (st.brand && !brands.includes(st.brand)) st.brand = "";
+    const list = P.filter(p => hit(p) && (!st.brand || p.brand === st.brand)).sort((a, b) => f ? (b.family === f) - (a.family === f) || order(a) - order(b) : FKEYS.indexOf(a.family) - FKEYS.indexOf(b.family) || order(a) - order(b));
+    return `<section class="lead"><div class="in"><h1>${f ? fName(FAM[f]) : tx("allTitle")}</h1><p>${f ? fDesc(FAM[f]) : tx("onePriceSub")}</p></div></section>
+    <div class="solid"><section class="in" style="padding-block:22px 80px"><div class="chips"><a href="#catalog" class="${f ? "" : "on"}">${tx("allTitle")}</a>${C.families.map(x => `<a href="#${x.id}" class="${x.id === f ? "on" : ""}" style="--c:${x.color}"><i class="dot"></i>${fName(x, 1)}</a>`).join("")}</div>
+    <div class="bar2"><select id="brand" aria-label="${u().brand}"><option value="">${u().brand}</option>${brands.map(b => `<option ${b === st.brand ? "selected" : ""}>${esc(b)}</option>`).join("")}</select>${f ? `<label><input type="checkbox" id="also" ${st.also ? "checked" : ""}>${u().also}</label>` : ""}<span class="cnt mut">${u().pcs(list.length)}</span></div>
+    <div class="grid">${list.map(card).join("")}</div></section></div>`;
+  }
+
+  let pv = { vol: V10 };
+  function product(p) {
+    const sim = P.filter(x => x !== p && x.family === p.family).sort((a, b) => b.also.filter(y => p.also.includes(y)).length - a.also.filter(y => p.also.includes(y)).length).slice(0, 4);
+    const rows = [[u().fam, `<a href="#${p.family}"><u>${fName(FAM[p.family])}</u></a>`], p.also.length && [u().alsoS, p.also.filter(k => FAM[k]).map(k => fName(FAM[k]).toLowerCase()).join(", ")], p.notes.length && [u().notes, p.notes.map(n => esc(noteName(n))).join(", ")], [u().deliv, tx("deliveryShort")]].filter(Boolean);
+    const d = p.desc?.[L] || p.desc?.ru;
+    return `<section class="in" style="${famS(p.family)};padding-bottom:80px"><div class="crumb"><a href="#catalog">${u().cat}</a> / <a href="#${p.family}">${fName(FAM[p.family])}</a></div>
+    <div class="prod"><div class="pic ${p.photo || bimg(p.family, pv.vol) ? "ph" : ""}" style="${famS(p.family)}">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.brand + " " + p.name)}"><figure>${bottleEl(p, pv.vol)}<figcaption>${tx("yourBottle", { vol: pv.vol })}</figcaption></figure>` : `${bottleEl(p, pv.vol)}<figure class="cap"><figcaption>${tx("yourBottle", { vol: pv.vol })}</figcaption></figure>`}</div>
+    <div class="side"><div><div class="b">${esc(p.brand)}</div><h1>${esc(p.name)}</h1></div><div class="price">${money(PR[pv.vol])}</div><div class="vols">${VOL.map(v => volB(v, pv.vol)).join("")}</div>${promo() && pv.vol === 10 ? `<p class="note">${tx("promoNote")}</p>` : ""}
+    <div class="buy">${buyB(p, pv.vol)}${heart(p.id)}</div><button class="btn line" data-add="${p.id}|${pv.vol}">${tx("toCart")}</button><p class="mut sm">${tx("afterOrder")}</p>${d ? `<p class="desc">${esc(d)}</p>` : ""}<dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></div></div>
+    ${sim.length ? `<div class="head" style="margin-top:70px"><h2>${tx("similar")}</h2></div><div class="grid">${sim.map(card).join("")}</div>` : ""}</section>`;
+  }
+
+  const lines = () => Object.entries(cart).map(([k, q]) => { const [id, v] = k.split("|"), p = by(id); return { k, q, p, v: +v, price: PR[v] } });
+  function totals() {
+    const l = lines(), goods = l.reduce((a, x) => a + x.q * x.price, 0), n10 = l.filter(x => x.v === 10).reduce((a, x) => a + x.q, 0), off = promo() ? Math.floor(n10 / 2) * PR[10] : 0;
+    return { goods, off, tot: goods - off, n10 };
+  }
+  const message = () => { const s = totals(); return [raw("hello"), ...lines().map((x, i) => `${i + 1}. ${x.p.brand} ${x.p.name}, ${x.v} ${u().ml} × ${x.q}: ${plain(x.price * x.q)}`), ...(s.off ? [`${u().disc}: −${plain(s.off)}`] : []), `${u().tot}: ${plain(s.tot)}`].join("\n") };
+  function cartV() {
+    const l = lines(), s = totals();
+    if (!l.length) return `<section class="in empty"><h1>${u().cart}</h1><p class="mut">${u().none}</p><a class="btn" href="#catalog">${u().reset}</a></section>`;
+    return `<section class="in" style="padding-block:38px 80px"><h1 style="margin-bottom:24px">${u().cart}</h1><div class="cart"><div>${l.map(x => `<div class="li"><a href="#${x.p.id}">${pic(x.p, x.v)}</a><div><div class="b">${esc(x.p.brand)}</div><div>${esc(x.p.name)}</div><div class="mut">${x.v} ${u().ml}</div></div><div class="qty"><button data-q="${x.k}|-1" aria-label="${u().rm}">−</button><span>${x.q}</span><button data-q="${x.k}|1">+</button></div>${money(x.price * x.q)}</div>`).join("")}
+    ${promo() && s.n10 % 2 ? `<p class="note">${tx("promoMore")} <a href="#catalog"><u>${u().choose}</u></a></p>` : ""}</div>
+    <div class="f"><div class="sum"><span>${u().goods}</span>${money(s.goods)}</div>${s.off ? `<div class="sum gold"><span>${u().disc}</span><span class="num">−${plain(s.off)}</span></div>` : ""}<div class="sum tot"><span>${u().tot}</span>${money(s.tot)}</div>
+    <a class="btn now" target="_blank" rel="noopener" href="${wa(message())}">${tx("sendOrder")}</a><button type="button" class="btn line" id="copy">${u().copy}</button><p class="mut sm">${tx("afterOrder")}</p></div></div></section>`;
+  }
+  const favV = () => `<section class="in" style="padding-block:38px 80px"><h1 style="margin-bottom:24px">${u().fav}</h1>${fav.length ? `<div class="grid">${fav.map(by).filter(Boolean).map(card).join("")}</div>` : `<div class="empty"><p class="mut">${u().none}</p><a class="btn" href="#catalog">${u().reset}</a></div>`}</section>`;
+
+  const logoHTML = () => C.brand.logo ? `<img src="${esc(C.brand.logo)}" alt="${esc(C.brand.name)}">` : `<b>${esc(C.brand.name)}</b>${C.brand.sub ? `<small>${esc(C.brand.sub)}</small>` : ""}`;
+  function shell(h) {
+    const n = Object.values(cart).reduce((a, b) => a + b, 0) || "", tab = ["home", "cart", "favorites"].includes(h) ? h : "catalog";
+    document.documentElement.lang = L;
+    $("#promo").hidden = !promo() || !raw("promo"); $("#promo").textContent = raw("promo");
+    $("#logo").innerHTML = logoHTML();
+    $("#nav").innerHTML = [["catalog", tx("navCatalog")], ["info", tx("navInfo")]].map(([k, x]) => `<a href="#${k}" class="${h === k ? "on" : ""}">${x}</a>`).join("");
+    $("#lang").textContent = L === "ru" ? "ҚАЗ" : "РУС";
+    $("#q").placeholder = u().search;
+    $("#bfav b").textContent = fav.length || ""; $("#bcart b").textContent = n;
+    const I = { home: '<path d="M4 11 12 4l8 7v9H4z"/>', catalog: '<path d="M4 6h16M4 12h16M4 18h10"/>', favorites: '<path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/>', cart: '<path d="M5 8h14l1 12H4L5 8Zm4 0a3 3 0 0 1 6 0"/>' };
+    $("#tabs").innerHTML = [["home", u().home], ["catalog", u().cat], ["favorites", u().fav, fav.length || ""], ["cart", u().cart, n]].map(([k, x, b]) => `<a href="#${k}" class="${k === tab ? "on" : ""}"><svg viewBox="0 0 24 24">${I[k]}</svg>${x}<b>${b ?? ""}</b></a>`).join("");
+    const ph = C.shop.phone ? `<b><a href="tel:${esc(C.shop.phone.replace(/[^\d+]/g, ""))}">${esc(C.shop.phone)}</a></b>` : "";
+    $("#foot").innerHTML = `<div class="in"><a href="#home" class="logo">${logoHTML()}</a><div>${ph}${waNum() ? `<a target="_blank" rel="noopener" href="${wa("")}"><u>WhatsApp</u></a>` : ""}</div><div><span>${esc(C.shop.address?.[L] || C.shop.address?.ru || "")}</span><span>${u().deliv}: ${tx("deliveryShort").toLowerCase().replace("казахстан", "Казахстан").replace("қазақстан", "Қазақстан")}</span></div><small>${tx("legal")}</small></div>`;
+  }
+
+  // фон: картинка из админки, лёгкое приближение при прокрутке
+  const bgimg = $("#bgimg"); bgimg.src = C.background || "img/bg.jpg";
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function bgScroll() {
+    if (still) return;
+    const k = Math.min(1, scrollY / Math.max(1, document.body.scrollHeight - innerHeight));
+    bgimg.style.transform = `scale(${1.06 + k * .16}) translateY(${-k * 3}%)`;
+  }
+  addEventListener("scroll", bgScroll, { passive: true });
+
+  let last = null;
+  function render(keep) {
+    const h = decodeURIComponent(location.hash.slice(1)) || "home", p = by(h);
+    if (h !== last) { pv = { vol: V10 }; st.brand = "" }
+    app.innerHTML = p ? product(p) : FAM[h] ? catalog(h) : h === "catalog" ? catalog() : h === "cart" ? cartV() : h === "favorites" ? favV() : h === "info" ? `<section class="in lead"><h1>${tx("navInfo")}</h1></section><div class="solid">${info()}</div>` : home();
+    document.body.className = "pg " + (h === "home" || !h ? "home" : p ? "dim" : FAM[h] || h === "catalog" ? "cat" : "dim");
+    document.title = p ? `${p.brand} ${p.name} — ${C.brand.title || C.brand.name}` : (C.brand.title || C.brand.name);
+    shell(h); last = h;
+    if (!keep) scrollTo(0, 0);
+    bgScroll();
+  }
+
+  let tm;
+  function toast(html) { const e = $("#toast"); clearTimeout(tm); e.hidden = true; void e.offsetWidth; e.innerHTML = html; e.hidden = false; tm = setTimeout(() => e.hidden = true, 4500) }
+  function add(k) {
+    cart[k] = (cart[k] || 0) + 1; store.set("cart", cart); shell(last);
+    const x = lines().find(y => y.k === k), s = totals();
+    toast(`<div><b>${u().added}</b><br>${esc(x.p.name)}, ${x.v} ${u().ml}${promo() && x.v === 10 ? `<p class="mut" style="font-size:14px;margin-top:6px">${s.n10 % 2 ? tx("promoMore") : u().disc + ": −" + plain(PR[10])}</p>` : ""}</div><a class="btn" href="#cart">${u().goCart}</a>`);
+  }
+  let qp, qv;
+  const quick = () => { $("#quick").innerHTML = `<div style="${famS(qp.family)}"><div class="qh">${pic(qp, qv)}<div><b class="b">${esc(qp.brand)}</b><h2>${esc(qp.name)}</h2></div></div><div class="vols">${VOL.map(v => volB(v, qv)).join("")}</div>${promo() && qv === 10 ? `<p class="note">${tx("promoNote")}</p>` : ""}${buyB(qp, qv)}<button class="btn line" data-add="${qp.id}|${qv}">${tx("toCart")}</button></div>` };
+
+  document.addEventListener("click", e => {
+    const d = e.target.closest("[data-add],[data-fav],[data-quick],[data-vol],[data-q]"), a = e.target.closest("a"), Q = $("#quick");
+    if (e.target === Q) return Q.close();
+    if (a && a.getAttribute("href") === "#nowa") { e.preventDefault(); toast(`<b>${u().nowa}</b>`); return }
+    if (a && a.getAttribute("href")?.startsWith("#")) { $("#toast").hidden = true; $("#sbox").hidden = true; if (Q.open) Q.close(); if (a.getAttribute("href") === location.hash) scrollTo(0, 0) }
+    if (e.target.closest("#copy")) { navigator.clipboard?.writeText(message()).then(() => toast(`<b>${u().copied}</b>`), () => {}); return }
+    if (!d) return;
+    const s = d.dataset;
+    if (s.add) { add(s.add); if (Q.open) Q.close() }
+    else if (s.fav) {
+      const on = !fav.includes(s.fav); fav = on ? [...fav, s.fav] : fav.filter(x => x !== s.fav); store.set("fav", fav);
+      if (last === "favorites") render(true); else { document.querySelectorAll(`[data-fav="${s.fav}"]`).forEach(b => b.setAttribute("aria-pressed", on)); shell(last) }
+      if (on) toast(`<b>${u().favA}</b><a class="btn" href="#favorites">${u().goFav}</a>`);
+    }
+    else if (s.quick) { qp = by(s.quick); qv = V10; quick(); Q.showModal() }
+    else if (s.vol) { if (Q.open) { qv = +s.vol; quick() } else { pv = { vol: +s.vol }; render(true) } }
+    else if (s.q) { const i = s.q.lastIndexOf("|"), k = s.q.slice(0, i); cart[k] += +s.q.slice(i + 1); if (cart[k] < 1) delete cart[k]; store.set("cart", cart); render(true) }
+  });
+  app.addEventListener("change", e => {
+    if (e.target.id === "brand") { st.brand = e.target.value; render(true) }
+    if (e.target.id === "also") { st.also = e.target.checked; render(true) }
+  });
+  $("#lang").onclick = () => { L = L === "ru" ? "kk" : "ru"; store.set("lang", L); render(true) };
+  $("#bsearch").onclick = () => { const b = $("#sbox"); b.hidden = !b.hidden; if (!b.hidden) { $("#q").value = ""; find(); $("#q").focus() } };
+
+  // поиск понимает и русское написание брендов
+  const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const tr = Object.fromEntries(Object.entries({ "крид": "creed", "авентус": "aventus", "луи": "louis", "виттон": "vuitton", "лв": "louis vuitton", "нишане": "nishane", "хадживат": "hacivat", "ани": "ani", "рожа": "roja", "роджа": "roja", "том": "tom", "форд": "ford", "имаджинейшн": "imagination", "тайгар": "tygar", "булгари": "bvlgari", "инитио": "initio", "монталь": "montale", "мансера": "mancera", "байредо": "byredo", "мемо": "memo", "ганимед": "ganymede", "лейтон": "layton", "альтаир": "althair", "армани": "armani", "ксерджофф": "xerjoff", "насоматто": "nasomatto", "афгано": "afgano", "ив": "yves", "сен": "saint", "лоран": "laurent", "марли": "marly", "монтабако": "montabaco", "молекула": "molecule", "манго": "mango", "уд": "oud", "труссарди": "trussardi", "клиник": "clinique", "бандерас": "banderas", "эррера": "herrera", "мегамаре": "megamare" }).map(([k, v]) => [norm(k), v]));
+  function find() {
+    const w = norm($("#q").value.trim()).split(/\s+/).filter(Boolean);
+    const r = w.length ? P.filter(p => { const h = norm(`${p.brand} ${p.name} ${p.notes.join(" ")} ${p.notes.map(n => C.notesKk?.[n] || "").join(" ")} ${FAM[p.family].ru} ${FAM[p.family].kk}`); return w.every(x => h.includes(x) || (tr[x] && h.includes(tr[x]))) }) : [];
+    $("#sres").innerHTML = !w.length ? "" : r.length ? r.slice(0, 12).map(p => `<a href="#${p.id}" style="--c:${FAM[p.family].color}"><i class="dot"></i><span><b>${esc(p.brand)}</b> ${esc(p.name)}</span></a>`).join("") : `<p class="mut">${u().nf}</p>`;
+  }
+  $("#q").addEventListener("input", find);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { $("#sbox").hidden = true; $("#toast").hidden = true }
+    if (e.key === "Enter" && e.target.id === "q") $("#sres a")?.click();
+  });
+  addEventListener("hashchange", () => render());
+  render();
+})();

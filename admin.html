@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<title>Админка магазина</title>
+<style>
+:root{--gold:#d4ad62;--ink:#f4efe6;--mut:#a9a194;--line:#2c2924;--bg:#0b0a09;--card:#16140f;--red:#e0645c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:110px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{position:sticky;top:0;z-index:5;background:rgba(11,10,9,.96);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;height:56px}
+header h1{font-size:18px;font-weight:700}
+header .sp{flex:1}
+.tabs{display:flex;gap:6px;overflow:auto;padding:10px 14px;max-width:760px;margin:0 auto;scrollbar-width:none}
+.tabs button{flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:none;font-size:15px}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:#140e04;font-weight:600}
+h2{font-size:21px;margin:18px 0 10px}
+h3{font-size:16px;margin:16px 0 8px;color:var(--gold)}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input[type=text],input[type=number],input[type=tel],input[type=password],input[type=search],select,textarea{width:100%;background:#1d1a15;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:10px;border:0;background:var(--gold);color:#140e04;font-weight:700}
+.btn.sec{background:#2a261f;color:var(--ink)}
+.btn.red{background:none;border:1px solid var(--red);color:var(--red)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:14px}
+.list{display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;width:100%;text-align:left}
+.item .th{width:54px;height:54px;border-radius:8px;flex:none;background:#000 center/cover;display:grid;place-items:center;font-size:11px;color:var(--gold);overflow:hidden}
+.item .th img{width:100%;height:100%;object-fit:cover}
+.item b{display:block}
+.item small{color:var(--mut)}
+.item.hid{opacity:.5}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);margin:8px 0}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{margin:0;display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:20px;color:var(--ink);font-size:14px}
+.chips input{accent-color:var(--gold)}
+.photo{display:flex;gap:12px;align-items:center}
+.photo .th{width:110px;height:110px;border-radius:12px;background:#000;display:grid;place-items:center;overflow:hidden;color:var(--mut);font-size:12px;text-align:center;flex:none}
+.photo .th img{width:100%;height:100%;object-fit:cover}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0}
+.save{position:fixed;left:0;right:0;bottom:0;background:rgba(11,10,9,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.save .wrap{display:flex;gap:10px;align-items:center;padding:0}
+.save .btn{flex:1}
+#status{font-size:13px;color:var(--mut);text-align:center;margin-top:6px;min-height:18px}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#1f1b14;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;z-index:9;max-width:92vw;box-shadow:0 10px 30px #000a}
+.back{background:none;border:0;color:var(--gold);font-size:16px;padding:6px 0}
+.ok{color:#8fd18f}.err{color:var(--red)}
+.price-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:center;margin-bottom:8px}
+input[type=color]{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;background:none;padding:3px}
+.help{font-size:14px;line-height:1.55;color:#d8d0c2}
+.help ol{padding-left:20px}
+.help li{margin:6px 0}
+code{background:#26221b;padding:1px 6px;border-radius:5px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Админка</h1><span class="sp"></span><a id="site" href="./" target="_blank">Сайт ↗</a></div></header>
+<div id="root"></div>
+<div id="toast" hidden></div>
+<script>
+// Админка работает без сервера: изменения сохраняются в репозиторий GitHub (файл content.json и папка img/u),
+// GitHub Pages сам обновляет сайт примерно за минуту.
+const $ = s => document.querySelector(s), root = $("#root");
+const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem("shop_" + k)) ?? d } catch { return d } }, set(k, v) { localStorage.setItem("shop_" + k, JSON.stringify(v)) }, del(k) { localStorage.removeItem("shop_" + k) } };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+let cfg = LS.get("gh", null), C = null, sha = null, dirty = false, tab = "products", edit = null, q = "";
+const localImg = {}; // только что загруженные фото, пока GitHub Pages не обновился
+
+function guessRepo() {
+  const h = location.hostname, seg = location.pathname.split("/").filter(Boolean)[0];
+  if (h.endsWith(".github.io")) { const owner = h.split(".")[0]; return { owner, repo: seg && !seg.endsWith(".html") ? seg : h } }
+  return { owner: "", repo: "" };
+}
+function toast(t, ms = 3500) { const e = $("#toast"); e.innerHTML = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, ms) }
+const status = t => { const e = $("#status"); if (e) e.innerHTML = t };
+
+// ---------- GitHub ----------
+const api = (path, opt = {}) => fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`, { ...opt, headers: { Authorization: "Bearer " + cfg.token, Accept: "application/vnd.github+json", ...(opt.body ? { "Content-Type": "application/json" } : {}) } });
+const b64 = bytes => { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s) };
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+async function load() {
+  const r = await api(`contents/content.json?ref=${cfg.branch}&t=${Date.now()}`, { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status === 401 ? "Неверный токен" : r.status === 404 ? "Не найден репозиторий или content.json" : "Ошибка GitHub " + r.status);
+  const j = await r.json(); sha = j.sha; C = JSON.parse(unb64(j.content)); dirty = false;
+}
+async function putFile(path, base64, message, fileSha) {
+  const r = await api(`contents/${path}`, { method: "PUT", body: JSON.stringify({ message, content: base64, branch: cfg.branch, ...(fileSha ? { sha: fileSha } : {}) }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.message || "Ошибка " + r.status); e.status = r.status; throw e }
+  return j;
+}
+async function save() {
+  const btn = $("#bsave"); btn.disabled = true; status("Сохраняю…");
+  try {
+    const j = await putFile("content.json", b64(new TextEncoder().encode(JSON.stringify(C, null, 1))), "Админка: изменения на сайте", sha);
+    sha = j.content.sha; dirty = false; LS.del("draft");
+    status('<span class="ok">Сохранено. Сайт обновится примерно через 1–2 минуты.</span>');
+    toast("✅ Сохранено на сайт");
+  } catch (e) {
+    if (e.status === 409 || e.status === 422) status('<span class="err">Файл изменился в другом месте. Нажмите «Обновить», затем внесите правки снова.</span>');
+    else status(`<span class="err">Не сохранилось: ${esc(e.message)}</span>`);
+  }
+  btn.disabled = false;
+}
+// фото: уменьшаем на телефоне и сразу загружаем в img/u/
+function shrink(file, max) {
+  return new Promise((res, rej) => {
+    const img = new Image(); img.onerror = () => rej(new Error("Не удалось открыть фото"));
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => b ? res(b) : rej(new Error("Не удалось сжать фото")), "image/jpeg", .86); URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
+async function upload(file, name, max = 1200) {
+  status("Загружаю фото…");
+  const blob = await shrink(file, max), path = `img/u/${name.replace(/[^a-z0-9-]/gi, "-").toLowerCase()}-${Date.now().toString(36)}.jpg`;
+  await putFile(path, b64(new Uint8Array(await blob.arrayBuffer())), "Админка: новое фото");
+  localImg[path] = URL.createObjectURL(blob);
+  status('<span class="ok">Фото загружено. Не забудьте «Сохранить на сайт».</span>');
+  return path;
+}
+const imgSrc = p => localImg[p] || p;
+
+// ---------- вход ----------
+function loginView(err = "") {
+  const g = cfg || { ...guessRepo(), branch: "main", token: "" };
+  root.innerHTML = `<div class="wrap"><h2>Вход в админку</h2>
+  <div class="box"><label>Ключ доступа GitHub (токен)</label><input id="tok" type="password" autocomplete="off" value="${esc(g.token)}" placeholder="github_pat_…">
+  <div class="two"><div><label>Владелец (логин GitHub)</label><input id="own" type="text" value="${esc(g.owner)}" autocapitalize="off"></div><div><label>Репозиторий</label><input id="rep" type="text" value="${esc(g.repo)}" autocapitalize="off"></div></div>
+  <label>Ветка</label><input id="br" type="text" value="${esc(g.branch || "main")}" autocapitalize="off">
+  <p class="err" style="margin-top:10px">${esc(err)}</p>
+  <button class="btn" id="go" style="width:100%;margin-top:12px">Войти</button></div>
+  <div class="box help"><b>Как получить ключ (один раз, 2 минуты):</b><ol>
+  <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">github.com → Settings → Fine-grained tokens → Generate new token</a>.</li>
+  <li>Название любое, срок: «No expiration» или 1 год.</li>
+  <li>Repository access: <b>Only select repositories</b> → выберите репозиторий сайта.</li>
+  <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+  <li>Нажмите «Generate token», скопируйте и вставьте сюда. Ключ хранится только на этом телефоне.</li></ol></div></div>`;
+  $("#go").onclick = async () => {
+    cfg = { token: $("#tok").value.trim(), owner: $("#own").value.trim(), repo: $("#rep").value.trim(), branch: $("#br").value.trim() || "main" };
+    $("#go").disabled = true; $("#go").textContent = "Проверяю…";
+    try { await load(); LS.set("gh", cfg); draw() } catch (e) { loginView(e.message) }
+  };
+}
+
+// ---------- поля ----------
+const T2 = (label, obj, multi) => { const f = multi ? "textarea" : "input"; const id = Math.random().toString(36).slice(2); return `<div class="box" style="padding:10px 12px;margin:8px 0"><b style="font-size:14px">${esc(label)}</b><label>Русский</label><${f} data-ru="${id}" ${multi ? "" : 'type="text"'} ${multi ? `>${esc(obj.ru)}</textarea>` : `value="${esc(obj.ru)}">`}<label>Қазақша</label><${f} data-kk="${id}" ${multi ? "" : 'type="text"'} ${multi ? `>${esc(obj.kk)}</textarea>` : `value="${esc(obj.kk)}">`}</div>`.replace(/data-(ru|kk)="(\w+)"/g, (m, l, i) => { bind[i] = obj; return `data-${l}="${i}"` }) };
+let bind = {};
+document.addEventListener("input", e => {
+  const d = e.target.dataset;
+  if (d.ru && bind[d.ru]) { bind[d.ru].ru = e.target.value; mark() }
+  if (d.kk && bind[d.kk]) { bind[d.kk].kk = e.target.value; mark() }
+});
+function mark() { dirty = true; LS.set("draft", C); status("Есть несохранённые изменения") }
+
+const LABELS = { promo: "Полоса акции сверху", heroTitle: "Главный заголовок", heroSub: "Подзаголовок на главной", navCatalog: "Меню: Каталог", navInfo: "Меню: Доставка и адрес", onePriceTitle: "Блок цен: заголовок", onePriceSub: "Блок цен: подпись", whenTitle: "Блок подборок: заголовок", allTitle: "Заголовок «Все ароматы»", promoNote: "Акция на странице товара", promoMore: "Акция: подсказка в корзине", promoChat: "Акция: строка в сообщении WhatsApp", orderNow: "Кнопка «Заказать»", toCart: "Кнопка «В корзину»", afterOrder: "Подпись под кнопками", deliveryShort: "Доставка (коротко)", similar: "Заголовок «Похожие»", yourBottle: "Подпись к флакону ({brand}, {vol} подставятся сами)", hello: "Начало сообщения в WhatsApp", sendOrder: "Кнопка отправки корзины", legal: "Мелкий текст в подвале", addressTitle: "Заголовок «Адрес»" };
+
+// ---------- экраны ----------
+function draw() {
+  bind = {};
+  const tabs = [["products", "Товары"], ["shop", "Магазин и цены"], ["texts", "Тексты"], ["fam", "Группы"], ["when", "Подборки"]];
+  root.innerHTML = `<div class="tabs">${tabs.map(([k, t]) => `<button data-tab="${k}" class="${k === tab ? "on" : ""}">${t}</button>`).join("")}</div><div class="wrap" id="body"></div>
+  <div class="save"><div class="wrap"><button class="btn sec" id="bprev">Предпросмотр</button><button class="btn" id="bsave">Сохранить на сайт</button></div><div id="status">${dirty ? "Есть несохранённые изменения" : ""}</div></div>`;
+  ({ products: edit ? productEdit : products, shop, texts, fam, when })[tab]();
+  $("#bsave").onclick = save;
+  $("#bprev").onclick = () => { LS.set("draft", C); open("./?preview" + (edit ? "#" + edit.id : ""), "_blank") };
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; edit = null; draw(); scrollTo(0, 0) }
+});
+const famName = id => (C.families.find(f => f.id === id) || {}).ru || id;
+const thumb = p => p.photo ? `<img src="${esc(imgSrc(p.photo))}" alt="">` : esc(C.brand.name);
+
+function products() {
+  const list = C.products.filter(p => !q || (p.brand + " " + p.name).toLowerCase().includes(q.toLowerCase()));
+  $("#body").innerHTML = `<div class="row" style="margin-top:6px"><input type="search" id="pq" placeholder="Поиск товара" value="${esc(q)}" style="flex:1"><button class="btn" id="padd">+ Товар</button></div>
+  <p class="mut" style="margin:10px 2px">Всего: ${C.products.length}. Нажмите на товар, чтобы изменить фото, название, группу, ноты или удалить.</p>
+  <div class="list">${list.map(p => `<button class="item ${p.hidden ? "hid" : ""}" data-p="${p.id}"><span class="th">${thumb(p)}</span><span><b>${esc(p.name)}</b><small>${esc(p.brand)} · ${esc(famName(p.family))}${p.hidden ? " · скрыт" : ""}</small></span></button>`).join("")}</div>`;
+  $("#pq").oninput = e => { q = e.target.value; const pos = e.target.selectionStart; products(); const n = $("#pq"); n.focus(); n.setSelectionRange(pos, pos) };
+  $("#padd").onclick = () => { const p = { id: "p-new-" + Date.now().toString(36), brand: "", name: "Новый аромат", family: C.families[0].id, also: [], notes: [], photo: "", desc: { ru: "", kk: "" }, hidden: false }; C.products.unshift(p); edit = p; mark(); draw(); scrollTo(0, 0) };
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { edit = C.products.find(p => p.id === b.dataset.p); draw(); scrollTo(0, 0) });
+}
+
+function productEdit() {
+  const p = edit; p.desc = p.desc || { ru: "", kk: "" };
+  $("#body").innerHTML = `<button class="back" id="back">← Все товары</button>
+  <div class="box"><div class="photo"><div class="th" id="pth">${p.photo ? `<img src="${esc(imgSrc(p.photo))}">` : "Фото нет.<br>Показан флакон-заглушка"}</div>
+  <div style="display:grid;gap:8px"><span class="btn file">📷 ${p.photo ? "Заменить фото" : "Загрузить фото"}<input type="file" accept="image/*" id="pf"></span>${p.photo ? '<button class="btn red sm" id="pdelph">Убрать фото</button>' : ""}</div></div>
+  <label>Бренд</label><input type="text" id="pb" value="${esc(p.brand)}">
+  <label>Название аромата</label><input type="text" id="pn" value="${esc(p.name)}">
+  <label>Основная группа запаха</label><select id="pfam">${C.families.map(f => `<option value="${f.id}" ${f.id === p.family ? "selected" : ""}>${esc(f.ru)}</option>`).join("")}</select>
+  <label>Также звучит (необязательно)</label><div class="chips">${C.families.filter(f => f.id !== p.family).map(f => `<label><input type="checkbox" data-also="${f.id}" ${p.also.includes(f.id) ? "checked" : ""}>${esc(f.short_ru || f.ru)}</label>`).join("")}</div>
+  <label>Ноты через запятую</label><input type="text" id="pnotes" value="${esc(p.notes.join(", "))}" placeholder="ананас, берёза, мускус">
+  <label class="chk"><input type="checkbox" id="phid" ${p.hidden ? "checked" : ""}> Скрыть с сайта (нет в наличии)</label></div>
+  ${T2("Описание (необязательно)", p.desc, true)}
+  <button class="btn red" id="pdel" style="width:100%;margin:10px 0 20px">Удалить товар</button>`;
+  const set = (k, v) => { p[k] = v; mark() };
+  $("#back").onclick = () => { edit = null; draw() };
+  $("#pb").oninput = e => set("brand", e.target.value);
+  $("#pn").oninput = e => set("name", e.target.value);
+  $("#pfam").onchange = e => { set("family", e.target.value); p.also = p.also.filter(x => x !== p.family); draw() };
+  document.querySelectorAll("[data-also]").forEach(c => c.onchange = () => set("also", [...document.querySelectorAll("[data-also]:checked")].map(x => x.dataset.also)));
+  $("#pnotes").oninput = e => set("notes", e.target.value.split(",").map(s => s.trim().toLowerCase()).filter(Boolean));
+  $("#phid").onchange = e => set("hidden", e.target.checked);
+  $("#pf").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { set("photo", await upload(f, p.id.replace(/^p-/, ""))); draw() } catch (x) { status(`<span class="err">${esc(x.message)}</span>`) } };
+  $("#pdelph") && ($("#pdelph").onclick = () => { set("photo", ""); draw() });
+  $("#pdel").onclick = () => { if (!confirm(`Удалить «${p.brand} ${p.name}»?`)) return; C.products = C.products.filter(x => x !== p); C.when.forEach(w => w.items = w.items.filter(i => i !== p.id)); edit = null; mark(); draw() };
+}
+
+function shop() {
+  const S = C.shop, B = C.brand;
+  $("#body").innerHTML = `<h3>Название и логотип</h3><div class="box">
+  <div class="two"><div><label>Название (крупно)</label><input type="text" id="bn" value="${esc(B.name)}"></div><div><label>Подпись под названием</label><input type="text" id="bs" value="${esc(B.sub)}"></div></div>
+  <label>Название во вкладке браузера</label><input type="text" id="bt" value="${esc(B.title)}">
+  <label>Логотип картинкой (необязательно, вместо текста)</label><div class="photo"><div class="th" style="width:90px;height:90px">${B.logo ? `<img src="${esc(imgSrc(B.logo))}" style="object-fit:contain">` : "нет"}</div><div style="display:grid;gap:8px"><span class="btn sec file sm">Загрузить логотип<input type="file" accept="image/*" id="lf"></span>${B.logo ? '<button class="btn red sm" id="ldel">Убрать</button>' : ""}</div></div>
+  <label>Картинка флакона магазина (адрес-шаблон, {family} и {vol} подставятся сами; пусто = рисованный флакон)</label><input type="text" id="bb" value="${esc(B.bottle || "")}" autocapitalize="off"></div>
+  <h3>Фон сайта</h3><div class="box"><div class="photo"><div class="th"><img src="${esc(imgSrc(C.background))}"></div><span class="btn sec file">Заменить фон<input type="file" accept="image/*" id="bgf"></span></div></div>
+  <h3>Контакты</h3><div class="box">
+  <label>Телефон (как показывать)</label><input type="tel" id="ph" value="${esc(S.phone)}" placeholder="+7 700 123 45 67">
+  <label>Номер WhatsApp для заказов (только цифры, с 7)</label><input type="tel" id="wa" value="${esc(S.wa)}" placeholder="77001234567">
+  ${T2("Адрес", S.address)}</div>
+  <h3>Цены (одна цена на все ароматы)</h3><div class="box" id="prices">${S.prices.map((x, i) => `<div class="price-row"><input type="number" inputmode="numeric" data-ml="${i}" value="${x.ml}"><input type="number" inputmode="numeric" data-pr="${i}" value="${x.price}"><button class="btn red sm" data-prdel="${i}">✕</button></div>`).join("")}
+  <p class="mut">Слева объём в мл, справа цена в тенге.</p><button class="btn sec sm" id="pradd" style="margin-top:8px">+ Объём</button>
+  <label class="chk" style="margin-top:14px"><input type="checkbox" id="promo" ${S.promo11 ? "checked" : ""}> Акция 1 + 1 на флаконы 10 мл</label></div>
+  <h3>Блоки внизу главной (доставка, рассрочка…)</h3>${C.info.map((it, i) => `${T2("Заголовок блока " + (i + 1), it.h)}${T2("Текст блока " + (i + 1), it.p, true)}<button class="btn red sm" data-idel="${i}">Удалить блок ${i + 1}</button>`).join("")}
+  <button class="btn sec" id="iadd" style="width:100%;margin:14px 0">+ Добавить блок</button>`;
+  const on = (id, fn) => $(id).oninput = e => { fn(e.target.value); mark() };
+  on("#bn", v => B.name = v); on("#bs", v => B.sub = v); on("#bt", v => B.title = v); on("#bb", v => B.bottle = v.trim()); on("#ph", v => S.phone = v); on("#wa", v => S.wa = v.replace(/\D/g, ""));
+  document.querySelectorAll("[data-ml]").forEach(i => i.oninput = () => { S.prices[i.dataset.ml].ml = +i.value; mark() });
+  document.querySelectorAll("[data-pr]").forEach(i => i.oninput = () => { S.prices[i.dataset.pr].price = +i.value; mark() });
+  document.querySelectorAll("[data-prdel]").forEach(b => b.onclick = () => { if (S.prices.length < 2) return; S.prices.splice(+b.dataset.prdel, 1); mark(); draw() });
+  $("#pradd").onclick = () => { S.prices.push({ ml: 50, price: 45000 }); mark(); draw() };
+  $("#promo").onchange = e => { S.promo11 = e.target.checked; mark() };
+  document.querySelectorAll("[data-idel]").forEach(b => b.onclick = () => { C.info.splice(+b.dataset.idel, 1); mark(); draw() });
+  $("#iadd").onclick = () => { C.info.push({ h: { ru: "Новый блок", kk: "" }, p: { ru: "", kk: "" } }); mark(); draw() };
+  const up = (sel, name, max, fn) => $(sel).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { fn(await upload(f, name, max)); mark(); draw() } catch (x) { status(`<span class="err">${esc(x.message)}</span>`) } };
+  up("#lf", "logo", 600, p => B.logo = p); up("#bgf", "background", 2000, p => C.background = p);
+  $("#ldel") && ($("#ldel").onclick = () => { B.logo = ""; mark(); draw() });
+}
+
+function texts() {
+  $("#body").innerHTML = `<p class="mut" style="margin:6px 2px">Все надписи сайта. Если казахский пустой, покажется русский.</p>` + Object.keys(C.texts).map(k => T2(LABELS[k] || k, C.texts[k], (C.texts[k].ru || "").length > 50)).join("");
+}
+function fam() {
+  $("#body").innerHTML = `<p class="mut" style="margin:6px 2px">Группы запахов идут на главной в этом порядке.</p>` + C.families.map((f, i) => `<div class="box"><div class="row"><b style="flex:1">${esc(f.ru)}</b><input type="color" data-fc="${i}" value="${esc(f.color)}" title="Цвет точки"><button class="btn sec sm" data-fu="${i}">↑</button><button class="btn sec sm" data-fd="${i}">↓</button></div>
+  <div class="two"><div><label>Название RU</label><input type="text" data-ff="${i}|ru" value="${esc(f.ru)}"></div><div><label>Название KK</label><input type="text" data-ff="${i}|kk" value="${esc(f.kk)}"></div></div>
+  <div class="two"><div><label>Коротко RU</label><input type="text" data-ff="${i}|short_ru" value="${esc(f.short_ru)}"></div><div><label>Коротко KK</label><input type="text" data-ff="${i}|short_kk" value="${esc(f.short_kk)}"></div></div>
+  <label>Описание RU</label><textarea data-ff="${i}|desc_ru">${esc(f.desc_ru)}</textarea><label>Описание KK</label><textarea data-ff="${i}|desc_kk">${esc(f.desc_kk)}</textarea></div>`).join("");
+  document.querySelectorAll("[data-ff]").forEach(x => x.oninput = () => { const [i, k] = x.dataset.ff.split("|"); C.families[i][k] = x.value; mark() });
+  document.querySelectorAll("[data-fc]").forEach(x => x.oninput = () => { C.families[x.dataset.fc].color = x.value; mark() });
+  const mv = (i, d) => { const j = i + d; if (j < 0 || j >= C.families.length) return; [C.families[i], C.families[j]] = [C.families[j], C.families[i]]; mark(); draw() };
+  document.querySelectorAll("[data-fu]").forEach(b => b.onclick = () => mv(+b.dataset.fu, -1));
+  document.querySelectorAll("[data-fd]").forEach(b => b.onclick = () => mv(+b.dataset.fd, 1));
+}
+function when() {
+  const opts = sel => `<option value="">—</option>` + C.products.map(p => `<option value="${p.id}" ${p.id === sel ? "selected" : ""}>${esc(p.brand + " " + p.name)}</option>`).join("");
+  $("#body").innerHTML = `<p class="mut" style="margin:6px 2px">Блок «Не знаете, что выбрать?» на главной: по 3 аромата на случай.</p>` + C.when.map((w, i) => `<div class="box"><div class="two"><div><label>Случай RU</label><input type="text" data-wn="${i}|ru" value="${esc(w.ru)}"></div><div><label>Случай KK</label><input type="text" data-wn="${i}|kk" value="${esc(w.kk)}"></div></div>
+  ${[0, 1, 2].map(j => `<label>Аромат ${j + 1}</label><select data-wi="${i}|${j}">${opts(w.items[j])}</select>`).join("")}<button class="btn red sm" data-wdel="${i}" style="margin-top:12px">Удалить случай</button></div>`).join("") + `<button class="btn sec" id="wadd" style="width:100%;margin:10px 0">+ Добавить случай</button>`;
+  document.querySelectorAll("[data-wn]").forEach(x => x.oninput = () => { const [i, k] = x.dataset.wn.split("|"); C.when[i][k] = x.value; mark() });
+  document.querySelectorAll("[data-wi]").forEach(x => x.onchange = () => { const [i, j] = x.dataset.wi.split("|").map(Number); const it = C.when[i].items; it[j] = x.value; C.when[i].items = it.filter(Boolean); mark() });
+  document.querySelectorAll("[data-wdel]").forEach(b => b.onclick = () => { C.when.splice(+b.dataset.wdel, 1); mark(); draw() });
+  $("#wadd").onclick = () => { C.when.push({ ru: "Новый случай", kk: "", items: [] }); mark(); draw() };
+}
+
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = "" } });
+(async () => {
+  if (!cfg) return loginView();
+  root.innerHTML = '<p class="wrap mut" style="padding:30px 14px">Загружаю…</p>';
+  try { await load(); draw() } catch (e) { loginView(e.message) }
+  const d = LS.get("draft", null);
+  if (d && JSON.stringify(d) !== JSON.stringify(C) && confirm("Есть несохранённый черновик с прошлого раза. Продолжить с ним?")) { C = d; dirty = true; draw() }
+})();
+// кнопка выхода и обновления
+document.querySelector("header .wrap").insertAdjacentHTML("beforeend", '<button class="btn sec sm" id="reload">Обновить</button><button class="btn sec sm" id="out">Выйти</button>');
+$("#reload").onclick = async () => { if (dirty && !confirm("Несохранённые изменения пропадут. Обновить?")) return; LS.del("draft"); try { await load(); edit = null; draw(); toast("Загружено с сайта") } catch (e) { toast(esc(e.message)) } };
+$("#out").onclick = () => { if (!confirm("Выйти и удалить ключ с этого телефона?")) return; LS.del("gh"); cfg = null; loginView() };
+</script>
+</body>
+</html>

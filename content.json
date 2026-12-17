@@ -1,0 +1,1338 @@
+{
+ "brand": {
+  "name": "BEY",
+  "sub": "PERFUME",
+  "logo": "https://bey-perfumelxs.netlify.app/img/logo.webp",
+  "title": "BEY PERFUME",
+  "bottle": "https://bey-perfumelxs.netlify.app/img/{family}_{vol}.webp"
+ },
+ "background": "img/bg.jpg",
+ "shop": {
+  "phone": "+7 708 654 7006",
+  "wa": "77086547006",
+  "address": {
+   "ru": "Алматы, улица Манаса, 73",
+   "kk": "Алматы, Манас көшесі, 73"
+  },
+  "promo11": true,
+  "prices": [
+   {
+    "ml": 5,
+    "price": 7000
+   },
+   {
+    "ml": 10,
+    "price": 12000
+   },
+   {
+    "ml": 20,
+    "price": 22000
+   },
+   {
+    "ml": 30,
+    "price": 30000
+   }
+  ]
+ },
+ "texts": {
+  "promo": {
+   "ru": "1 + 1: два флакона по 10 мл за 12 000 ₸",
+   "kk": "1 + 1: 10 мл екі флакон 12 000 ₸"
+  },
+  "heroTitle": {
+   "ru": "Выберите парфюм по запаху",
+   "kk": "Парфюмді иісіне қарай таңдаңыз"
+  },
+  "heroSub": {
+   "ru": "Листайте вниз: от самых лёгких запахов к самым плотным.",
+   "kk": "Төмен сырғытыңыз: ең жеңіл иістен ең қоюына дейін."
+  },
+  "navCatalog": {
+   "ru": "Каталог",
+   "kk": "Каталог"
+  },
+  "navInfo": {
+   "ru": "Доставка и адрес",
+   "kk": "Жеткізу және мекенжай"
+  },
+  "onePriceTitle": {
+   "ru": "Одна цена на все ароматы",
+   "kk": "Барлық иіске бір баға"
+  },
+  "onePriceSub": {
+   "ru": "Цена зависит только от объёма флакона.",
+   "kk": "Баға тек флакон көлеміне байланысты."
+  },
+  "whenTitle": {
+   "ru": "Не знаете, что выбрать?",
+   "kk": "Не таңдарыңызды білмейсіз бе?"
+  },
+  "allTitle": {
+   "ru": "Все ароматы",
+   "kk": "Барлық иістер"
+  },
+  "promoNote": {
+   "ru": "Акция 1 + 1: второй флакон 10 мл в подарок.",
+   "kk": "1 + 1 акциясы: екінші 10 мл флакон сыйлыққа."
+  },
+  "promoMore": {
+   "ru": "Добавьте ещё один флакон 10 мл, он будет бесплатным.",
+   "kk": "Тағы бір 10 мл флакон қосыңыз, ол тегін болады."
+  },
+  "promoChat": {
+   "ru": "Второй флакон 10 мл по акции 1 + 1 выберу в чате.",
+   "kk": "1 + 1 акциясы бойынша екінші 10 мл флаконды чатта таңдаймын."
+  },
+  "orderNow": {
+   "ru": "Заказать в WhatsApp",
+   "kk": "WhatsApp арқылы тапсырыс беру"
+  },
+  "toCart": {
+   "ru": "В корзину",
+   "kk": "Себетке салу"
+  },
+  "afterOrder": {
+   "ru": "Откроется WhatsApp с готовым сообщением. Адрес, доставку и оплату уточним в чате.",
+   "kk": "Дайын хабарламасы бар WhatsApp ашылады. Мекенжай, жеткізу және төлемді чатта нақтылаймыз."
+  },
+  "deliveryShort": {
+   "ru": "По всему Казахстану",
+   "kk": "Бүкіл Қазақстан бойынша"
+  },
+  "similar": {
+   "ru": "Похожие по запаху",
+   "kk": "Иісі ұқсас"
+  },
+  "yourBottle": {
+   "ru": "Ваш флакон: {brand}, {vol} мл",
+   "kk": "Сіздің флакон: {brand}, {vol} мл"
+  },
+  "hello": {
+   "ru": "Здравствуйте! Хочу заказать:",
+   "kk": "Сәлеметсіз бе! Тапсырыс бергім келеді:"
+  },
+  "sendOrder": {
+   "ru": "Отправить заказ в WhatsApp",
+   "kk": "Тапсырысты WhatsApp-қа жіберу"
+  },
+  "legal": {
+   "ru": "Флаконы {brand} показаны как 3D-визуализация. Фото оригинальных флаконов и названия брендов принадлежат их правообладателям.",
+   "kk": "{brand} флакондары 3D-визуализация түрінде көрсетілген. Түпнұсқа флакондардың фотосы мен бренд атаулары құқық иелеріне тиесілі."
+  },
+  "addressTitle": {
+   "ru": "Адрес",
+   "kk": "Мекенжай"
+  }
+ },
+ "info": [
+  {
+   "h": {
+    "ru": "Доставка",
+    "kk": "Жеткізу"
+   },
+   "p": {
+    "ru": "По всему Казахстану. Стоимость и срок назовём при подтверждении заказа.",
+    "kk": "Бүкіл Қазақстан бойынша. Бағасы мен мерзімін тапсырысты растағанда айтамыз."
+   }
+  },
+  {
+   "h": {
+    "ru": "Рассрочка",
+    "kk": "Бөліп төлеу"
+   },
+   "p": {
+    "ru": "Доступна. Условия подскажет консультант.",
+    "kk": "Бар. Шарттарын кеңесші түсіндіреді."
+   }
+  },
+  {
+   "h": {
+    "ru": "Подбор",
+    "kk": "Иіс таңдау"
+   },
+   "p": {
+    "ru": "Напишите, какие ароматы нравятся. Подберём похожие.",
+    "kk": "Қандай иіс ұнайтынын жазыңыз. Ұқсасын таңдап береміз."
+   }
+  }
+ ],
+ "families": [
+  {
+   "id": "fresh",
+   "ru": "Свежие и морские",
+   "kk": "Балғын, теңіз иісті",
+   "short_ru": "Свежие",
+   "short_kk": "Балғын",
+   "color": "#5fb9c6",
+   "bg": "#e3f2f4",
+   "desc_ru": "Чистый воздух, вода, мята. Для жары, спорта и офиса.",
+   "desc_kk": "Таза ауа, су, жалбыз. Ыстыққа, спортқа, кеңсеге."
+  },
+  {
+   "id": "citrus",
+   "ru": "Цитрусовые",
+   "kk": "Цитрусты",
+   "short_ru": "Цитрус",
+   "short_kk": "Цитрус",
+   "color": "#e0b52c",
+   "bg": "#f8f0d2",
+   "desc_ru": "Грейпфрут, лимон, бергамот. Бодрые и лёгкие, на каждый день.",
+   "desc_kk": "Грейпфрут, лимон, бергамот. Сергек әрі жеңіл, күнделікті."
+  },
+  {
+   "id": "fruit",
+   "ru": "Фрукты и цветы",
+   "kk": "Жеміс пен гүл",
+   "short_ru": "Фрукты",
+   "short_kk": "Жеміс",
+   "color": "#e4696c",
+   "bg": "#f9e2e1",
+   "desc_ru": "Ананас, манго, жасмин, гибискус. Яркие, с характером.",
+   "desc_kk": "Ананас, манго, жасмин, гибискус. Жарқын, мінезді."
+  },
+  {
+   "id": "sweet",
+   "ru": "Сладкие и ванильные",
+   "kk": "Тәтті, ванильді",
+   "short_ru": "Сладкие",
+   "short_kk": "Тәтті",
+   "color": "#d9813a",
+   "bg": "#f8e5d3",
+   "desc_ru": "Ваниль, каштан, специи. Тёплые, для свиданий и холода.",
+   "desc_kk": "Ваниль, каштан, дәмдеуіш. Жылы, кездесу мен суыққа."
+  },
+  {
+   "id": "wood",
+   "ru": "Древесные",
+   "kk": "Ағаш иісті",
+   "short_ru": "Древесные",
+   "short_kk": "Ағаш",
+   "color": "#7f8c3d",
+   "bg": "#eaedd8",
+   "desc_ru": "Ветивер, кедр, сухое дерево. Сдержанные и уверенные.",
+   "desc_kk": "Ветивер, самырсын, құрғақ ағаш. Ұстамды, сенімді."
+  },
+  {
+   "id": "leather",
+   "ru": "Кожа и табак",
+   "kk": "Былғары мен темекі",
+   "short_ru": "Кожа",
+   "short_kk": "Былғары",
+   "color": "#8c4a26",
+   "bg": "#efe0d6",
+   "desc_ru": "Кожа, табак, замша. Вечерние, с плотным шлейфом.",
+   "desc_kk": "Былғары, темекі, күдері. Кешке арналған, қою ізді."
+  },
+  {
+   "id": "oud",
+   "ru": "Уд и амбра",
+   "kk": "Уд пен амбра",
+   "short_ru": "Уд",
+   "short_kk": "Уд",
+   "color": "#7a1730",
+   "bg": "#f0dbdf",
+   "desc_ru": "Уд, смолы, амбра. Самые тяжёлые и стойкие.",
+   "desc_kk": "Уд, шайыр, амбра. Ең қою әрі тұрақты."
+  }
+ ],
+ "notesKk": {
+  "апельсин": "апельсин",
+  "мандарин": "мандарин",
+  "бергамот": "бергамот",
+  "грейпфрут": "грейпфрут",
+  "лимон": "лимон",
+  "лайм": "лайм",
+  "амбра": "амбра",
+  "амброксан": "амброксан",
+  "чёрная смородина": "қарақат",
+  "мята": "жалбыз",
+  "перец": "бұрыш",
+  "ветивер": "ветивер",
+  "чёрный чай": "қара шай",
+  "зелёный чай": "көк шай",
+  "имбирь": "зімбір",
+  "уд": "уд",
+  "малина": "таңқурай",
+  "ладан": "ладан",
+  "груша": "алмұрт",
+  "мускус": "мускус",
+  "ананас": "ананас",
+  "берёза": "қайың",
+  "морские ноты": "теңіз ноталары",
+  "дубовый мох": "емен мүгі",
+  "ваниль": "ваниль",
+  "кардамон": "кардамон",
+  "яблоко": "алма",
+  "шалфей": "шалфей",
+  "кедр": "самырсын",
+  "шафран": "шафран",
+  "зелёное яблоко": "жасыл алма",
+  "корица": "даршын",
+  "апельсиновый цвет": "апельсин гүлі",
+  "лаванда": "лаванда",
+  "каштан": "каштан",
+  "ром": "ром",
+  "трюфель": "трюфель",
+  "шоколад": "шоколад",
+  "пачули": "пачули",
+  "кожа": "былғары",
+  "жасмин": "жасмин",
+  "кокос": "кокос",
+  "инжир": "інжір",
+  "гибискус": "гибискус",
+  "роза": "раушан",
+  "маракуйя": "маракуйя",
+  "манго": "манго",
+  "тонка": "тонка",
+  "куркума": "куркума",
+  "персик": "шабдалы",
+  "можжевельник": "арша",
+  "базилик": "насыбайгүл",
+  "замша": "күдері",
+  "табак": "темекі",
+  "смолы": "шайыр"
+ },
+ "when": [
+  {
+   "ru": "Каждый день",
+   "kk": "Күн сайын",
+   "items": [
+    "p-louis-vuitton-imagination",
+    "p-bvlgari-tygar",
+    "p-ex-nihilo-blue-talisman"
+   ]
+  },
+  {
+   "ru": "В жару",
+   "kk": "Ыстықта",
+   "items": [
+    "p-louis-vuitton-afternoon-swim",
+    "p-xerjoff-torino-21",
+    "p-louis-vuitton-pacific-chill"
+   ]
+  },
+  {
+   "ru": "В офис",
+   "kk": "Кеңсеге",
+   "items": [
+    "p-essential-parfums-bois-imperial",
+    "p-parfums-de-marly-greenley",
+    "p-louis-vuitton-meteore"
+   ]
+  },
+  {
+   "ru": "На свидание",
+   "kk": "Кездесуге",
+   "items": [
+    "p-nishane-ani",
+    "p-parfums-de-marly-althair",
+    "p-parfums-de-marly-layton"
+   ]
+  },
+  {
+   "ru": "На вечер",
+   "kk": "Кешке",
+   "items": [
+    "p-nasomatto-black-afgano",
+    "p-initio-oud-for-greatness",
+    "p-tom-ford-ombre-leather"
+   ]
+  },
+  {
+   "ru": "Зимой",
+   "kk": "Қыста",
+   "items": [
+    "p-montale-arabians-tonka",
+    "p-clive-christian-blonde-amber",
+    "p-louis-vuitton-ombre-nomade"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": "p-louis-vuitton-pacific-chill",
+   "brand": "Louis Vuitton",
+   "name": "Pacific Chill",
+   "family": "fresh",
+   "also": [
+    "citrus"
+   ],
+   "notes": [
+    "чёрная смородина",
+    "мята",
+    "лимон"
+   ],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-louis-vuitton-l-immensite",
+   "brand": "Louis Vuitton",
+   "name": "L'Immensité",
+   "family": "fresh",
+   "also": [
+    "citrus"
+   ],
+   "notes": [
+    "грейпфрут",
+    "имбирь",
+    "амброксан"
+   ],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-ex-nihilo-blue-talisman",
+   "brand": "Ex Nihilo",
+   "name": "Blue Talisman",
+   "family": "fresh",
+   "also": [
+    "fruit",
+    "citrus"
+   ],
+   "notes": [
+    "груша",
+    "имбирь",
+    "мускус"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_ex-nihilo-blue-talisman.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-creed-silver-mountain-water",
+   "brand": "Creed",
+   "name": "Silver Mountain Water",
+   "family": "fresh",
+   "also": [
+    "citrus"
+   ],
+   "notes": [
+    "зелёный чай",
+    "чёрная смородина",
+    "мускус"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_creed-silver-mountain-water.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-roja-isola-blu",
+   "brand": "Roja",
+   "name": "Isola Blu",
+   "family": "fresh",
+   "also": [
+    "citrus"
+   ],
+   "notes": [
+    "морские ноты"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_roja-isola-blu.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-xerjoff-torino-21",
+   "brand": "Xerjoff",
+   "name": "Torino 21",
+   "family": "fresh",
+   "also": [
+    "citrus"
+   ],
+   "notes": [
+    "мята",
+    "лимон"
+   ],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-antonio-banderas-blue",
+   "brand": "Antonio Banderas",
+   "name": "Blue",
+   "family": "fresh",
+   "also": [
+    "citrus"
+   ],
+   "notes": [],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_antonio-banderas-blue.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-yves-saint-laurent-y",
+   "brand": "Yves Saint Laurent",
+   "name": "Y",
+   "family": "fresh",
+   "also": [
+    "wood"
+   ],
+   "notes": [
+    "яблоко",
+    "имбирь",
+    "шалфей"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_yves-saint-laurent-y.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-orto-parisi-megamare",
+   "brand": "Orto Parisi",
+   "name": "Megamare",
+   "family": "fresh",
+   "also": [
+    "oud"
+   ],
+   "notes": [
+    "морские ноты",
+    "амброксан"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_orto-parisi-megamare.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-parfums-de-marly-greenley",
+   "brand": "Parfums de Marly",
+   "name": "Greenley",
+   "family": "fresh",
+   "also": [
+    "fruit",
+    "wood"
+   ],
+   "notes": [
+    "зелёное яблоко",
+    "бергамот",
+    "кедр"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_parfums-de-marly-greenley.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-louis-vuitton-afternoon-swim",
+   "brand": "Louis Vuitton",
+   "name": "Afternoon Swim",
+   "family": "citrus",
+   "also": [
+    "fresh"
+   ],
+   "notes": [
+    "апельсин",
+    "мандарин",
+    "амбра"
+   ],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-louis-vuitton-meteore",
+   "brand": "Louis Vuitton",
+   "name": "Météore",
+   "family": "citrus",
+   "also": [
+    "fresh",
+    "wood"
+   ],
+   "notes": [
+    "мандарин",
+    "перец",
+    "ветивер"
+   ],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-louis-vuitton-imagination",
+   "brand": "Louis Vuitton",
+   "name": "Imagination",
+   "family": "citrus",
+   "also": [
+    "fresh"
+   ],
+   "notes": [
+    "бергамот",
+    "чёрный чай",
+    "амброксан"
+   ],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-louis-vuitton-symphony",
+   "brand": "Louis Vuitton",
+   "name": "Symphony",
+   "family": "citrus",
+   "also": [
+    "fresh"
+   ],
+   "notes": [
+    "грейпфрут",
+    "имбирь",
+    "бергамот"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_louis-vuitton-symphony.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-bvlgari-tygar",
+   "brand": "Bvlgari",
+   "name": "Tygar",
+   "family": "citrus",
+   "also": [
+    "fresh",
+    "wood"
+   ],
+   "notes": [
+    "грейпфрут",
+    "амброксан"
+   ],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-roja-elysium",
+   "brand": "Roja",
+   "name": "Elysium",
+   "family": "citrus",
+   "also": [
+    "fresh",
+    "wood"
+   ],
+   "notes": [
+    "грейпфрут",
+    "лайм",
+    "ветивер"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_roja-elysium.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-roja-burlington",
+   "brand": "Roja",
+   "name": "Burlington",
+   "family": "citrus",
+   "also": [
+    "wood"
+   ],
+   "notes": [],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_roja-burlington.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-clinique-happy-for-men",
+   "brand": "Clinique",
+   "name": "Happy for Men",
+   "family": "citrus",
+   "also": [
+    "fresh"
+   ],
+   "notes": [
+    "мандарин",
+    "лайм"
+   ],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-mancera-cedrat-boise",
+   "brand": "Mancera",
+   "name": "Cedrat Boise",
+   "family": "citrus",
+   "also": [
+    "wood",
+    "fruit"
+   ],
+   "notes": [
+    "лимон",
+    "чёрная смородина",
+    "кедр"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_mancera-cedrat-boise.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-boadicea-the-victorious-tiger",
+   "brand": "Boadicea the Victorious",
+   "name": "Tiger",
+   "family": "citrus",
+   "also": [
+    "fresh",
+    "wood"
+   ],
+   "notes": [],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_boadicea-the-victorious-tiger.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-creed-aventus",
+   "brand": "Creed",
+   "name": "Aventus",
+   "family": "fruit",
+   "also": [
+    "wood",
+    "citrus"
+   ],
+   "notes": [
+    "ананас",
+    "берёза",
+    "мускус"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_creed-aventus.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-nishane-hacivat",
+   "brand": "Nishane",
+   "name": "Hacivat",
+   "family": "fruit",
+   "also": [
+    "wood",
+    "fresh"
+   ],
+   "notes": [
+    "ананас",
+    "бергамот",
+    "дубовый мох"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_nishane-hacivat.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-jean-paul-gaultier-le-beau-paradise-garden",
+   "brand": "Jean Paul Gaultier",
+   "name": "Le Beau Paradise Garden",
+   "family": "fruit",
+   "also": [
+    "fresh",
+    "sweet"
+   ],
+   "notes": [
+    "кокос",
+    "инжир",
+    "имбирь"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_jean-paul-gaultier-le-beau-paradise-garden.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-maison-crivelli-hibiscus-mahajad",
+   "brand": "Maison Crivelli",
+   "name": "Hibiscus Mahajád",
+   "family": "fruit",
+   "also": [
+    "sweet",
+    "leather"
+   ],
+   "notes": [
+    "гибискус",
+    "роза",
+    "ваниль"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_maison-crivelli-hibiscus-mahajad.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-vilhelm-parfumerie-mango-skin",
+   "brand": "Vilhelm Parfumerie",
+   "name": "Mango Skin",
+   "family": "fruit",
+   "also": [
+    "sweet"
+   ],
+   "notes": [
+    "манго"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_vilhelm-parfumerie-mango-skin.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-memo-paris-madurai",
+   "brand": "Memo Paris",
+   "name": "Madurai",
+   "family": "fruit",
+   "also": [
+    "wood"
+   ],
+   "notes": [
+    "жасмин",
+    "куркума",
+    "персик"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_memo-paris-madurai.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-trussardi-donna",
+   "brand": "Trussardi",
+   "name": "Donna",
+   "family": "fruit",
+   "also": [
+    "sweet"
+   ],
+   "notes": [
+    "жасмин",
+    "ваниль"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_trussardi-donna.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-nishane-ani",
+   "brand": "Nishane",
+   "name": "Ani",
+   "family": "sweet",
+   "also": [
+    "wood"
+   ],
+   "notes": [
+    "имбирь",
+    "ваниль",
+    "кардамон"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_nishane-ani.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-giorgio-armani-stronger-with-you-absolutely",
+   "brand": "Giorgio Armani",
+   "name": "Stronger With You Absolutely",
+   "family": "sweet",
+   "also": [
+    "leather"
+   ],
+   "notes": [
+    "каштан",
+    "ром",
+    "ваниль"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_giorgio-armani-stronger-with-you-absolutely.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-parfums-de-marly-althair",
+   "brand": "Parfums de Marly",
+   "name": "Althaïr",
+   "family": "sweet",
+   "also": [
+    "oud"
+   ],
+   "notes": [
+    "ваниль",
+    "корица",
+    "апельсиновый цвет"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_parfums-de-marly-althair.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-parfums-de-marly-layton",
+   "brand": "Parfums de Marly",
+   "name": "Layton",
+   "family": "sweet",
+   "also": [
+    "fruit"
+   ],
+   "notes": [
+    "яблоко",
+    "лаванда",
+    "ваниль"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_parfums-de-marly-layton.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-mancera-instant-crush",
+   "brand": "Mancera",
+   "name": "Instant Crush",
+   "family": "sweet",
+   "also": [
+    "oud"
+   ],
+   "notes": [
+    "шафран",
+    "ваниль",
+    "амбра"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_mancera-instant-crush.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-tom-ford-black-orchid",
+   "brand": "Tom Ford",
+   "name": "Black Orchid",
+   "family": "sweet",
+   "also": [
+    "oud"
+   ],
+   "notes": [
+    "трюфель",
+    "шоколад",
+    "пачули"
+   ],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-carolina-herrera-ch",
+   "brand": "Carolina Herrera",
+   "name": "CH",
+   "family": "sweet",
+   "also": [
+    "leather"
+   ],
+   "notes": [],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_carolina-herrera-ch.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-clive-christian-hedonistic",
+   "brand": "Clive Christian",
+   "name": "Hedonistic",
+   "family": "sweet",
+   "also": [
+    "oud"
+   ],
+   "notes": [],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_clive-christian-hedonistic.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-essential-parfums-bois-imperial",
+   "brand": "Essential Parfums",
+   "name": "Bois Impérial",
+   "family": "wood",
+   "also": [
+    "fresh"
+   ],
+   "notes": [
+    "базилик",
+    "перец",
+    "ветивер"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_essential-parfums-bois-imperial.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-marc-antoine-barrois-ganymede",
+   "brand": "Marc-Antoine Barrois",
+   "name": "Ganymede",
+   "family": "wood",
+   "also": [
+    "leather"
+   ],
+   "notes": [
+    "мандарин",
+    "шафран",
+    "замша"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_marc-antoine-barrois-ganymede.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-creed-absolu-aventus",
+   "brand": "Creed",
+   "name": "Absolu Aventus",
+   "family": "wood",
+   "also": [
+    "fruit"
+   ],
+   "notes": [],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_creed-absolu-aventus.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-creed-wild-vetiver",
+   "brand": "Creed",
+   "name": "Wild Vetiver",
+   "family": "wood",
+   "also": [
+    "citrus"
+   ],
+   "notes": [
+    "ветивер"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_creed-wild-vetiver.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-escentric-molecules-molecule-02",
+   "brand": "Escentric Molecules",
+   "name": "Molecule 02",
+   "family": "wood",
+   "also": [
+    "fresh"
+   ],
+   "notes": [
+    "амброксан"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_escentric-molecules-molecule-02.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-roja-oligarch",
+   "brand": "Roja",
+   "name": "Oligarch",
+   "family": "wood",
+   "also": [
+    "citrus"
+   ],
+   "notes": [],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-byredo-absolu",
+   "brand": "Byredo",
+   "name": "Absolu",
+   "family": "wood",
+   "also": [],
+   "notes": [],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-tom-ford-ombre-leather",
+   "brand": "Tom Ford",
+   "name": "Ombré Leather",
+   "family": "leather",
+   "also": [
+    "wood"
+   ],
+   "notes": [
+    "кожа",
+    "кардамон",
+    "жасмин"
+   ],
+   "photo": "",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-memo-paris-irish-leather",
+   "brand": "Memo Paris",
+   "name": "Irish Leather",
+   "family": "leather",
+   "also": [
+    "wood",
+    "fresh"
+   ],
+   "notes": [
+    "кожа",
+    "можжевельник"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_memo-paris-irish-leather.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-ormonde-jayne-montabaco",
+   "brand": "Ormonde Jayne",
+   "name": "Montabaco",
+   "family": "leather",
+   "also": [
+    "wood"
+   ],
+   "notes": [
+    "табак",
+    "замша",
+    "тонка"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_ormonde-jayne-montabaco.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-initio-oud-for-greatness",
+   "brand": "Initio",
+   "name": "Oud for Greatness",
+   "family": "oud",
+   "also": [
+    "wood"
+   ],
+   "notes": [
+    "уд",
+    "шафран",
+    "лаванда"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_initio-oud-for-greatness.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-louis-vuitton-ombre-nomade",
+   "brand": "Louis Vuitton",
+   "name": "Ombre Nomade",
+   "family": "oud",
+   "also": [
+    "leather"
+   ],
+   "notes": [
+    "уд",
+    "малина",
+    "ладан"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_louis-vuitton-ombre-nomade.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-nasomatto-black-afgano",
+   "brand": "Nasomatto",
+   "name": "Black Afgano",
+   "family": "oud",
+   "also": [
+    "leather",
+    "wood"
+   ],
+   "notes": [
+    "уд",
+    "смолы",
+    "табак"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_nasomatto-black-afgano.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-maison-crivelli-oud-maracuja",
+   "brand": "Maison Crivelli",
+   "name": "Oud Maracujá",
+   "family": "oud",
+   "also": [
+    "fruit",
+    "leather"
+   ],
+   "notes": [
+    "уд",
+    "маракуйя",
+    "шафран"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_maison-crivelli-oud-maracuja.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-montale-arabians-tonka",
+   "brand": "Montale",
+   "name": "Arabians Tonka",
+   "family": "oud",
+   "also": [
+    "sweet"
+   ],
+   "notes": [
+    "уд",
+    "шафран",
+    "тонка"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_montale-arabians-tonka.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-clive-christian-blonde-amber",
+   "brand": "Clive Christian",
+   "name": "Blonde Amber",
+   "family": "oud",
+   "also": [
+    "leather",
+    "sweet"
+   ],
+   "notes": [
+    "амбра"
+   ],
+   "photo": "https://bey-perfumelxs.netlify.app/img/o_clive-christian-blonde-amber.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  }
+ ]
+}
