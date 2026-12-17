@@ -121,7 +121,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 nav{display:none;gap:28px;font-size:15px}nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 @media(min-width:900px){nav{display:flex}}
 .cartb{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-size:15px}
-.cartb svg{width:22px}
+.cartb svg{width:22px}.hr{display:flex;align-items:center;gap:4px}.igb{display:grid;place-items:center;width:44px;height:44px;color:var(--ink,#f4efe6)}.igb[hidden]{display:none}.igb svg{width:24px}
 .hero{position:relative;min-height:calc(100svh - 60px);display:flex;flex-direction:column;overflow:hidden;padding:0 0 36px}
 .hero{justify-content:flex-end;background:linear-gradient(180deg,rgba(14,13,11,0) 35%,#0e0d0b 80%),url(img/hero.jpg) center top/100% auto no-repeat,#0e0d0b}
 @media(min-width:800px){.hero{background:linear-gradient(90deg,#0e0d0bee 0,#0e0d0b99 40%,transparent 75%),url(img/hero.jpg) center 35%/cover no-repeat,#0e0d0b}}
@@ -213,12 +213,12 @@ body.gmode .buybar .vols,body.gmode .buybar .promo-n,body.gmode .buybar [data-ad
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#top">ATR<small>PERFUME</small></a>
 <nav><a href="#gift" data-jump="gift" data-t="nav_gift">Набор</a><a href="#catalog" data-jump="catalog" data-t="nav_cat">Каталог</a><a href="#pick" data-jump="pick" data-t="nav_pick">Подбор</a><a href="#info-s" data-jump="info-s" data-t="nav_info">Контакты</a></nav>
-<button class="cartb" data-cart aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Корзина <span class="cc" hidden>0</span></button></div></header>
+<div class="hr"><a class="igb" id="igtop" href="#" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg></a><button class="cartb" data-cart aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Корзина <span class="cc" hidden>0</span></button></div></div></header>
 <main id="top">
 <section class="hero"><div class="wrap">
 <p class="kicker" data-t="kicker">Парфюмерия на разлив · Астана</p>
 <h1 data-t="h1">Выберите парфюм <em>по запаху</em></h1>
-<p class="sub"><span class="pcount">74 аромата</span> в четырёх разделах: женский, мужской, унисекс и арабский.</p>
+<p class="sub" data-t="sub"><span class="pcount">74 аромата</span> в четырёх разделах: женский, мужской, унисекс и арабский.</p>
 <div class="cta"><a class="btn" href="#catalog" data-jump="catalog" data-t="cta1">Смотреть каталог</a><a class="btn ghost" href="#pick" data-jump="pick" data-t="cta2">Помочь выбрать</a></div></div></section>
 <p class="promo" data-t="promo">2 + 1: <em>купите два флакона, третий в подарок</em></p>
 <section class="blk" id="gift" style="position:relative"></section>
@@ -241,7 +241,7 @@ if(x.status===200){var r=JSON.parse(x.responseText);
 if(dr&&dr.D&&dr.sha===r.sha){window.__D=dr.D;window.__PH=dr.D.ph;window.__SHA=r.sha;window.__LOCAL=dr.local||{};window.__DIRTY=true}
 else{if(dr){localStorage.removeItem("noch_draft");window.__RESET=true}var j=JSON.parse(decodeURIComponent(escape(atob(r.content.replace(/\n/g,"")))));j.hidden=j.hidden||[];window.__SHA=r.sha;window.__D=j;window.__PH=j.ph}}
 else window.__ERR=x.status}
-else{x=new XMLHttpRequest();x.open("GET","data.json?t="+Math.floor(Date.now()/30000),false);x.send();if(x.status===200){var j2=JSON.parse(x.responseText);if(j2&&j2.build&&j2.build!=="1797535120"&&!/[?&]b=/.test(location.search)){location.replace(location.pathname+"?b="+j2.build+location.hash);return}if(j2&&j2.p&&j2.ph){window.__D=j2;window.__PH=j2.ph}}}}catch(e){window.__ERR=window.__ERR||"net"}})()</script>
+else{x=new XMLHttpRequest();x.open("GET","data.json?t="+Math.floor(Date.now()/30000),false);x.send();if(x.status===200){var j2=JSON.parse(x.responseText);if(j2&&j2.build&&j2.build!=="1797539270"&&!/[?&]b=/.test(location.search)){location.replace(location.pathname+"?b="+j2.build+location.hash);return}if(j2&&j2.p&&j2.ph){window.__D=j2;window.__PH=j2.ph}}}}catch(e){window.__ERR=window.__ERR||"net"}})()</script>
 <script>window.THEME={key:'noch',group:true,
 bottle:{cap:'#d8b46a',cap2:'#6e5524',glass:'rgba(255,255,255,.10)',edge:'rgba(216,180,106,.55)',label:'#0e0d0b',ink:'#d8b46a'},
 groupHead:(f,n,c)=>`<div class="gh" data-fam="${f.id}"><span class="n"></span><h3>${f.ru}</h3><p>${f.desc_ru} · ${c} шт.</p></div>`,
@@ -258,7 +258,7 @@ const FAM=FAM0;const P=D.p.filter(x=>PH[x[0]]).map(([id,brand,name,fam,also,note
 const usedF=new Set(P.flatMap(p=>[p.fam]));D.fam=D.fam.filter(f=>usedF.has(f.id));D.when.forEach(w=>w.items=w.items.filter(i=>PH[i]));D.when=D.when.filter(w=>w.items.length);
 {const TX=D.texts||{};document.querySelectorAll('[data-t]').forEach(e=>{const v=TX[e.dataset.t];if(v)e.innerHTML=String(v).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])).replace(/\*(.+?)\*/g,'<em>$1</em>')})}
 if(D.texts&&D.texts.search_ph){const q=document.querySelector('#q');if(q)q.placeholder=D.texts.search_ph}
-const BY=Object.fromEntries(P.map(p=>[p.id,p]));{const n=P.length,m=n%10,h=n%100;const w=m===1&&h!==11?'аромат':(m>=2&&m<=4&&(h<12||h>14))?'аромата':'ароматов';document.querySelectorAll('.pcount').forEach(e=>e.textContent=(D.shop.countText&&!window.__EDIT)?D.shop.countText:n+' '+w)}
+const BY=Object.fromEntries(P.map(p=>[p.id,p]));{const n=P.length,m=n%10,h=n%100;const w=m===1&&h!==11?'аромат':(m>=2&&m<=4&&(h<12||h>14))?'аромата':'ароматов';document.querySelectorAll('.pcount').forEach(e=>e.textContent=D.shop.countText?D.shop.countText:n+' '+w)}
 const PR=Object.fromEntries(D.shop.prices.map(x=>[x.ml,x.price]));
 const T=window.THEME||{};T.D=D;T.PH=PH;const SET=D.set||null;const PN=(D.texts&&D.texts.promo_note)||'Акция 2+1: из любых трёх флаконов одного объёма один достаётся бесплатно.';
 let uid=0;
@@ -323,6 +323,7 @@ function renderWhen(){
   w.innerHTML=`<div class="wtabs" role="tablist">${D.when.map((x,n)=>`<button class="wt${n===whenI?' on':''}" data-when="${n}" role="tab" aria-selected="${n===whenI}">${esc(x.t)}</button>`).join('')}</div><div class="witems">${D.when[whenI].items.map(id=>BY[id]).filter(Boolean).map(mini).join('')}</div>`;
 }
 function renderStatic(){
+  {const g=$('#igtop');if(g){if(D.shop.ig){g.href=D.shop.ig;g.hidden=false}else g.hidden=true}}
   const pr=$('#prices');if(pr)pr.innerHTML=D.shop.prices.map(x=>`<div class="pr"><span>${x.ml} мл</span><b>${fmt(x.price)}</b></div>`).join('');
   const inf=$('#info');if(inf)inf.innerHTML=D.info.map(x=>`<div class="inf"><h4>${esc(x.h)}</h4><p>${esc(x.p)}</p></div>`).join('')+`<div class="inf"><h4>Адрес</h4><p>${esc(D.shop.addr)}<br>Телефон: <a href="tel:+${D.shop.wa}">${esc(D.shop.phone)}</a>${D.shop.ig?`<br>Instagram: <a href="${D.shop.ig}" target="_blank" rel="noopener">@${esc(D.shop.igName)}</a>`:''}</p></div>`;
   $$('[data-wa]').forEach(a=>{a.href='https://wa.me/'+D.shop.wa;a.target='_blank';a.rel='noopener'});
@@ -443,7 +444,7 @@ window.__redraw=()=>{
  D.fam.forEach(f=>{FAM[f.id]=f});
  Object.keys(PR).forEach(k=>delete PR[k]);D.shop.prices.forEach(x=>PR[x.ml]=x.price);
  {const TX=D.texts||{};document.querySelectorAll('[data-t]').forEach(e=>{const v=TX[e.dataset.t];if(v)e.innerHTML=String(v).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])).replace(/\*(.+?)\*/g,'<em>$1</em>')});const q=document.querySelector('#q');if(q&&TX.search_ph)q.placeholder=TX.search_ph}
- {const n=P.length,m=n%10,h=n%100;const w=m===1&&h!==11?'аромат':(m>=2&&m<=4&&(h<12||h>14))?'аромата':'ароматов';document.querySelectorAll('.pcount').forEach(e=>e.textContent=(D.shop.countText&&!window.__EDIT)?D.shop.countText:n+' '+w)}
+ {const n=P.length,m=n%10,h=n%100;const w=m===1&&h!==11?'аромат':(m>=2&&m<=4&&(h<12||h>14))?'аромата':'ароматов';document.querySelectorAll('.pcount').forEach(e=>e.textContent=D.shop.countText?D.shop.countText:n+' '+w)}
  renderStatic();renderChips();renderCatalog();renderWhen();renderGift();
  if(!D.shop.promo)document.querySelectorAll('.promo').forEach(e=>e.remove());
  badge();return true};
