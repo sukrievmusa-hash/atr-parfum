@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BEY Perfume — Сияние</title>
+<meta name="claude:search" content="Вариант дизайна парфюмерного магазина в стеклянном стиле: тёмный фон с цветным сиянием, матовые полупрозрачные карточки, горизонтальные ленты ароматов по группам запахов, плавающая панель снизу. Рисованные флаконы, выбор объёма, корзина и заказ в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071417;--ink:#f1f7f7;--mut:#9fb4b6;--acc:#7fe3d6;--onacc:#05201d;--line:rgba(255,255,255,.14);--sheet:rgba(14,30,34,.92);--field:rgba(255,255,255,.07);--fhead:Unbounded,system-ui,sans-serif;--fbody:Manrope,system-ui,sans-serif;--hw:600;--r:16px;--rb:999px;--glass:rgba(255,255,255,.07)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fbody);overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3,h4{font-family:var(--fhead);line-height:1.08;margin:0;font-weight:var(--hw,600)}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btl{display:block;width:100%;height:auto;overflow:visible}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 18px 10px;margin:0 -18px;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip,transparent);font-size:15px;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--fc)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--r,14px);padding:0 14px;min-height:48px;background:var(--field,transparent)}
+.search input{flex:1;border:0;background:none;color:inherit;font:inherit;font-size:16px;min-height:46px;outline:0}
+.search svg{width:20px;opacity:.6}
+.empty{padding:28px 0;color:var(--mut)}
+.link{text-decoration:underline;color:var(--acc)}
+.cc{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:var(--onacc,#fff);font-size:12px;font-weight:700;line-height:1}
+.cc[hidden]{display:none}
+.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.15)}}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:var(--rb,14px);background:var(--acc);color:var(--onacc,#fff);font-weight:700;font-size:16px;text-decoration:none;margin-top:14px;padding:0 18px;text-align:center}
+.btn.wa{background:#1fa855;color:#fff}
+/* overlay + sheets */
+#ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+#ov.show{opacity:1}
+#ov[hidden]{display:none}
+.sheet{position:relative;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet);color:var(--ink);border-radius:22px 22px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .22s}
+#ov.show .sheet{transform:none}
+@media(min-width:760px){#ov{align-items:center}.sheet{border-radius:22px;max-height:88vh}.psheet{max-width:860px}}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--field,rgba(127,127,127,.15));z-index:2;font-size:16px}
+.pd-art{background:var(--fbg);border-radius:18px;padding:22px 0;display:grid;place-items:center;margin:0 0 18px}
+.pd-art .btl{width:42%;max-width:180px}
+@media(min-width:760px){.pd{display:grid;grid-template-columns:1fr 1.1fr;gap:26px}.pd-art{margin:0;align-self:start;position:sticky;top:0;min-height:420px}.pd-art .btl{width:60%}}
+.pd-fam{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.pd-fam i{width:10px;height:10px;border-radius:50%;background:var(--fc)}
+.pd h2{font-size:34px;margin:6px 0 2px}
+.pd-brand{color:var(--mut)}
+.pd-desc{margin:12px 0}
+.notes{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 6px}
+.notes li{padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.lbl{font-size:14px;color:var(--mut);margin:16px 0 8px}
+.vols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vol{display:grid;gap:2px;padding:10px 4px;border:1px solid var(--line);border-radius:12px;text-align:center;min-height:58px}
+.vol span{font-size:13px;color:var(--mut)}
+.vol.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.promo-n{margin-top:10px;font-size:14px;color:var(--acc)}
+.sim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.simc{display:grid;gap:4px;justify-items:center;padding:8px 4px;border-radius:12px;background:var(--field,rgba(127,127,127,.08));font-size:13px;line-height:1.2;text-align:center}
+.simc .btl{width:60%}
+.csheet h2{font-size:28px;margin-bottom:12px}
+.cl{list-style:none;padding:0;margin:0}
+.ci{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci-art .btl{width:100%}
+.ci-t{display:grid;line-height:1.3}
+.ci-t small{color:var(--mut)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:40px;height:44px;font-size:20px}
+.qty output{min-width:18px;text-align:center}
+.sum{margin-top:14px;display:grid;gap:6px}
+.sum div{display:flex;justify-content:space-between}
+.sum .disc{color:var(--acc)}
+.sum .tot{font-size:20px;padding-top:6px;border-top:1px solid var(--line)}
+.fine{font-size:13px;color:var(--mut);margin-top:10px}
+#toast{position:fixed;left:50%;top:calc(72px + env(safe-area-inset-top));transform:translate(-50%,-20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.wtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.wtabs::-webkit-scrollbar{display:none}
+.wt{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.wt.on{background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc)}
+.pr{display:flex;justify-content:space-between;align-items:baseline}
+.inf h4{font-size:18px;margin-bottom:4px}
+.inf p{color:var(--mut)}
+.legal{font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.ph{display:block;height:auto;width:100%;aspect-ratio:3/4;object-fit:cover;background:#222}
+.pd-art:has(.ph){padding:0;overflow:hidden;position:relative}
+.pd-art .ph{width:100%;max-width:none;aspect-ratio:4/5;max-height:70vh}
+.thumbs{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
+.thumbs button{width:44px;height:44px;border-radius:10px;overflow:hidden;border:2px solid #fff;padding:0}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.smoke{background-image:linear-gradient(var(--sm),var(--sm)),url(img/smoke.webp);background-size:cover;background-position:center}
+
+body{background:var(--bg)}
+.aur{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:
+radial-gradient(35% 30% at 20% 15%,rgba(95,185,198,.55),transparent 70%),
+radial-gradient(30% 28% at 85% 25%,rgba(228,105,108,.38),transparent 70%),
+radial-gradient(35% 30% at 70% 80%,rgba(224,181,44,.30),transparent 70%),
+radial-gradient(30% 30% at 10% 85%,rgba(127,140,61,.35),transparent 70%);filter:blur(30px);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(6deg)}}
+.gl{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+header{padding:calc(14px + env(safe-area-inset-top)) 0 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--fhead);font-weight:700;font-size:22px;text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;text-decoration:none}
+.hero{padding-block:16px 30px;display:grid;gap:18px}
+.herobg{background:linear-gradient(180deg,rgba(7,20,23,.5) 0,rgba(7,20,23,.78) 55%,var(--bg) 100%),url(img/hero.jpg) 72% 30%/cover no-repeat;padding-top:60px;margin-top:-60px;min-height:92svh;display:flex;align-items:center}
+.herobg .hero{width:100%}
+@media(min-width:860px){.herobg{background:linear-gradient(90deg,rgba(7,20,23,.92) 0,rgba(7,20,23,.5) 55%,rgba(7,20,23,.1) 100%),url(img/hero.jpg) center 35%/cover no-repeat}.hero{grid-template-columns:minmax(0,560px)!important;min-height:0!important}}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr;align-items:center;min-height:80vh}}
+.hero h1{font-size:clamp(34px,8.6vw,64px);line-height:1.02}
+.hero p{color:var(--mut);margin:14px 0 20px;max-width:36ch}
+.orb{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.orb::before{content:"";position:absolute;inset:12%;border-radius:50%;background:conic-gradient(from 0deg,#5fb9c6,#e0b52c,#e4696c,#d9813a,#7f8c3d,#5fb9c6);filter:blur(40px);opacity:.55;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+#hero-art{position:relative;display:flex;align-items:flex-end;width:62%}
+.hb{flex:1;animation:float 5s ease-in-out infinite}
+.hb1{animation-delay:-1.6s;margin:0 -10%;transform:scale(1.2);z-index:2}.hb2{animation-delay:-3.2s}
+@keyframes float{50%{translate:0 -8px}}
+.promo{display:flex;gap:14px;align-items:center;border-radius:22px;padding:16px 18px;margin-bottom:10px}
+.promo b{font-family:var(--fhead);font-size:20px;color:var(--acc);white-space:nowrap}
+#prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pr{flex-direction:column;border-radius:18px;padding:12px;background:var(--glass);border:1px solid var(--line)}
+.pr span{color:var(--mut);font-size:13px}.pr b{font-size:15px}
+.sec{padding:34px 0}
+.sec>.wrap>h2{font-size:clamp(26px,6vw,40px);margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:16px}
+.tools{position:sticky;top:0;z-index:15;padding:calc(10px + env(safe-area-inset-top)) 0 4px;background:linear-gradient(var(--bg) 70%,transparent)}
+.search{background:var(--glass);backdrop-filter:blur(14px)}
+.chip{background:var(--glass)}
+.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.grp{margin:22px 0 4px}
+.gh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px}
+.gh h3{font-size:19px;display:flex;align-items:center;gap:10px}
+.gh h3 i{width:14px;height:14px;border-radius:50%;background:var(--fc);box-shadow:0 0 14px var(--fc)}
+.gh p{color:var(--mut);font-size:14px;margin-top:4px}
+.arr{display:none;gap:6px}.arr button{width:44px;height:44px;border-radius:50%}
+@media(min-width:860px){.arr{display:flex}}
+.grp .items{display:grid;grid-auto-flow:column;grid-auto-columns:46%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:4px 18px 14px;margin:0 -18px;scrollbar-width:none}
+.grp .items::-webkit-scrollbar{display:none}
+@media(min-width:640px){.grp .items{grid-auto-columns:30%}}
+@media(min-width:1000px){.grp .items{grid-auto-columns:19%}}
+.items.flat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:12px;padding-top:14px}
+.card{scroll-snap-align:start;position:relative;cursor:pointer;border-radius:24px;padding:14px;display:grid;background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 30%,transparent),rgba(255,255,255,.04));border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card>.ph{aspect-ratio:1/1.15;border-radius:16px;margin:0 0 12px}
+.card .btl{width:56%;margin:4px auto 12px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.card b{font-size:15px;line-height:1.2}
+.card small{color:var(--mut);font-size:13px}
+.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
+.q{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:22px}
+.q:hover{background:var(--acc);color:var(--onacc)}
+.when{border-radius:28px;padding:20px}
+.wt{background:var(--glass)}
+.witems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.witems .card{padding:10px}.witems .card .ft{display:none}.witems .card b{font-size:13px}
+#info{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.inf{border-radius:22px;padding:18px;background:var(--glass);border:1px solid var(--line)}
+footer{padding:10px 0 calc(120px + env(safe-area-inset-bottom))}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:4px;padding:6px;border-radius:999px;width:min(94vw,440px);box-shadow:0 20px 50px rgba(0,0,0,.45);background:rgba(20,40,44,.6)}
+.dock a,.dock button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:999px;font-size:14px;text-decoration:none}
+.dock [data-cart]{background:var(--acc);color:var(--onacc);font-weight:700;flex:1.4}
+.dock .cc{background:var(--onacc);color:var(--acc)}
+.sheet{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line)}
+.pd-art{background:radial-gradient(60% 60% at 50% 50%,color-mix(in srgb,var(--fc) 55%,transparent),transparent 75%)}
+.vol.on{background:var(--acc);color:var(--onacc)}.vol.on span{color:var(--onacc)}
+</style></head><body><div class="aur"></div>
+<header><div class="wrap"><a class="logo" href="#top">BEY</a><a class="pill gl" data-wa>WhatsApp</a></div></header>
+<main id="top">
+<section class="herobg"><div class="wrap hero"><div><h1>Выберите парфюм по запаху</h1><p>От самых лёгких до самых плотных. 13 ароматов, одна цена на все, зависит только от объёма.</p>
+<div class="promo gl"><b>1 + 1</b><span>Два флакона по 10&nbsp;мл за 12&nbsp;000&nbsp;₸</span></div><div id="prices"></div></div>
+</div></section>
+<section class="sec" id="catalog"><div class="wrap"><h2>Каталог</h2><p class="sub">Листайте ленты вбок. Нажмите на флакон, чтобы выбрать объём.</p>
+<div class="tools"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Бренд, название или нота" aria-label="Поиск"></label><div class="chips" id="chips"></div></div>
+<div id="grid"></div></div></section>
+<section class="sec" id="pick"><div class="wrap"><div class="when gl smoke" style="--sm:rgba(7,20,23,.78)"><h2 style="font-size:24px">Не знаете, что выбрать?</h2><p class="sub" style="margin-top:6px">Выберите повод.</p><div id="when"></div></div></div></section>
+<section class="sec" id="info-s"><div class="wrap"><h2>Доставка и адрес</h2><p class="sub">Телефон: <span class="phone"></span></p><div id="info"></div><a class="btn wa" data-wa style="max-width:380px">Написать в WhatsApp</a></div></section>
+</main>
+<footer class="wrap"><p class="legal">Флаконы нарисованы, это не фотографии. Названия брендов принадлежат их правообладателям. Вариант дизайна «Сияние».</p></footer>
+<nav class="dock gl" aria-label="Навигация"><a href="#catalog" data-jump="catalog">Каталог</a><a href="#pick" data-jump="pick">Подбор</a><button data-cart>Корзина <span class="cc" hidden>0</span></button></nav>
+<div id="ov" hidden></div>
+<script>window.THEME={key:'siyanie',group:false,
+bottle:{cap:'#e9f3f3',cap2:'#8aa3a6',glass:'rgba(255,255,255,.22)',edge:'rgba(255,255,255,.6)',label:'rgba(255,255,255,.9)',ink:'#123'},
+groupHead:(f,n,c)=>`<div class="gh"><div><h3><i></i>${esc(f.ru)}</h3><p>${esc(f.desc_ru)}</p></div><div class="arr"><button class="gl" data-scroll="-1" aria-label="Назад">←</button><button class="gl" data-scroll="1" aria-label="Вперёд">→</button></div></div>`,
+card:p=>{const f=FAM[p.fam];return `<article class="card" data-p="${p.id}" style="--fc:${f.color}">${art(p)}<b>${esc(p.name)}</b><small>${esc(p.brand)}</small><div class="ft"><span>от 7&nbsp;000&nbsp;₸</span><button class="q" data-quick="${p.id}" aria-label="Добавить 10 мл">+</button></div></article>`},
+chipScroll:true,
+after:()=>{document.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(!b)return;const r=b.closest('.grp').querySelector('.items');r.scrollBy({left:+b.dataset.scroll*r.clientWidth*.8,behavior:'smooth'})})}};
+</script>
+<script>{
+const D={"shop":{"phone":"+7 708 654 7006","wa":"77086547006","addr":"Алматы, улица Манаса, 73","prices":[{"ml":5,"price":7000},{"ml":10,"price":12000},{"ml":20,"price":22000},{"ml":30,"price":30000}],"promo":true},"fam":[{"id":"fresh","ru":"Свежие и морские","short_ru":"Свежие","color":"#5fb9c6","bg":"#e3f2f4","desc_ru":"Чистый воздух, вода, мята. Для жары, спорта и офиса."},{"id":"citrus","ru":"Цитрусовые","short_ru":"Цитрус","color":"#e0b52c","bg":"#f8f0d2","desc_ru":"Грейпфрут, лимон, бергамот. Бодрые и лёгкие, на каждый день."},{"id":"fruit","ru":"Фрукты и цветы","short_ru":"Фрукты","color":"#e4696c","bg":"#f9e2e1","desc_ru":"Ананас, манго, жасмин, гибискус. Яркие, с характером."},{"id":"sweet","ru":"Сладкие и ванильные","short_ru":"Сладкие","color":"#d9813a","bg":"#f8e5d3","desc_ru":"Ваниль, каштан, специи. Тёплые, для свиданий и холода."},{"id":"wood","ru":"Древесные","short_ru":"Древесные","color":"#7f8c3d","bg":"#eaedd8","desc_ru":"Ветивер, кедр, сухое дерево. Сдержанные и уверенные."},{"id":"leather","ru":"Кожа и табак","short_ru":"Кожа","color":"#8c4a26","bg":"#efe0d6","desc_ru":"Кожа, табак, замша. Вечерние, с плотным шлейфом."},{"id":"oud","ru":"Уд и амбра","short_ru":"Уд","color":"#7a1730","bg":"#f0dbdf","desc_ru":"Уд, смолы, амбра. Самые тяжёлые и стойкие."}],"when":[{"t":"Каждый день","items":["p-louis-vuitton-imagination","p-bvlgari-tygar","p-ex-nihilo-blue-talisman"]},{"t":"В жару","items":["p-louis-vuitton-afternoon-swim","p-xerjoff-torino-21","p-louis-vuitton-pacific-chill"]},{"t":"В офис","items":["p-essential-parfums-bois-imperial","p-parfums-de-marly-greenley","p-louis-vuitton-meteore"]},{"t":"На свидание","items":["p-nishane-ani","p-parfums-de-marly-althair","p-parfums-de-marly-layton"]},{"t":"На вечер","items":["p-nasomatto-black-afgano","p-initio-oud-for-greatness","p-tom-ford-ombre-leather"]},{"t":"Зимой","items":["p-montale-arabians-tonka","p-clive-christian-blonde-amber","p-louis-vuitton-ombre-nomade"]}],"info":[{"h":"Доставка","p":"По всему Казахстану. Стоимость и срок назовём при подтверждении заказа."},{"h":"Рассрочка","p":"Доступна. Условия подскажет консультант."},{"h":"Подбор","p":"Напишите, какие ароматы нравятся. Подберём похожие."}],"p":[["p-louis-vuitton-pacific-chill","Louis Vuitton","Pacific Chill","fresh",["citrus"],["чёрная смородина","мята","лимон"]],["p-louis-vuitton-l-immensite","Louis Vuitton","L'Immensité","fresh",["citrus"],["грейпфрут","имбирь","амброксан"]],["p-ex-nihilo-blue-talisman","Ex Nihilo","Blue Talisman","fresh",["fruit","citrus"],["груша","имбирь","мускус"]],["p-creed-silver-mountain-water","Creed","Silver Mountain Water","fresh",["citrus"],["зелёный чай","чёрная смородина","мускус"]],["p-roja-isola-blu","Roja","Isola Blu","fresh",["citrus"],["морские ноты"]],["p-xerjoff-torino-21","Xerjoff","Torino 21","fresh",["citrus"],["мята","лимон"]],["p-antonio-banderas-blue","Antonio Banderas","Blue","fresh",["citrus"],[]],["p-yves-saint-laurent-y","Yves Saint Laurent","Y","fresh",["wood"],["яблоко","имбирь","шалфей"]],["p-orto-parisi-megamare","Orto Parisi","Megamare","fresh",["oud"],["морские ноты","амброксан"]],["p-parfums-de-marly-greenley","Parfums de Marly","Greenley","fresh",["fruit","wood"],["зелёное яблоко","бергамот","кедр"]],["p-louis-vuitton-afternoon-swim","Louis Vuitton","Afternoon Swim","citrus",["fresh"],["апельсин","мандарин","амбра"]],["p-louis-vuitton-meteore","Louis Vuitton","Météore","citrus",["fresh","wood"],["мандарин","перец","ветивер"]],["p-louis-vuitton-imagination","Louis Vuitton","Imagination","citrus",["fresh"],["бергамот","чёрный чай","амброксан"]],["p-louis-vuitton-symphony","Louis Vuitton","Symphony","citrus",["fresh"],["грейпфрут","имбирь","бергамот"]],["p-bvlgari-tygar","Bvlgari","Tygar","citrus",["fresh","wood"],["грейпфрут","амброксан"]],["p-roja-elysium","Roja","Elysium","citrus",["fresh","wood"],["грейпфрут","лайм","ветивер"]],["p-roja-burlington","Roja","Burlington","citrus",["wood"],[]],["p-clinique-happy-for-men","Clinique","Happy for Men","citrus",["fresh"],["мандарин","лайм"]],["p-mancera-cedrat-boise","Mancera","Cedrat Boise","citrus",["wood","fruit"],["лимон","чёрная смородина","кедр"]],["p-boadicea-the-victorious-tiger","Boadicea the Victorious","Tiger","citrus",["fresh","wood"],[]],["p-creed-aventus","Creed","Aventus","fruit",["wood","citrus"],["ананас","берёза","мускус"]],["p-nishane-hacivat","Nishane","Hacivat","fruit",["wood","fresh"],["ананас","бергамот","дубовый мох"]],["p-jean-paul-gaultier-le-beau-paradise-garden","Jean Paul Gaultier","Le Beau Paradise Garden","fruit",["fresh","sweet"],["кокос","инжир","имбирь"]],["p-maison-crivelli-hibiscus-mahajad","Maison Crivelli","Hibiscus Mahajád","fruit",["sweet","leather"],["гибискус","роза","ваниль"]],["p-vilhelm-parfumerie-mango-skin","Vilhelm Parfumerie","Mango Skin","fruit",["sweet"],["манго"]],["p-memo-paris-madurai","Memo Paris","Madurai","fruit",["wood"],["жасмин","куркума","персик"]],["p-trussardi-donna","Trussardi","Donna","fruit",["sweet"],["жасмин","ваниль"]],["p-nishane-ani","Nishane","Ani","sweet",["wood"],["имбирь","ваниль","кардамон"]],["p-giorgio-armani-stronger-with-you-absolutely","Giorgio Armani","Stronger With You Absolutely","sweet",["leather"],["каштан","ром","ваниль"]],["p-parfums-de-marly-althair","Parfums de Marly","Althaïr","sweet",["oud"],["ваниль","корица","апельсиновый цвет"]],["p-parfums-de-marly-layton","Parfums de Marly","Layton","sweet",["fruit"],["яблоко","лаванда","ваниль"]],["p-mancera-instant-crush","Mancera","Instant Crush","sweet",["oud"],["шафран","ваниль","амбра"]],["p-tom-ford-black-orchid","Tom Ford","Black Orchid","sweet",["oud"],["трюфель","шоколад","пачули"]],["p-carolina-herrera-ch","Carolina Herrera","CH","sweet",["leather"],[]],["p-clive-christian-hedonistic","Clive Christian","Hedonistic","sweet",["oud"],[]],["p-essential-parfums-bois-imperial","Essential Parfums","Bois Impérial","wood",["fresh"],["базилик","перец","ветивер"]],["p-marc-antoine-barrois-ganymede","Marc-Antoine Barrois","Ganymede","wood",["leather"],["мандарин","шафран","замша"]],["p-creed-absolu-aventus","Creed","Absolu Aventus","wood",["fruit"],[]],["p-creed-wild-vetiver","Creed","Wild Vetiver","wood",["citrus"],["ветивер"]],["p-escentric-molecules-molecule-02","Escentric Molecules","Molecule 02","wood",["fresh"],["амброксан"]],["p-roja-oligarch","Roja","Oligarch","wood",["citrus"],[]],["p-byredo-absolu","Byredo","Absolu","wood",[],[]],["p-tom-ford-ombre-leather","Tom Ford","Ombré Leather","leather",["wood"],["кожа","кардамон","жасмин"]],["p-memo-paris-irish-leather","Memo Paris","Irish Leather","leather",["wood","fresh"],["кожа","можжевельник"]],["p-ormonde-jayne-montabaco","Ormonde Jayne","Montabaco","leather",["wood"],["табак","замша","тонка"]],["p-initio-oud-for-greatness","Initio","Oud for Greatness","oud",["wood"],["уд","шафран","лаванда"]],["p-louis-vuitton-ombre-nomade","Louis Vuitton","Ombre Nomade","oud",["leather"],["уд","малина","ладан"]],["p-nasomatto-black-afgano","Nasomatto","Black Afgano","oud",["leather","wood"],["уд","смолы","табак"]],["p-maison-crivelli-oud-maracuja","Maison Crivelli","Oud Maracujá","oud",["fruit","leather"],["уд","маракуйя","шафран"]],["p-montale-arabians-tonka","Montale","Arabians Tonka","oud",["sweet"],["уд","шафран","тонка"]],["p-clive-christian-blonde-amber","Clive Christian","Blonde Amber","oud",["leather","sweet"],["амбра"]],["p-tom-ford-tobacco-vanille","Tom Ford","Tobacco Vanille","leather",["sweet"],["табак","ваниль","специи"]],["p-jo-malone-wood-sage-sea-salt","Jo Malone","Wood Sage & Sea Salt","fresh",["wood"],["шалфей","морские ноты"]],["p-hugo-boss-bottled","Hugo Boss","Boss Bottled","wood",[],["яблоко","корица","кедр"]],["p-attar-musk-kashmir","Attar Collection","Musk Kashmir","sweet",[],["мускус","ваниль","амбра"]],["p-tom-ford-oud-wood","Tom Ford","Oud Wood","oud",["wood"],["уд","кардамон","тонка"]],["p-byredo-bal-d-afrique","Byredo","Bal d'Afrique","wood",["citrus"],["бергамот","ветивер","мускус"]],["p-zielinski-rozen-black-pepper-amber","Zielinski & Rozen","Black Pepper & Amber","oud",[],["перец","амбра"]]]};const PH={"p-tom-ford-oud-wood": ["p-tom-ford-oud-wood.webp"], "p-louis-vuitton-ombre-nomade": ["p-louis-vuitton-ombre-nomade.webp"], "p-tom-ford-ombre-leather": ["p-tom-ford-ombre-leather.webp"], "p-byredo-bal-d-afrique": ["p-byredo-bal-d-afrique.webp"], "p-tom-ford-tobacco-vanille": ["p-tom-ford-tobacco-vanille.webp", "p-tom-ford-tobacco-vanille-2.webp"], "p-nishane-hacivat": ["p-nishane-hacivat.webp"], "p-essential-parfums-bois-imperial": ["p-essential-parfums-bois-imperial.webp"], "p-tom-ford-black-orchid": ["p-tom-ford-black-orchid.webp"], "p-hugo-boss-bottled": ["p-hugo-boss-bottled.webp"], "p-jo-malone-wood-sage-sea-salt": ["p-jo-malone-wood-sage-sea-salt.webp"], "p-attar-musk-kashmir": ["p-attar-musk-kashmir.webp"], "p-nishane-ani": ["p-nishane-ani.webp"], "p-zielinski-rozen-black-pepper-amber": ["p-zielinski-rozen-black-pepper-amber.webp"]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₸';
+const FAM0=Object.fromEntries(D.fam.map(f=>[f.id,f]));
+const FAM=FAM0;const P=D.p.filter(x=>PH[x[0]]).map(([id,brand,name,fam,also,notes])=>({id,brand,name,fam,also,notes}));
+const usedF=new Set(P.flatMap(p=>[p.fam]));D.fam=D.fam.filter(f=>usedF.has(f.id));D.when.forEach(w=>w.items=w.items.filter(i=>PH[i]));D.when=D.when.filter(w=>w.items.length);
+const BY=Object.fromEntries(P.map(p=>[p.id,p]));
+const PR=Object.fromEntries(D.shop.prices.map(x=>[x.ml,x.price]));
+const T=window.THEME||{};
+let uid=0;
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+/* drawn bottle: shape chosen from the name, liquid colour from the scent group */
+function bottle(p,o={}){
+  const st=Object.assign({cap:'#1b1b1b',cap2:'#4a4a4a',glass:'rgba(255,255,255,.35)',edge:'rgba(0,0,0,.25)',label:'rgba(255,255,255,.82)',ink:'#222'},T.bottle||{},o);
+  const f=FAM[p.fam],c=f.color,h=hash(p.id),k=h%5,i=++uid,g='g'+i,s='s'+i;
+  const bodies=[
+    'M28 58 Q28 52 34 52 H66 Q72 52 72 58 V146 Q72 152 66 152 H34 Q28 152 28 146Z',
+    'M50 54 C78 54 88 80 88 104 C88 132 72 152 50 152 C28 152 12 132 12 104 C12 80 22 54 50 54Z',
+    'M18 66 Q18 60 24 60 H76 Q82 60 82 66 V146 Q82 152 76 152 H24 Q18 152 18 146Z',
+    'M36 54 H64 L80 146 Q81 152 75 152 H25 Q19 152 20 146Z',
+    'M50 52 L82 70 V134 L50 152 L18 134 V70Z'];
+  const caps=[
+    '<rect x="38" y="18" width="24" height="30" rx="3"/>',
+    '<circle cx="50" cy="32" r="17"/>',
+    '<rect x="28" y="22" width="44" height="32" rx="4"/>',
+    '<path d="M40 16 H60 L64 48 H36Z"/>',
+    '<path d="M50 10 L66 28 L50 48 L34 28Z"/>'];
+  const necks=['<rect x="44" y="46" width="12" height="8"/>','<rect x="44" y="46" width="12" height="10"/>','<rect x="42" y="52" width="16" height="9"/>','<rect x="44" y="46" width="12" height="9"/>','<rect x="44" y="45" width="12" height="9"/>'];
+  const lvl=[64,74,72,66,70][k];
+  const ini=(p.name.replace(/[^A-Za-zА-Яа-я0-9 ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('')||'B').toUpperCase();
+  return `<svg class="btl" viewBox="0 0 100 160" role="img" aria-label="${esc(p.brand+' '+p.name)}"><defs>
+<linearGradient id="${g}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}"/></linearGradient>
+<linearGradient id="${s}" x1="0" x2="1"><stop offset="0" stop-color="${st.cap2}"/><stop offset=".45" stop-color="${st.cap}"/><stop offset="1" stop-color="${st.cap2}"/></linearGradient>
+<clipPath id="c${i}"><path d="${bodies[k]}"/></clipPath></defs>
+<g fill="url(#${s})">${caps[k]}${necks[k]}</g>
+<path d="${bodies[k]}" fill="${st.glass}" stroke="${st.edge}" stroke-width="1.2"/>
+<g clip-path="url(#c${i})"><rect x="0" y="${lvl}" width="100" height="100" fill="url(#${g})"/><rect x="0" y="${lvl}" width="100" height="2" fill="#fff" opacity=".35"/>
+<path d="M26 60 Q30 100 26 146" stroke="#fff" stroke-width="5" opacity=".28" fill="none" stroke-linecap="round"/></g>
+<rect x="34" y="${k==1?96:100}" width="32" height="22" rx="2" fill="${st.label}"/>
+<text x="50" y="${k==1?111:115}" text-anchor="middle" font-size="10" font-family="Georgia,serif" fill="${st.ink}" letter-spacing="1">${esc(ini)}</text></svg>`;
+}
+const art=p=>{const a=PH[p.id];return a?`<img class="ph" src="img/${a[0]}" alt="${esc(p.brand+' '+p.name)}" loading="lazy" width="640" height="800">`:bottle(p)};
+window.art=art;window.bottle=bottle;window.FAM=FAM;window.esc=esc;window.fmt=fmt;
+/* state */
+const KEY='bey-cart-'+(T.key||'x');
+let cart=[];try{cart=JSON.parse(localStorage.getItem(KEY)||'[]').filter(x=>BY[x.id]&&PR[x.ml])}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}};
+let filt='all',query='',cur=null,curMl=10,whenI=0;
+/* catalog */
+const match=p=>{if(filt!=='all'&&p.fam!==filt&&!p.also.includes(filt))return false;if(!query)return true;const q=query.toLowerCase();return (p.brand+' '+p.name+' '+p.notes.join(' ')+' '+FAM[p.fam].ru).toLowerCase().includes(q)};
+const card=T.card||(p=>`<article class="card" data-p="${p.id}">${art(p)}<b>${esc(p.name)}</b><small>${esc(p.brand)}</small></article>`);
+function renderCatalog(){
+  const g=$('#grid');if(!g)return;
+  const list=P.filter(match);
+  if(!list.length){g.innerHTML=`<p class="empty">Ничего не нашли. Попробуйте другое слово или <button class="link" data-chip="all">сбросьте фильтр</button>.</p>`;return}
+  if(T.group&&filt==='all'&&!query){
+    g.innerHTML=D.fam.map((f,n)=>{const items=list.filter(p=>p.fam===f.id);return items.length?`<section class="grp" id="f-${f.id}" style="--fc:${f.color};--fbg:${f.bg}">${T.groupHead?T.groupHead(f,n,items.length):`<h3>${esc(f.ru)}</h3>`}<div class="items">${items.map(card).join('')}</div></section>`:''}).join('');
+  }else g.innerHTML=`<div class="items flat">${list.map(card).join('')}</div>`;
+  const n=$('#count');if(n)n.textContent=list.length+' '+plural(list.length,'аромат','аромата','ароматов');
+}
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m==1&&h!=11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+function renderChips(){
+  const c=$('#chips');if(!c)return;
+  c.innerHTML=[{id:'all',short_ru:'Все',color:'currentColor'}].concat(D.fam).map(f=>`<button class="chip${filt===f.id?' on':''}" data-chip="${f.id}" style="--fc:${f.color}" aria-pressed="${filt===f.id}"><i></i>${esc(f.short_ru)}</button>`).join('');
+}
+function renderWhen(){
+  const w=$('#when');if(!w)return;
+  const mini=T.mini||card;
+  w.innerHTML=`<div class="wtabs" role="tablist">${D.when.map((x,n)=>`<button class="wt${n===whenI?' on':''}" data-when="${n}" role="tab" aria-selected="${n===whenI}">${esc(x.t)}</button>`).join('')}</div><div class="witems">${D.when[whenI].items.map(id=>BY[id]).filter(Boolean).map(mini).join('')}</div>`;
+}
+function renderStatic(){
+  const pr=$('#prices');if(pr)pr.innerHTML=D.shop.prices.map(x=>`<div class="pr"><span>${x.ml} мл</span><b>${fmt(x.price)}</b></div>`).join('');
+  const inf=$('#info');if(inf)inf.innerHTML=D.info.map(x=>`<div class="inf"><h4>${esc(x.h)}</h4><p>${esc(x.p)}</p></div>`).join('')+`<div class="inf"><h4>Адрес</h4><p>${esc(D.shop.addr)}<br>Телефон: ${esc(D.shop.phone)}</p></div>`;
+  $$('[data-wa]').forEach(a=>{a.href='https://wa.me/'+D.shop.wa;a.target='_blank';a.rel='noopener'});
+  $$('.phone').forEach(e=>e.textContent=D.shop.phone);
+  $$('.addr').forEach(e=>e.textContent=D.shop.addr);
+  const h=$('#hero-art');if(h&&T.hero)h.innerHTML=T.hero.map(id=>BY[id]).filter(Boolean).map((p,n)=>`<div class="hb hb${n}">${bottle(p,T.heroBottle)}</div>`).join('');
+}
+/* sheets */
+const overlay=$('#ov');
+function openSheet(html,cls){overlay.innerHTML=`<div class="sheet ${cls}" role="dialog" aria-modal="true"><button class="x" data-close aria-label="Закрыть">✕</button>${html}</div>`;overlay.hidden=false;document.body.classList.add('lock');requestAnimationFrame(()=>overlay.classList.add('show'));overlay.querySelector('.x').focus()}
+function close(){overlay.classList.remove('show');document.body.classList.remove('lock');setTimeout(()=>{overlay.hidden=true;overlay.innerHTML=''},220);cur=null}
+function product(id){cur=BY[id];curMl=10;drawProduct(true)}
+function drawProduct(fresh){
+  const p=cur,f=FAM[p.fam];
+  const sim=P.filter(x=>x.id!==p.id&&(x.fam===p.fam)).sort((a,b)=>b.notes.filter(n=>p.notes.includes(n)).length-a.notes.filter(n=>p.notes.includes(n)).length).slice(0,4);
+  const html=`<div class="pd" style="--fc:${f.color};--fbg:${f.bg}"><div class="pd-art">${PH[p.id]?art(p):bottle(p,T.heroBottle)}${(PH[p.id]||[]).length>1?`<div class="thumbs">${PH[p.id].map((f,i)=>`<button data-ph="${i}" aria-label="Фото ${i+1}"><img src="img/${f}" alt=""></button>`).join('')}</div>`:''}</div><div class="pd-body">
+<p class="pd-fam"><i></i>${esc(f.ru)}</p><h2>${esc(p.name)}</h2><p class="pd-brand">${esc(p.brand)}</p>
+<p class="pd-desc">${esc(f.desc_ru)}</p>
+<ul class="notes">${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+<p class="lbl">Объём</p><div class="vols">${D.shop.prices.map(x=>`<button class="vol${x.ml===curMl?' on':''}" data-ml="${x.ml}" aria-pressed="${x.ml===curMl}"><b>${x.ml} мл</b><span>${fmt(x.price)}</span></button>`).join('')}</div>
+${D.shop.promo&&curMl===10?`<p class="promo-n">Акция 1 + 1: второй флакон 10 мл в подарок.</p>`:''}
+<button class="btn add" data-addcur>В корзину · ${fmt(PR[curMl])}</button>
+${sim.length?`<p class="lbl">Похожие по запаху</p><div class="sim">${sim.map(x=>`<button class="simc" data-p="${x.id}">${bottle(x)}<span>${esc(x.name)}</span></button>`).join('')}</div>`:''}
+</div></div>`;
+  if(fresh)openSheet(html,'psheet');else{overlay.querySelector('.sheet').innerHTML=`<button class="x" data-close aria-label="Закрыть">✕</button>`+html}
+}
+function totals(){
+  let sum=0,n10=0,cnt=0;cart.forEach(x=>{sum+=PR[x.ml]*x.q;cnt+=x.q;if(x.ml===10)n10+=x.q});
+  const disc=D.shop.promo?Math.floor(n10/2)*PR[10]:0;return{sum,disc,total:sum-disc,n10,cnt};
+}
+function waText(){
+  const t=totals();
+  const lines=cart.map((x,n)=>{const p=BY[x.id];return `${n+1}. ${p.brand} ${p.name}, ${x.ml} мл × ${x.q} = ${fmt(PR[x.ml]*x.q)}`});
+  if(t.disc)lines.push(`Акция 1 + 1: −${fmt(t.disc)}`);
+  if(D.shop.promo&&t.n10%2===1)lines.push('Второй флакон 10 мл по акции 1 + 1 выберу в чате.');
+  return 'Здравствуйте! Хочу заказать:\n'+lines.join('\n')+`\nИтого: ${fmt(t.total)}`;
+}
+function drawCart(fresh){
+  const t=totals();
+  const html=cart.length?`<h2>Корзина</h2><ul class="cl">${cart.map((x,n)=>{const p=BY[x.id];return `<li class="ci" style="--fc:${FAM[p.fam].color}"><button class="ci-art" data-p="${p.id}" aria-label="Открыть ${esc(p.name)}">${bottle(p)}</button><div class="ci-t"><b>${esc(p.name)}</b><small>${esc(p.brand)} · ${x.ml} мл</small><span>${fmt(PR[x.ml]*x.q)}</span></div><div class="qty"><button data-dec="${n}" aria-label="Меньше">−</button><output>${x.q}</output><button data-inc="${n}" aria-label="Больше">+</button></div></li>`}).join('')}</ul>
+<div class="sum"><div><span>Товары</span><span>${fmt(t.sum)}</span></div>${t.disc?`<div class="disc"><span>Акция 1 + 1</span><span>−${fmt(t.disc)}</span></div>`:''}<div class="tot"><span>Итого</span><b>${fmt(t.total)}</b></div></div>
+${D.shop.promo&&t.n10%2===1?`<p class="promo-n">Добавьте ещё один флакон 10 мл, он будет бесплатным.</p>`:''}
+<a class="btn wa" href="https://wa.me/${D.shop.wa}?text=${encodeURIComponent(waText())}" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>
+<p class="fine">Откроется WhatsApp с готовым сообщением на номер ${esc(D.shop.phone)}. Адрес, доставку и оплату уточним в чате.</p>`
+  :`<h2>Корзина</h2><p class="empty">Пока пусто. Выберите аромат в каталоге: у каждого есть объёмы от 5 до 30 мл.</p><button class="btn" data-close data-go="catalog">Открыть каталог</button>`;
+  if(fresh)openSheet(html,'csheet');else overlay.querySelector('.sheet').innerHTML=`<button class="x" data-close aria-label="Закрыть">✕</button>`+html;
+}
+function badge(){const c=totals().cnt;$$('.cc').forEach(e=>{e.textContent=c;e.hidden=!c});$$('.ctot').forEach(e=>e.textContent=c?fmt(totals().total):'')}
+let tt;function toast(m){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.append(e)}e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
+function add(id,ml){const x=cart.find(c=>c.id===id&&c.ml===ml);x?x.q++:cart.push({id,ml,q:1});save();badge();const b=$$('[data-cart]');b.forEach(e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')});toast(`${BY[id].name}, ${ml} мл: в корзине`)}
+/* events */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-close],[data-chip],[data-when],[data-quick],[data-p],[data-cart],[data-ml],[data-addcur],[data-ph],[data-inc],[data-dec],[data-jump]');if(!t)return;
+  const d=t.dataset;
+  if('close' in d){close();if(d.go)setTimeout(()=>$('#catalog')?.scrollIntoView({behavior:'smooth'}),230)}
+  else if(d.chip){filt=d.chip;renderChips();renderCatalog();if(T.chipScroll)$('#catalog')?.scrollIntoView({behavior:'smooth'})}
+  else if(d.when){whenI=+d.when;renderWhen()}
+  else if(d.quick){e.stopPropagation();add(d.quick,10)}
+  else if(d.p){if(!overlay.hidden&&overlay.querySelector('.psheet')){cur=BY[d.p];curMl=10;drawProduct(false);overlay.querySelector('.sheet').scrollTop=0}else{if(!overlay.hidden)close(),setTimeout(()=>product(d.p),240);else product(d.p)}}
+  else if('cart' in d){drawCart(true)}
+  else if(d.ml){curMl=+d.ml;drawProduct(false)}
+  else if(d.ph!==undefined){const i=overlay.querySelector('.pd-art>.ph');if(i)i.src='img/'+PH[cur.id][+d.ph]}
+  else if('addcur' in d){add(cur.id,curMl);close()}
+  else if(d.inc){cart[+d.inc].q++;save();badge();drawCart(false)}
+  else if(d.dec){const x=cart[+d.dec];x.q--;if(x.q<1)cart.splice(+d.dec,1);save();badge();drawCart(false)}
+  else if(d.jump){e.preventDefault();$('#'+d.jump)?.scrollIntoView({behavior:'smooth'})}
+});
+overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
+const qi=$('#q');if(qi)qi.addEventListener('input',()=>{query=qi.value.trim();renderCatalog()});
+renderStatic();renderChips();renderCatalog();renderWhen();badge();
+T.after&&T.after({P,FAM,bottle,BY});
+}
+</script>
+<a href="./" style="position:fixed;top:calc(2px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:99;font:11px/1 sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:0 0 10px 10px;text-decoration:none">← все варианты</a></body></html>
