@@ -57,7 +57,7 @@
   const bimg = (fam, vol) => C.brand.bottle ? fill(C.brand.bottle, { family: fam, vol }) : "";
   const bottleEl = (p, vol, cls = "") => bimg(p.family, vol) ? `<img class="${cls}" src="${esc(bimg(p.family, vol))}" alt="" loading="lazy">` : bottle(p, cls || "bt");
   const pic = (p, vol = 30) => p.photo
-    ? `<div class="pic ph" style="${famS(p.family)}"><img src="${esc(p.photo)}" alt="${esc(p.brand + " " + p.name)}" loading="lazy"></div>`
+    ? `<div class="pic ph" style="${famS(p.family)}"><img class="o" src="${esc(p.photo)}" alt="${esc(p.brand + " " + p.name)}" loading="lazy"></div>`
     : `<div class="pic ${bimg(p.family, vol) ? "ph" : ""}" style="${famS(p.family)}">${bottleEl(p, vol)}</div>`;
 
   const heartI = '<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/></svg>';
@@ -85,7 +85,7 @@
     const list = P.filter(p => hit(p) && (!st.brand || p.brand === st.brand)).sort((a, b) => f ? (b.family === f) - (a.family === f) || order(a) - order(b) : FKEYS.indexOf(a.family) - FKEYS.indexOf(b.family) || order(a) - order(b));
     return `<section class="lead"><div class="in"><h1>${f ? fName(FAM[f]) : tx("allTitle")}</h1><p>${f ? fDesc(FAM[f]) : tx("onePriceSub")}</p></div></section>
     <div class="solid"><section class="in" style="padding-block:22px 80px"><div class="chips"><a href="#catalog" class="${f ? "" : "on"}">${tx("allTitle")}</a>${C.families.map(x => `<a href="#${x.id}" class="${x.id === f ? "on" : ""}" style="--c:${x.color}"><i class="dot"></i>${fName(x, 1)}</a>`).join("")}</div>
-    <div class="bar2"><select id="brand" aria-label="${u().brand}"><option value="">${u().brand}</option>${brands.map(b => `<option ${b === st.brand ? "selected" : ""}>${esc(b)}</option>`).join("")}</select>${f ? `<label><input type="checkbox" id="also" ${st.also ? "checked" : ""}>${u().also}</label>` : ""}<span class="cnt mut">${u().pcs(list.length)}</span></div>
+    <div class="bar"><select id="brand" aria-label="${u().brand}"><option value="">${u().brand}</option>${brands.map(b => `<option ${b === st.brand ? "selected" : ""}>${esc(b)}</option>`).join("")}</select>${f ? `<label><input type="checkbox" id="also" ${st.also ? "checked" : ""}>${u().also}</label>` : ""}<span class="cnt mut">${u().pcs(list.length)}</span></div>
     <div class="grid">${list.map(card).join("")}</div></section></div>`;
   }
 
@@ -95,7 +95,7 @@
     const rows = [[u().fam, `<a href="#${p.family}"><u>${fName(FAM[p.family])}</u></a>`], p.also.length && [u().alsoS, p.also.filter(k => FAM[k]).map(k => fName(FAM[k]).toLowerCase()).join(", ")], p.notes.length && [u().notes, p.notes.map(n => esc(noteName(n))).join(", ")], [u().deliv, tx("deliveryShort")]].filter(Boolean);
     const d = p.desc?.[L] || p.desc?.ru;
     return `<section class="in" style="${famS(p.family)};padding-bottom:80px"><div class="crumb"><a href="#catalog">${u().cat}</a> / <a href="#${p.family}">${fName(FAM[p.family])}</a></div>
-    <div class="prod"><div class="pic ${p.photo || bimg(p.family, pv.vol) ? "ph" : ""}" style="${famS(p.family)}">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.brand + " " + p.name)}"><figure>${bottleEl(p, pv.vol)}<figcaption>${tx("yourBottle", { vol: pv.vol })}</figcaption></figure>` : `${bottleEl(p, pv.vol)}<figure class="cap"><figcaption>${tx("yourBottle", { vol: pv.vol })}</figcaption></figure>`}</div>
+    <div class="prod"><div class="pic" style="${famS(p.family)}">${p.photo ? `<img class="o" src="${esc(p.photo)}" alt="${esc(p.brand + " " + p.name)}">` : ""}<figure class="${p.photo ? "" : "big"}">${bottleEl(p, pv.vol)}<figcaption>${tx("yourBottle", { vol: pv.vol })}</figcaption></figure></div>
     <div class="side"><div><div class="b">${esc(p.brand)}</div><h1>${esc(p.name)}</h1></div><div class="price">${money(PR[pv.vol])}</div><div class="vols">${VOL.map(v => volB(v, pv.vol)).join("")}</div>${promo() && pv.vol === 10 ? `<p class="note">${tx("promoNote")}</p>` : ""}
     <div class="buy">${buyB(p, pv.vol)}${heart(p.id)}</div><button class="btn line" data-add="${p.id}|${pv.vol}">${tx("toCart")}</button><p class="mut sm">${tx("afterOrder")}</p>${d ? `<p class="desc">${esc(d)}</p>` : ""}<dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></div></div>
     ${sim.length ? `<div class="head" style="margin-top:70px"><h2>${tx("similar")}</h2></div><div class="grid">${sim.map(card).join("")}</div>` : ""}</section>`;
@@ -117,7 +117,7 @@
   }
   const favV = () => `<section class="in" style="padding-block:38px 80px"><h1 style="margin-bottom:24px">${u().fav}</h1>${fav.length ? `<div class="grid">${fav.map(by).filter(Boolean).map(card).join("")}</div>` : `<div class="empty"><p class="mut">${u().none}</p><a class="btn" href="#catalog">${u().reset}</a></div>`}</section>`;
 
-  const logoHTML = () => C.brand.logo ? `<img src="${esc(C.brand.logo)}" alt="${esc(C.brand.name)}">` : `<b>${esc(C.brand.name)}</b>${C.brand.sub ? `<small>${esc(C.brand.sub)}</small>` : ""}`;
+  const logoHTML = () => C.brand.logo ? `<img src="${esc(C.brand.logo)}" alt="${esc(C.brand.title || C.brand.name)}">` : `<b class="wm">${esc(C.brand.name)}</b>${C.brand.sub ? `<small class="wm2">${esc(C.brand.sub)}</small>` : ""}`;
   function shell(h) {
     const n = Object.values(cart).reduce((a, b) => a + b, 0) || "", tab = ["home", "cart", "favorites"].includes(h) ? h : "catalog";
     document.documentElement.lang = L;
@@ -125,12 +125,13 @@
     $("#logo").innerHTML = logoHTML();
     $("#nav").innerHTML = [["catalog", tx("navCatalog")], ["info", tx("navInfo")]].map(([k, x]) => `<a href="#${k}" class="${h === k ? "on" : ""}">${x}</a>`).join("");
     $("#lang").textContent = L === "ru" ? "ҚАЗ" : "РУС";
+    $("#tel").textContent = C.shop.phone || ""; $("#tel").href = "tel:" + String(C.shop.phone || "").replace(/[^\d+]/g, "");
     $("#q").placeholder = u().search;
     $("#bfav b").textContent = fav.length || ""; $("#bcart b").textContent = n;
     const I = { home: '<path d="M4 11 12 4l8 7v9H4z"/>', catalog: '<path d="M4 6h16M4 12h16M4 18h10"/>', favorites: '<path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/>', cart: '<path d="M5 8h14l1 12H4L5 8Zm4 0a3 3 0 0 1 6 0"/>' };
     $("#tabs").innerHTML = [["home", u().home], ["catalog", u().cat], ["favorites", u().fav, fav.length || ""], ["cart", u().cart, n]].map(([k, x, b]) => `<a href="#${k}" class="${k === tab ? "on" : ""}"><svg viewBox="0 0 24 24">${I[k]}</svg>${x}<b>${b ?? ""}</b></a>`).join("");
     const ph = C.shop.phone ? `<b><a href="tel:${esc(C.shop.phone.replace(/[^\d+]/g, ""))}">${esc(C.shop.phone)}</a></b>` : "";
-    $("#foot").innerHTML = `<div class="in"><a href="#home" class="logo">${logoHTML()}</a><div>${ph}${waNum() ? `<a target="_blank" rel="noopener" href="${wa("")}"><u>WhatsApp</u></a>` : ""}</div><div><span>${esc(C.shop.address?.[L] || C.shop.address?.ru || "")}</span><span>${u().deliv}: ${tx("deliveryShort").toLowerCase().replace("казахстан", "Казахстан").replace("қазақстан", "Қазақстан")}</span></div><small>${tx("legal")}</small></div>`;
+    $("#foot").innerHTML = `<div class="in"><a href="#home" class="flogo">${logoHTML()}</a><div><div>${C.shop.phone ? `<b>${esc(C.shop.phone)}</b>` : ""}${waNum() ? `<a target="_blank" rel="noopener" href="${wa("")}"><u>WhatsApp</u></a>` : ""}</div></div><div><div><span>${esc(C.shop.address?.[L] || C.shop.address?.ru || "")}</span><span>${u().deliv}: ${tx("deliveryShort").toLowerCase().replace("казахстан", "Казахстан").replace("қазақстан", "Қазақстан")}</span></div></div><small>${tx("legal")}</small></div>`;
   }
 
   // фон: картинка из админки + 3D-анимация флаконов (кадры одного проезда камеры).
@@ -155,7 +156,8 @@
     function draw() {
       const a = Math.floor(cur), f = cur - a, n = near(Math.round(cur));
       // на главной первый экран — ваш фон, дальше плавно появляются флаконы
-      cv.style.opacity = mode === 0 ? Math.min(1, cur / (S * .7)) : 1;
+      cv.style.opacity = mode === 0 && C.background ? Math.min(1, cur / (S * .7)) : "";
+      $("#bg").style.setProperty("--s", set === "m" ? 1 : mode === 0 ? Math.min(1, cur / 10) : mode ? 1 : 0);
       if (n < 0) return;
       g.globalAlpha = 1; g.clearRect(0, 0, cv.width, cv.height);
       if (f > .02 && ok(a) && ok(a + 1)) { paint(a, 1); paint(a + 1, f) } else paint(n, 1);

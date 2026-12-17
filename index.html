@@ -8,9 +8,9 @@
 <meta name="claude:search" content="Тёмный сайт-каталог парфюмерии на чёрно-золотом фоне. Ароматы сгруппированы по запаху, есть избранное, корзина и заказ в WhatsApp, русский и казахский языки.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2214%22 text-anchor=%22middle%22 fill=%22%23d4ad62%22 font-family=%22serif%22%3EA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="pg home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -20,26 +20,27 @@
   <linearGradient id="gShine" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
  </defs>
 </svg>
-<div id="bg" aria-hidden="true"><img id="bgimg" alt=""><canvas id="seq"></canvas></div>
-<a id="promo" href="#catalog" hidden></a>
-<header class="top">
- <div class="in bar">
+<a id="promo" class="promo" href="#catalog" hidden></a>
+<header>
+ <div class="in">
   <a href="#home" class="logo" id="logo"></a>
   <nav id="nav"></nav>
-  <div class="icons">
-   <button id="lang" type="button">ҚАЗ</button>
-   <button id="bsearch" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
-   <a href="#favorites" id="bfav"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/></svg><b></b></a>
-   <a href="#cart" id="bcart"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Zm4 0a3 3 0 0 1 6 0"/></svg><b></b></a>
+  <div class="tools">
+   <a class="tel" id="tel" href="#"></a>
+   <button id="lang" class="txt" type="button">ҚАЗ</button>
+   <button id="bsearch" class="ic" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+   <a href="#favorites" id="bfav" class="ic"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/></svg><b></b></a>
+   <a href="#cart" id="bcart" class="ic"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Zm4 0a3 3 0 0 1 6 0"/></svg><b></b></a>
   </div>
  </div>
- <div id="sbox" hidden><div class="in"><input id="q" type="search" autocomplete="off"><div id="sres"></div></div></div>
 </header>
+<div id="sbox" hidden><div class="in"><input id="q" type="search" autocomplete="off"><div id="sres"></div></div></div>
+<div id="bg" aria-hidden="true"><img id="bgimg" alt=""><canvas id="seq"></canvas></div>
 <main id="app"></main>
 <footer id="foot"></footer>
 <nav id="tabs"></nav>
 <dialog id="quick"></dialog>
 <div id="toast" hidden></div>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
