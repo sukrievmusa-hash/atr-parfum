@@ -7,6 +7,11 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0a09">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="ATR админка">
 <link rel="icon" href="icon-192.png">
 <title>ATR — установить админку</title>
 <style>
@@ -25,6 +30,7 @@ h1{font-size:26px;margin:6px 0 4px}
 .bar i{display:block;height:100%;width:0;background:#d4ad62;transition:width .15s}
 #zs,#is{margin-top:10px;font-size:14px;min-height:20px;color:#a9a194}
 .ok{color:#7fcf8a!important}.err{color:#e0645c!important}
+.st{display:flex;gap:12px;align-items:flex-start;margin:12px 0;font-size:16px;line-height:1.45}.st>b{flex:none;width:32px;height:32px;border-radius:50%;background:#d4ad62;color:#140e04;display:grid;place-items:center;font-size:16px}.ic{display:inline-flex;vertical-align:middle;padding:2px 6px;border:1px solid #5a5446;border-radius:8px;color:#d4ad62}
 ol{margin:8px 0 4px 22px;color:#cfc8ba;font-size:15px}li{margin:5px 0}
 a{color:#d4ad62}
 </style>
@@ -33,25 +39,39 @@ a{color:#d4ad62}
 <h1>Админка на телефон</h1>
 <p class="lead">Установите управление магазином как приложение.</p>
 
-<div class="card"><h2>Приложение «ATR»</h2>
-<p>Значок «ATR» появится на главном экране телефона. Нажали на него, и сразу открывается редактор магазина, без поиска ссылки.</p>
+<div class="card" id="c-and"><h2>Приложение «ATR»</h2>
+<p>Значок «ATR» появится на главном экране телефона. Нажали на него, и сразу открывается редактор магазина.</p>
 <button class="big" id="inst">Установить админку на телефон</button>
 <div id="is"></div>
-<div id="manual" hidden><ol><li>Нажмите меню браузера: три точки в углу (на iPhone: кнопка «Поделиться»).</li><li>Выберите «Установить приложение» или «Добавить на главный экран».</li><li>Подтвердите. Значок появится на экране.</li></ol></div></div>
+<div id="manual" hidden><ol><li>Нажмите меню браузера: три точки в правом верхнем углу.</li><li>Выберите «Установить приложение» или «Добавить на главный экран».</li><li>Подтвердите. Значок появится на экране.</li></ol></div></div>
+
+<div class="card" id="c-ios" hidden><h2>Установка на iPhone</h2>
+<p>На iPhone браузер не умеет ставить приложение одной кнопкой. Это правило Apple, но занимает 10 секунд:</p>
+<div class="st"><b>1</b><div>Нажмите кнопку <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span> <b>«Поделиться»</b>. В Safari она внизу по центру, в других браузерах вверху рядом с адресом.</div></div>
+<div class="st"><b>2</b><div>В открывшемся меню прокрутите вниз и выберите <b>«На экран “Домой”»</b> <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span>.</div></div>
+<div class="st"><b>3</b><div>Нажмите <b>«Добавить»</b> в правом верхнем углу. Значок «ATR» появится на главном экране.</div></div>
+<p style="font-size:14px;color:#a9a194;margin-top:12px">Откроете приложение впервые, и оно попросит войти ключом доступа ещё раз. Это нужно один раз, потому что на iPhone приложение и браузер не делятся данными.</p>
+<div id="inapp" hidden style="margin-top:12px;padding:12px;border-radius:12px;background:#2a1a17;color:#f0b4ac;font-size:14px">Похоже, ссылка открыта внутри другого приложения (Telegram, Instagram или WhatsApp), оттуда установить нельзя. Нажмите кнопку ниже, откройте ссылку в Safari и повторите шаги.</div>
+<button class="big sec" id="copy">Скопировать ссылку для Safari</button><div id="cs"></div></div>
 
 <a class="big sec" href="admin.html">Открыть админку</a>
 <a class="big sec" href="./" style="margin-top:10px">Открыть сайт</a>
 </div>
 <script>
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),ua=navigator.userAgent;
+const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const inapp=/FBAN|FBAV|Instagram|Telegram|WhatsApp|Line\/|MiuiBrowser|; wv\)|GSA\//i.test(ua);
+// открыто как установленное приложение: сразу в админку
+if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){location.replace("admin.html")}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(ios){$("#c-and").hidden=true;$("#c-ios").hidden=false;if(inapp)$("#inapp").hidden=false}
 let dp=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e});
 addEventListener("appinstalled",()=>{$("#is").className="ok";$("#is").textContent="Готово! Значок «ATR» уже на главном экране."});
-if(matchMedia("(display-mode: standalone)").matches){$("#inst").disabled=true;$("#inst").textContent="Приложение уже установлено"}
 $("#inst").onclick=async()=>{
   if(dp){dp.prompt();const r=await dp.userChoice;dp=null;$("#is").textContent=r.outcome==="accepted"?"Устанавливаю…":"Установка отменена. Можно нажать ещё раз.";return}
-  $("#manual").hidden=false;$("#is").textContent="Браузер не показал окно установки сам. Сделайте так:";
+  $("#manual").hidden=false;$("#is").textContent=inapp?"Откройте эту ссылку в Chrome (кнопка меню, «Открыть в браузере»), затем нажмите кнопку ещё раз. Или сделайте так:":"Браузер не показал окно установки сам. Сделайте так:";
 };
+$("#copy").onclick=async()=>{const u=location.href.split("#")[0];try{await navigator.clipboard.writeText(u);$("#cs").className="ok";$("#cs").textContent="Ссылка скопирована. Откройте Safari и вставьте её в адресную строку."}catch(e){$("#cs").textContent=u}};
 </script>
 </body></html>
