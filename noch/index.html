@@ -107,7 +107,7 @@ a{color:inherit}
 .qv:active{background:var(--acc);color:var(--onacc)}
 .qk .link{display:block;margin:14px auto 0;min-height:44px}
 .done{text-align:center;padding:12px 0 4px}
-.ok{width:64px;height:64px;border-radius:50%;background:#1fa855;color:#fff;font-size:32px;display:grid;place-items:center;margin:0 auto 14px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:#1fa855;color:#fff;font-size:32px;display:grid;place-items:center;margin:0 auto 14px}
 .done h2{font-size:28px}.done p{color:var(--mut);margin-top:6px}
 .btn.ghost2{background:none;border:1px solid var(--line);color:var(--ink);margin-top:10px}
 
@@ -241,7 +241,7 @@ if(x.status===200){var r=JSON.parse(x.responseText);
 if(dr&&dr.D&&dr.sha===r.sha){window.__D=dr.D;window.__PH=dr.D.ph;window.__SHA=r.sha;window.__LOCAL=dr.local||{};window.__DIRTY=true}
 else{if(dr){localStorage.removeItem("noch_draft");window.__RESET=true}var j=JSON.parse(decodeURIComponent(escape(atob(r.content.replace(/\n/g,"")))));j.hidden=j.hidden||[];window.__SHA=r.sha;window.__D=j;window.__PH=j.ph}}
 else window.__ERR=x.status}
-else{x=new XMLHttpRequest();x.open("GET","data.json?t="+Math.floor(Date.now()/30000),false);x.send();if(x.status===200){var j2=JSON.parse(x.responseText);if(j2&&j2.build&&j2.build!=="1797534769"&&!/[?&]b=/.test(location.search)){location.replace(location.pathname+"?b="+j2.build+location.hash);return}if(j2&&j2.p&&j2.ph){window.__D=j2;window.__PH=j2.ph}}}}catch(e){window.__ERR=window.__ERR||"net"}})()</script>
+else{x=new XMLHttpRequest();x.open("GET","data.json?t="+Math.floor(Date.now()/30000),false);x.send();if(x.status===200){var j2=JSON.parse(x.responseText);if(j2&&j2.build&&j2.build!=="1797535120"&&!/[?&]b=/.test(location.search)){location.replace(location.pathname+"?b="+j2.build+location.hash);return}if(j2&&j2.p&&j2.ph){window.__D=j2;window.__PH=j2.ph}}}}catch(e){window.__ERR=window.__ERR||"net"}})()</script>
 <script>window.THEME={key:'noch',group:true,
 bottle:{cap:'#d8b46a',cap2:'#6e5524',glass:'rgba(255,255,255,.10)',edge:'rgba(216,180,106,.55)',label:'#0e0d0b',ink:'#d8b46a'},
 groupHead:(f,n,c)=>`<div class="gh" data-fam="${f.id}"><span class="n"></span><h3>${f.ru}</h3><p>${f.desc_ru} · ${c} шт.</p></div>`,
