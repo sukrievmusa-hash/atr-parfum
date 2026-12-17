@@ -367,7 +367,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-louis-vuitton-l-immensite",
@@ -387,7 +387,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-ex-nihilo-blue-talisman",
@@ -408,7 +408,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-creed-silver-mountain-water",
@@ -428,7 +428,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-roja-isola-blu",
@@ -446,7 +446,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-xerjoff-torino-21",
@@ -465,7 +465,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-antonio-banderas-blue",
@@ -481,7 +481,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-yves-saint-laurent-y",
@@ -501,7 +501,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-orto-parisi-megamare",
@@ -520,7 +520,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-parfums-de-marly-greenley",
@@ -541,7 +541,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-louis-vuitton-afternoon-swim",
@@ -561,7 +561,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-louis-vuitton-meteore",
@@ -582,7 +582,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-louis-vuitton-imagination",
@@ -602,7 +602,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-louis-vuitton-symphony",
@@ -622,7 +622,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-bvlgari-tygar",
@@ -642,7 +642,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-roja-elysium",
@@ -663,7 +663,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-roja-burlington",
@@ -679,7 +679,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-clinique-happy-for-men",
@@ -698,7 +698,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-mancera-cedrat-boise",
@@ -719,7 +719,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-boadicea-the-victorious-tiger",
@@ -736,7 +736,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-creed-aventus",
@@ -757,7 +757,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-nishane-hacivat",
@@ -773,7 +773,7 @@
     "бергамот",
     "дубовый мох"
    ],
-   "photo": "https://bey-perfumelxs.netlify.app/img/o_nishane-hacivat.webp",
+   "photo": "img/p/p-nishane-hacivat.webp",
    "desc": {
     "ru": "",
     "kk": ""
@@ -799,7 +799,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-maison-crivelli-hibiscus-mahajad",
@@ -820,7 +820,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-vilhelm-parfumerie-mango-skin",
@@ -838,7 +838,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-memo-paris-madurai",
@@ -858,7 +858,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-trussardi-donna",
@@ -877,7 +877,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-nishane-ani",
@@ -892,7 +892,7 @@
     "ваниль",
     "кардамон"
    ],
-   "photo": "https://bey-perfumelxs.netlify.app/img/o_nishane-ani.webp",
+   "photo": "img/p/p-nishane-ani.webp",
    "desc": {
     "ru": "",
     "kk": ""
@@ -917,7 +917,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-parfums-de-marly-althair",
@@ -937,7 +937,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-parfums-de-marly-layton",
@@ -957,7 +957,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-mancera-instant-crush",
@@ -977,7 +977,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-tom-ford-black-orchid",
@@ -992,7 +992,7 @@
     "шоколад",
     "пачули"
    ],
-   "photo": "",
+   "photo": "img/p/p-tom-ford-black-orchid.webp",
    "desc": {
     "ru": "",
     "kk": ""
@@ -1013,7 +1013,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-clive-christian-hedonistic",
@@ -1029,7 +1029,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-essential-parfums-bois-imperial",
@@ -1044,7 +1044,7 @@
     "перец",
     "ветивер"
    ],
-   "photo": "https://bey-perfumelxs.netlify.app/img/o_essential-parfums-bois-imperial.webp",
+   "photo": "img/p/p-essential-parfums-bois-imperial.webp",
    "desc": {
     "ru": "",
     "kk": ""
@@ -1069,7 +1069,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-creed-absolu-aventus",
@@ -1085,7 +1085,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-creed-wild-vetiver",
@@ -1103,7 +1103,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-escentric-molecules-molecule-02",
@@ -1121,7 +1121,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-roja-oligarch",
@@ -1137,7 +1137,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-byredo-absolu",
@@ -1151,7 +1151,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-tom-ford-ombre-leather",
@@ -1166,7 +1166,7 @@
     "кардамон",
     "жасмин"
    ],
-   "photo": "",
+   "photo": "img/p/p-tom-ford-ombre-leather.webp",
    "desc": {
     "ru": "",
     "kk": ""
@@ -1191,7 +1191,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-ormonde-jayne-montabaco",
@@ -1211,7 +1211,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-initio-oud-for-greatness",
@@ -1231,7 +1231,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-louis-vuitton-ombre-nomade",
@@ -1246,7 +1246,7 @@
     "малина",
     "ладан"
    ],
-   "photo": "https://bey-perfumelxs.netlify.app/img/o_louis-vuitton-ombre-nomade.webp",
+   "photo": "img/p/p-louis-vuitton-ombre-nomade.webp",
    "desc": {
     "ru": "",
     "kk": ""
@@ -1272,7 +1272,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-maison-crivelli-oud-maracuja",
@@ -1293,7 +1293,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-montale-arabians-tonka",
@@ -1313,7 +1313,7 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "p-clive-christian-blonde-amber",
@@ -1328,6 +1328,138 @@
     "амбра"
    ],
    "photo": "https://bey-perfumelxs.netlify.app/img/o_clive-christian-blonde-amber.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": true
+  },
+  {
+   "id": "p-tom-ford-tobacco-vanille",
+   "brand": "Tom Ford",
+   "name": "Tobacco Vanille",
+   "family": "leather",
+   "also": [
+    "sweet"
+   ],
+   "notes": [
+    "табак",
+    "ваниль",
+    "специи"
+   ],
+   "photo": "img/p/p-tom-ford-tobacco-vanille.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-jo-malone-wood-sage-sea-salt",
+   "brand": "Jo Malone",
+   "name": "Wood Sage & Sea Salt",
+   "family": "fresh",
+   "also": [
+    "wood"
+   ],
+   "notes": [
+    "шалфей",
+    "морские ноты"
+   ],
+   "photo": "img/p/p-jo-malone-wood-sage-sea-salt.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-hugo-boss-bottled",
+   "brand": "Hugo Boss",
+   "name": "Boss Bottled",
+   "family": "wood",
+   "also": [],
+   "notes": [
+    "яблоко",
+    "корица",
+    "кедр"
+   ],
+   "photo": "img/p/p-hugo-boss-bottled.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-attar-musk-kashmir",
+   "brand": "Attar Collection",
+   "name": "Musk Kashmir",
+   "family": "sweet",
+   "also": [],
+   "notes": [
+    "мускус",
+    "ваниль",
+    "амбра"
+   ],
+   "photo": "img/p/p-attar-musk-kashmir.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-tom-ford-oud-wood",
+   "brand": "Tom Ford",
+   "name": "Oud Wood",
+   "family": "oud",
+   "also": [
+    "wood"
+   ],
+   "notes": [
+    "уд",
+    "кардамон",
+    "тонка"
+   ],
+   "photo": "img/p/p-tom-ford-oud-wood.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-byredo-bal-d-afrique",
+   "brand": "Byredo",
+   "name": "Bal d'Afrique",
+   "family": "wood",
+   "also": [
+    "citrus"
+   ],
+   "notes": [
+    "бергамот",
+    "ветивер",
+    "мускус"
+   ],
+   "photo": "img/p/p-byredo-bal-d-afrique.webp",
+   "desc": {
+    "ru": "",
+    "kk": ""
+   },
+   "hidden": false
+  },
+  {
+   "id": "p-zielinski-rozen-black-pepper-amber",
+   "brand": "Zielinski & Rozen",
+   "name": "Black Pepper & Amber",
+   "family": "oud",
+   "also": [],
+   "notes": [
+    "перец",
+    "амбра"
+   ],
+   "photo": "img/p/p-zielinski-rozen-black-pepper-amber.webp",
    "desc": {
     "ru": "",
     "kk": ""

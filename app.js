@@ -20,6 +20,7 @@
   const PR = Object.fromEntries(C.shop.prices.map(x => [x.ml, x.price])), VOL = C.shop.prices.map(x => x.ml);
   const V10 = VOL.includes(10) ? 10 : VOL[Math.min(1, VOL.length - 1)];
   const by = id => P.find(p => p.id === id), isP = id => !!by(id);
+  const FU = C.families.filter(f => P.some(p => p.family === f.id)), WH = (C.when || []).filter(w => w.items.some(isP));
 
   let L = store.get("lang", "ru") === "kk" ? "kk" : "ru";
   let fav = store.get("fav", []).filter(isP);
@@ -69,10 +70,10 @@
   const order = p => (p.photo ? 0 : 1);
 
   function home() {
-    return `<section class="stop first"><div class="in"><h1>${tx("heroTitle")}</h1><p>${tx("heroSub")}</p><div class="fams">${C.families.map(f => `<a href="#${f.id}" style="--c:${f.color}"><i class="dot"></i>${fName(f, 1)}</a>`).join("")}</div></div></section>
+    return `<section class="stop first"><div class="in"><h1>${tx("heroTitle")}</h1><p>${tx("heroSub")}</p><div class="fams">${FU.map(f => `<a href="#${f.id}" style="--c:${f.color}"><i class="dot"></i>${fName(f, 1)}</a>`).join("")}</div></div></section>
     ${C.families.map(f => { const l = P.filter(p => p.family === f.id); if (!l.length) return ""; return `<section class="stop" style="${famS(f.id)}"><div class="in"><div class="say"><h2>${fName(f)}</h2><p>${fDesc(f)}</p><div class="mini">${[...l].sort((a, b) => order(a) - order(b)).slice(0, 4).map(p => `<a href="#${p.id}">${pic(p)}<span>${esc(p.name)}</span></a>`).join("")}</div><a class="btn" href="#${f.id}">${u().seeAll(u().pcs(l.length))}</a></div></div></section>` }).join("")}
     <div class="solid"><section class="sec in"><div class="head"><h2>${tx("onePriceTitle")}</h2><p class="mut">${tx("onePriceSub")}</p></div><div class="sizes">${VOL.map((v, i) => { const f = FAM.sweet ? "sweet" : FKEYS[0], im = bimg(f, v); return `<div>${im ? `<div class="pic ph" style="--bg:${FAM[f].bg}"><img src="${esc(im)}" alt="" loading="lazy"></div>` : `<div class="pic" style="--c:#d4ad62">${bottle(null, "bt").replace('class="bt"', `class="bt" style="width:${38 + i * 9}%"`)}</div>`}<b>${money(PR[v])}</b><span>${v} ${u().ml}</span></div>` }).join("")}</div></section>
-    ${C.when?.length ? `<section class="in" style="padding-bottom:clamp(44px,6vw,88px)"><div class="head"><h2>${tx("whenTitle")}</h2></div><div class="when">${C.when.map(w => `<div><h3>${esc(w[L] || w.ru)}</h3>${w.items.map(by).filter(Boolean).map(p => `<a href="#${p.id}">${pic(p)}<span><b>${esc(p.name)}</b><small>${esc(p.brand)}</small></span></a>`).join("")}</div>`).join("")}</div></section>` : ""}
+    ${WH.length ? `<section class="in" style="padding-bottom:clamp(44px,6vw,88px)"><div class="head"><h2>${tx("whenTitle")}</h2></div><div class="when">${WH.map(w => `<div><h3>${esc(w[L] || w.ru)}</h3>${w.items.map(by).filter(Boolean).map(p => `<a href="#${p.id}">${pic(p)}<span><b>${esc(p.name)}</b><small>${esc(p.brand)}</small></span></a>`).join("")}</div>`).join("")}</div></section>` : ""}
     ${info()}</div>`;
   }
   const infoItems = () => [[raw("addressTitle"), C.shop.address?.[L] || C.shop.address?.ru || ""], ...(C.info || []).map(i => [i.h[L] || i.h.ru, i.p[L] || i.p.ru])];
@@ -84,7 +85,7 @@
     if (st.brand && !brands.includes(st.brand)) st.brand = "";
     const list = P.filter(p => hit(p) && (!st.brand || p.brand === st.brand)).sort((a, b) => f ? (b.family === f) - (a.family === f) || order(a) - order(b) : FKEYS.indexOf(a.family) - FKEYS.indexOf(b.family) || order(a) - order(b));
     return `<section class="lead"><div class="in"><h1>${f ? fName(FAM[f]) : tx("allTitle")}</h1><p>${f ? fDesc(FAM[f]) : tx("onePriceSub")}</p></div></section>
-    <div class="solid"><section class="in" style="padding-block:22px 80px"><div class="chips"><a href="#catalog" class="${f ? "" : "on"}">${tx("allTitle")}</a>${C.families.map(x => `<a href="#${x.id}" class="${x.id === f ? "on" : ""}" style="--c:${x.color}"><i class="dot"></i>${fName(x, 1)}</a>`).join("")}</div>
+    <div class="solid"><section class="in" style="padding-block:22px 80px"><div class="chips"><a href="#catalog" class="${f ? "" : "on"}">${tx("allTitle")}</a>${FU.map(x => `<a href="#${x.id}" class="${x.id === f ? "on" : ""}" style="--c:${x.color}"><i class="dot"></i>${fName(x, 1)}</a>`).join("")}</div>
     <div class="bar"><select id="brand" aria-label="${u().brand}"><option value="">${u().brand}</option>${brands.map(b => `<option ${b === st.brand ? "selected" : ""}>${esc(b)}</option>`).join("")}</select>${f ? `<label><input type="checkbox" id="also" ${st.also ? "checked" : ""}>${u().also}</label>` : ""}<span class="cnt mut">${u().pcs(list.length)}</span></div>
     <div class="grid">${list.map(card).join("")}</div></section></div>`;
   }
@@ -95,7 +96,7 @@
     const rows = [[u().fam, `<a href="#${p.family}"><u>${fName(FAM[p.family])}</u></a>`], p.also.length && [u().alsoS, p.also.filter(k => FAM[k]).map(k => fName(FAM[k]).toLowerCase()).join(", ")], p.notes.length && [u().notes, p.notes.map(n => esc(noteName(n))).join(", ")], [u().deliv, tx("deliveryShort")]].filter(Boolean);
     const d = p.desc?.[L] || p.desc?.ru;
     return `<section class="in" style="${famS(p.family)};padding-bottom:80px"><div class="crumb"><a href="#catalog">${u().cat}</a> / <a href="#${p.family}">${fName(FAM[p.family])}</a></div>
-    <div class="prod"><div class="pic" style="${famS(p.family)}">${p.photo ? `<img class="o" src="${esc(p.photo)}" alt="${esc(p.brand + " " + p.name)}">` : ""}<figure class="${p.photo ? "" : "big"}">${bottleEl(p, pv.vol)}<figcaption>${tx("yourBottle", { vol: pv.vol })}</figcaption></figure></div>
+    <div class="prod"><div class="pic" style="${famS(p.family)}">${p.photo ? `<img class="o" src="${esc(p.photo)}" alt="${esc(p.brand + " " + p.name)}">` : ""}${p.photo ? "" : `<figure class="big">${bottleEl(p, pv.vol)}<figcaption>${tx("yourBottle", { vol: pv.vol })}</figcaption></figure>`}</div>
     <div class="side"><div><div class="b">${esc(p.brand)}</div><h1>${esc(p.name)}</h1></div><div class="price">${money(PR[pv.vol])}</div><div class="vols">${VOL.map(v => volB(v, pv.vol)).join("")}</div>${promo() && pv.vol === 10 ? `<p class="note">${tx("promoNote")}</p>` : ""}
     <div class="buy">${buyB(p, pv.vol)}${heart(p.id)}</div><button class="btn line" data-add="${p.id}|${pv.vol}">${tx("toCart")}</button><p class="mut sm">${tx("afterOrder")}</p>${d ? `<p class="desc">${esc(d)}</p>` : ""}<dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></div></div>
     ${sim.length ? `<div class="head" style="margin-top:70px"><h2>${tx("similar")}</h2></div><div class="grid">${sim.map(card).join("")}</div>` : ""}</section>`;
