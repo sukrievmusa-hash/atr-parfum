@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a09">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>ATR — установить админку</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0a09;color:#f4efe6;padding:20px 16px 40px}
+.w{max-width:560px;margin:0 auto}
+h1{font-size:26px;margin:6px 0 4px}
+.lead{color:#a9a194;margin-bottom:18px}
+.card{background:#16140f;border:1px solid #2c2924;border-radius:18px;padding:18px;margin:14px 0}
+.card h2{font-size:20px;margin-bottom:6px}
+.card p{color:#cfc8ba;font-size:15px;margin:6px 0}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:68px;margin-top:14px;border:0;border-radius:14px;background:#d4ad62;color:#140e04;font:700 19px system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center;padding:10px}
+.big:disabled{opacity:.6}
+.sec{background:#2a261f;color:#f4efe6;min-height:52px;font-size:16px}
+.bar{height:10px;background:#2a261f;border-radius:5px;overflow:hidden;margin-top:14px;display:none}
+.bar i{display:block;height:100%;width:0;background:#d4ad62;transition:width .15s}
+#zs,#is{margin-top:10px;font-size:14px;min-height:20px;color:#a9a194}
+.ok{color:#7fcf8a!important}.err{color:#e0645c!important}
+ol{margin:8px 0 4px 22px;color:#cfc8ba;font-size:15px}li{margin:5px 0}
+a{color:#d4ad62}
+</style>
+</head>
+<body><div class="w">
+<h1>Админка на телефон</h1>
+<p class="lead">Установите управление магазином как приложение.</p>
+
+<div class="card"><h2>Приложение «ATR»</h2>
+<p>Значок «ATR» появится на главном экране телефона. Нажали на него, и сразу открывается редактор магазина, без поиска ссылки.</p>
+<button class="big" id="inst">Установить админку на телефон</button>
+<div id="is"></div>
+<div id="manual" hidden><ol><li>Нажмите меню браузера: три точки в углу (на iPhone: кнопка «Поделиться»).</li><li>Выберите «Установить приложение» или «Добавить на главный экран».</li><li>Подтвердите. Значок появится на экране.</li></ol></div></div>
+
+<a class="big sec" href="admin.html">Открыть админку</a>
+<a class="big sec" href="./" style="margin-top:10px">Открыть сайт</a>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+let dp=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e});
+addEventListener("appinstalled",()=>{$("#is").className="ok";$("#is").textContent="Готово! Значок «ATR» уже на главном экране."});
+if(matchMedia("(display-mode: standalone)").matches){$("#inst").disabled=true;$("#inst").textContent="Приложение уже установлено"}
+$("#inst").onclick=async()=>{
+  if(dp){dp.prompt();const r=await dp.userChoice;dp=null;$("#is").textContent=r.outcome==="accepted"?"Устанавливаю…":"Установка отменена. Можно нажать ещё раз.";return}
+  $("#manual").hidden=false;$("#is").textContent="Браузер не показал окно установки сам. Сделайте так:";
+};
+</script>
+</body></html>

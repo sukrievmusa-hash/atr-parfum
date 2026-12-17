@@ -6,6 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0a09">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Админка ATR</title>
 <style>
 :root{--gold:#d4ad62;--ink:#f4efe6;--mut:#a9a194;--line:#2c2924;--bg:#0b0a09;--card:#16140f;--red:#e0645c;--ok:#7fcf8a}
@@ -79,6 +80,7 @@ function loginView(err=""){
   <div class="two"><div><label>Владелец (логин GitHub)</label><input id="own" type="text" value="${esc(g.owner)}" autocapitalize="off"></div><div><label>Репозиторий</label><input id="rep" type="text" value="${esc(g.repo)}" autocapitalize="off"></div></div>
   <p class="err" style="margin-top:10px">${esc(err)}</p>
   <button class="btn" id="go" style="width:100%;margin-top:12px">Войти</button></div>
+  <a class="btn" href="tools.html" style="width:100%;margin:12px 0 0;min-height:60px;font-size:17px;text-decoration:none">Скачать админку на телефон</a>
   <div class="box help"><b>Как получить ключ (один раз, 2 минуты):</b><ol>
   <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">github.com → Settings → Fine-grained tokens → Generate new token</a>.</li>
   <li>Название любое. Срок: «No expiration» или 1 год.</li>

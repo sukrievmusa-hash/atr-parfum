@@ -238,6 +238,7 @@ function openHelp(){
 function openMenu(){
   sheet(`<h3>Меню</h3><div style="display:grid;gap:10px;margin-top:12px">
   <button class="eb sec" id="m-help">Как пользоваться</button>
+  <a class="eb" href="tools.html" id="m-dl" style="text-decoration:none;min-height:56px">Скачать админку на телефон</a>
   <a class="eb sec" href="./" id="m-site" style="text-decoration:none">Открыть сайт как видят клиенты</a>
   <button class="eb red" id="m-reset">Отменить все правки</button>
   <button class="eb red" id="m-out">Выйти из админки</button>
