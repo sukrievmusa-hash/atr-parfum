@@ -16,7 +16,7 @@ body.ed .bar,body.ed .cartb{display:none!important}
 body.ed header{top:30px!important}
 body.ed main{padding-top:30px}
 .ed-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(11,10,9,.97);border-top:1px solid #2c2924;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
-.ed-st{font-size:13px;min-height:18px;color:#a9a194;text-align:center;margin-bottom:6px}
+#ed-toast{position:fixed;left:12px;right:12px;top:42px;z-index:2147483000;display:none;padding:14px 16px;border-radius:14px;font:600 15px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5);background:#1d3a24;color:#c9f5d2;border:1px solid #3b7a4a}#ed-toast.err{background:#4a1f1b;color:#ffd7d3;border-color:#a8443b}.ed-st{font-size:13px;min-height:18px;color:#a9a194;text-align:center;margin-bottom:6px}
 .ed-st.ok{color:#7fcf8a}.ed-st.err{color:#e0645c}
 .ed-row{display:flex;gap:8px}
 .eb{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:10px;border:0;background:#d4ad62;color:#140e04;font:700 15px system-ui,sans-serif;cursor:pointer}
@@ -68,7 +68,7 @@ const imgSrc=k=>LOCAL[k]||"img/"+k;
 // ---------- верх и низ ----------
 ui.innerHTML=`<div class="ed-top">Режим редактирования: нажимайте на что угодно</div>
 <div class="ed-bar"><div class="ed-st" id="edst"></div><div class="ed-row"><button class="eb sec" id="e-add">+ Аромат</button><button class="eb grow" id="e-save">Сохранить на сайт</button><button class="eb sec" id="e-menu" aria-label="Меню">⋯</button></div></div><div id="edsheet"></div>`;
-const status=(t,cls)=>{const e=$("#edst");e.className="ed-st "+(cls||"");e.innerHTML=t};
+let tt;const status=(t,cls)=>{const e=$("#edst");e.className="ed-st "+(cls||"");e.innerHTML=t;if(cls==="ok"||cls==="err"){let k=$("#ed-toast");if(!k){k=document.createElement("div");k.id="ed-toast";document.body.appendChild(k)}k.className=cls;k.innerHTML=t;k.style.display="block";clearTimeout(tt);tt=setTimeout(()=>{k.style.display="none"},cls==="err"?9000:6000);k.onclick=()=>{k.style.display="none"}}};
 const refreshSt=()=>{if(dirty)status("Есть несохранённые изменения. Нажмите «Сохранить на сайт».");$("#e-save").textContent=dirty?"Сохранить на сайт •":"Сохранить на сайт"};
 function persist(){dirty=true;try{localStorage.setItem("noch_draft",JSON.stringify({D,sha:SHA,local:LOCAL,dirty:true}))}catch(e){status("Не хватает места для черновика. Сохраните на сайт.","err")}refreshSt()}
 function reload(toCatalog){try{const y0=scrollY;document.documentElement.style.overflowAnchor="none";if(window.__redraw&&window.__redraw()!==false){if(toCatalog){const c=$("#catalog");c&&c.scrollIntoView()}else scrollTo(0,y0);decorate();return}}catch(e){console.error(e)}try{sessionStorage.setItem("ed_scroll",toCatalog?"c":String(scrollY))}catch(e){}location.reload()}
