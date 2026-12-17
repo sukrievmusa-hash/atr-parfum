@@ -194,15 +194,17 @@ function openGift(){
   <label>Описание</label><textarea id="g-text">${esc(w.text)}</textarea>
   <label>Текст кнопки</label><input type="text" id="g-btn" value="${esc(D.texts.gift_btn||"Выбрать три аромата")}">
   <div class="ed-row"><div style="flex:1"><label>Цена набора, ₸</label><input type="number" inputmode="numeric" id="g-price" value="${w.price}"></div><div style="flex:1"><label>Флаконов в наборе</label><input type="number" inputmode="numeric" id="g-count" value="${w.count}"></div><div style="flex:1"><label>Объём каждого, мл</label><input type="number" inputmode="numeric" id="g-ml" value="${w.ml}"></div></div>
-  <label>Фото набора</label><div class="ed-ph">${w.photos.slice(0,1).map(k=>`<div class="p"><img src="${esc(imgSrc(k))}" alt=""></div>`).join("")}<label class="add" style="margin:0"><input type="file" accept="image/*" id="g-file" hidden>Заменить фото</label></div>
+  <label>Фото набора (первое показывается в корзине)</label><div class="ed-ph">${w.photos.map((k,i)=>`<div class="p"><img src="${esc(imgSrc(k))}" alt="" ${i?`data-main="${i}"`:""}><button data-phdel="${i}" aria-label="Убрать">✕</button>${i?"":"<i>главное</i>"}</div>`).join("")}<label class="add" style="margin:0"><input type="file" accept="image/*" id="g-file" multiple hidden>+ Фото</label></div><p class="mut">Нажмите на второе фото, чтобы сделать его главным.</p>
   <p class="ed-st" id="shst"></p>
   <div class="ed-row" style="margin-top:16px"><button class="eb grow" id="g-ok">Готово</button><button class="eb sec" id="g-x">Отмена</button></div>`;
   const bind=b=>{
-    b.onclick=e=>{const t=e.target.closest("button");if(!t)return;
-      if(t.id==="g-x")closeSheet();
+    b.onclick=e=>{const t=e.target.closest("button,img[data-main]");if(!t)return;
+      if(t.dataset.phdel!==undefined){read();if(w.photos.length<2)return;w.photos.splice(+t.dataset.phdel,1);rerender(view(),bind)}
+      else if(t.dataset.main!==undefined){read();const[k]=w.photos.splice(+t.dataset.main,1);w.photos.unshift(k);rerender(view(),bind)}
+      else if(t.id==="g-x")closeSheet();
       else if(t.id==="g-ok"){read();if(!w.title.trim()||!w.photos.length){$("#shst").className="ed-st err";$("#shst").textContent="Нужны название и фото.";return}const btn=w.btn;delete w.btn;Object.assign(S,w);if(btn&&btn!=="Выбрать три аромата")D.texts.gift_btn=btn;else delete D.texts.gift_btn;persist();closer&&closer();reload()}};
     const f=b.querySelector("#g-file");
-    if(f)f.onchange=async()=>{read();const s=$("#shst");try{s.className="ed-st";s.textContent="Загружаю фото…";w.photos=[await upload(f.files[0])]}catch(er){s.className="ed-st err";s.textContent=er.message;return}rerender(view(),bind)};
+    if(f)f.onchange=async()=>{read();const s=$("#shst");try{s.className="ed-st";s.textContent="Загружаю фото…";for(const file of f.files)w.photos.push(await upload(file))}catch(er){s.className="ed-st err";s.textContent=er.message;return}rerender(view(),bind)};
   };
   sheet(view(),bind);
 }
