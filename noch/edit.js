@@ -71,7 +71,7 @@ ui.innerHTML=`<div class="ed-top">Режим редактирования: на�
 const status=(t,cls)=>{const e=$("#edst");e.className="ed-st "+(cls||"");e.innerHTML=t};
 const refreshSt=()=>{if(dirty)status("Есть несохранённые изменения. Нажмите «Сохранить на сайт».");$("#e-save").textContent=dirty?"Сохранить на сайт •":"Сохранить на сайт"};
 function persist(){dirty=true;try{localStorage.setItem("noch_draft",JSON.stringify({D,sha:SHA,local:LOCAL,dirty:true}))}catch(e){status("Не хватает места для черновика. Сохраните на сайт.","err")}refreshSt()}
-function reload(toCatalog){try{sessionStorage.setItem("ed_scroll",toCatalog?"c":String(scrollY))}catch(e){}location.reload()}
+function reload(toCatalog){try{const y0=scrollY;document.documentElement.style.overflowAnchor="none";if(window.__redraw&&window.__redraw()!==false){if(toCatalog){const c=$("#catalog");c&&c.scrollIntoView()}else scrollTo(0,y0);decorate();return}}catch(e){console.error(e)}try{sessionStorage.setItem("ed_scroll",toCatalog?"c":String(scrollY))}catch(e){}location.reload()}
 refreshSt();
 // защита от устаревших черновиков (если страница открыта из старого кеша)
 if(window.__DIRTY){fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/${FILE}?ref=${CFG.branch}&t=${Date.now()}`,{headers:{Authorization:"Bearer "+CFG.token,Accept:"application/vnd.github+json"},cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.sha&&j.sha!==SHA){localStorage.removeItem("noch_draft");location.replace(location.pathname+"?admin=1&r="+Date.now())}}).catch(()=>{})}

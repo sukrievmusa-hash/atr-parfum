@@ -241,7 +241,7 @@ if(x.status===200){var r=JSON.parse(x.responseText);
 if(dr&&dr.D&&dr.sha===r.sha){window.__D=dr.D;window.__PH=dr.D.ph;window.__SHA=r.sha;window.__LOCAL=dr.local||{};window.__DIRTY=true}
 else{if(dr){localStorage.removeItem("noch_draft");window.__RESET=true}var j=JSON.parse(decodeURIComponent(escape(atob(r.content.replace(/\n/g,"")))));j.hidden=j.hidden||[];window.__SHA=r.sha;window.__D=j;window.__PH=j.ph}}
 else window.__ERR=x.status}
-else{x=new XMLHttpRequest();x.open("GET","data.json?t="+Math.floor(Date.now()/30000),false);x.send();if(x.status===200){var j2=JSON.parse(x.responseText);if(j2&&j2.build&&j2.build!=="1797534659"&&!/[?&]b=/.test(location.search)){location.replace(location.pathname+"?b="+j2.build+location.hash);return}if(j2&&j2.p&&j2.ph){window.__D=j2;window.__PH=j2.ph}}}}catch(e){window.__ERR=window.__ERR||"net"}})()</script>
+else{x=new XMLHttpRequest();x.open("GET","data.json?t="+Math.floor(Date.now()/30000),false);x.send();if(x.status===200){var j2=JSON.parse(x.responseText);if(j2&&j2.build&&j2.build!=="1797534769"&&!/[?&]b=/.test(location.search)){location.replace(location.pathname+"?b="+j2.build+location.hash);return}if(j2&&j2.p&&j2.ph){window.__D=j2;window.__PH=j2.ph}}}}catch(e){window.__ERR=window.__ERR||"net"}})()</script>
 <script>window.THEME={key:'noch',group:true,
 bottle:{cap:'#d8b46a',cap2:'#6e5524',glass:'rgba(255,255,255,.10)',edge:'rgba(216,180,106,.55)',label:'#0e0d0b',ink:'#d8b46a'},
 groupHead:(f,n,c)=>`<div class="gh" data-fam="${f.id}"><span class="n"></span><h3>${f.ru}</h3><p>${f.desc_ru} · ${c} шт.</p></div>`,
@@ -432,6 +432,21 @@ document.addEventListener('click',e=>{
 overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
 const qi=$('#q');if(qi)qi.addEventListener('input',()=>{query=qi.value.trim();renderCatalog()});
+const PROMO0=!!D.shop.promo;
+window.__redraw=()=>{
+ if(D.shop.promo&&!PROMO0)return false;
+ if(((D.texts&&D.texts.promo_note)||'Акция 2+1: из любых трёх флаконов одного объёма один достаётся бесплатно.')!==PN)return false;
+ const TOP=D.top||[];P.length=0;
+ D.p.filter(x=>PH[x[0]]).forEach(([id,brand,name,fam,also,notes,desc])=>P.push({id,brand,name,fam,also,notes,desc:desc||''}));
+ P.sort((a,b)=>{const x=TOP.indexOf(a.id),y=TOP.indexOf(b.id);return(x<0?1e6:x)-(y<0?1e6:y)});
+ Object.keys(BY).forEach(k=>delete BY[k]);P.forEach(p=>BY[p.id]=p);
+ D.fam.forEach(f=>{FAM[f.id]=f});
+ Object.keys(PR).forEach(k=>delete PR[k]);D.shop.prices.forEach(x=>PR[x.ml]=x.price);
+ {const TX=D.texts||{};document.querySelectorAll('[data-t]').forEach(e=>{const v=TX[e.dataset.t];if(v)e.innerHTML=String(v).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])).replace(/\*(.+?)\*/g,'<em>$1</em>')});const q=document.querySelector('#q');if(q&&TX.search_ph)q.placeholder=TX.search_ph}
+ {const n=P.length,m=n%10,h=n%100;const w=m===1&&h!==11?'аромат':(m>=2&&m<=4&&(h<12||h>14))?'аромата':'ароматов';document.querySelectorAll('.pcount').forEach(e=>e.textContent=(D.shop.countText&&!window.__EDIT)?D.shop.countText:n+' '+w)}
+ renderStatic();renderChips();renderCatalog();renderWhen();renderGift();
+ if(!D.shop.promo)document.querySelectorAll('.promo').forEach(e=>e.remove());
+ badge();return true};
 renderStatic();renderChips();renderCatalog();renderWhen();renderGift();if(!D.shop.promo)document.querySelectorAll('.promo').forEach(e=>e.remove());badge();
 T.after&&T.after({P,FAM,bottle,BY});
 }
