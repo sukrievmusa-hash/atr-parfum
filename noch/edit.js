@@ -50,6 +50,7 @@ body.ed .card{position:relative}
 .ed-help li{margin:6px 0}.ed-help ol,.ed-help ul{margin:6px 0 6px 20px}.ed-help p{margin:6px 0}
 .ed-blk{background:#1a1712;border:1px solid #2c2924;border-radius:12px;padding:10px 12px;margin-top:10px}
 `;
+{const h=document.head;[["manifest","manifest.webmanifest"],["apple-touch-icon","icon-180.png"]].forEach(([r,u])=>{const l=document.createElement("link");l.rel=r;l.href=u;h.appendChild(l)});const m=document.createElement("meta");m.name="apple-mobile-web-app-capable";m.content="yes";h.appendChild(m);const m2=document.createElement("meta");m2.name="apple-mobile-web-app-title";m2.content="ATR админка";h.appendChild(m2);document.title="ATR админка";if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 document.body.classList.add("ed");
 const ui=document.createElement("div");ui.id="edui";document.body.appendChild(ui);
@@ -73,7 +74,7 @@ function persist(){dirty=true;try{localStorage.setItem("noch_draft",JSON.stringi
 function reload(toCatalog){try{sessionStorage.setItem("ed_scroll",toCatalog?"c":String(scrollY))}catch(e){}location.reload()}
 refreshSt();
 // защита от устаревших черновиков (если страница открыта из старого кеша)
-if(window.__DIRTY){fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/${FILE}?ref=${CFG.branch}&t=${Date.now()}`,{headers:{Authorization:"Bearer "+CFG.token,Accept:"application/vnd.github+json"},cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.sha&&j.sha!==SHA){localStorage.removeItem("noch_draft");location.replace(location.pathname+"?r="+Date.now()+"#admin")}}).catch(()=>{})}
+if(window.__DIRTY){fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/${FILE}?ref=${CFG.branch}&t=${Date.now()}`,{headers:{Authorization:"Bearer "+CFG.token,Accept:"application/vnd.github+json"},cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.sha&&j.sha!==SHA){localStorage.removeItem("noch_draft");location.replace(location.pathname+"?admin=1&r="+Date.now())}}).catch(()=>{})}
 if(window.__RESET)status("Сайт был обновлён, поэтому ваши прежние несохранённые правки сброшены. Показана свежая версия.","ok");
 // возврат позиции после перезагрузки
 try{const v=sessionStorage.getItem("ed_scroll");sessionStorage.removeItem("ed_scroll");if(v)setTimeout(()=>{if(v==="c"){const c=$("#catalog");c&&c.scrollIntoView()}else scrollTo(0,+v)},60)}catch(e){}
@@ -300,7 +301,7 @@ function openMenu(){
   <button class="eb sec" id="m-x">Закрыть</button></div>`,b=>{b.onclick=e=>{const t=e.target.closest("button");if(!t)return;
     if(t.id==="m-help"){closer&&closer();openHelp()}
     else if(t.id==="m-x")closeSheet();
-    else if(t.id==="m-refresh"){t.textContent="Обновляю…";(async()=>{try{localStorage.removeItem("noch_draft");const rs=await navigator.serviceWorker?.getRegistrations();for(const r of rs||[])await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.replace(location.pathname+"?r="+Date.now()+"#admin")})()}
+    else if(t.id==="m-refresh"){t.textContent="Обновляю…";(async()=>{try{localStorage.removeItem("noch_draft");const rs=await navigator.serviceWorker?.getRegistrations();for(const r of rs||[])await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.replace(location.pathname+"?admin=1&r="+Date.now())})()}
     else if(t.id==="m-reset"){if(t.dataset.sure){localStorage.removeItem("noch_draft");closer&&closer();location.reload()}else{t.dataset.sure=1;t.textContent="Точно отменить? Нажмите ещё раз"}}
     else if(t.id==="m-out"){localStorage.removeItem("shop_gh");localStorage.removeItem("noch_draft");location.href="admin.html"}}});
 }

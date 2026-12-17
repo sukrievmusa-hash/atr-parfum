@@ -74,7 +74,7 @@ const $=s=>document.querySelector(s),root=$("#root");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 let cfg=null;try{cfg=JSON.parse(localStorage.getItem("shop_gh"))}catch{}
 function guessRepo(){const h=location.hostname,seg=location.pathname.split("/").filter(Boolean)[0];if(h.endsWith(".github.io"))return{owner:h.split(".")[0],repo:seg&&!seg.endsWith(".html")?seg:h};return{owner:"",repo:""}}
-const go=()=>location.replace("./#admin");
+const go=()=>location.replace("./?admin=1");
 function loginView(err=""){
   const g=cfg||{...guessRepo(),branch:"main",token:""};
   root.innerHTML=`<div class="wrap"><h2>Вход в редактор сайта</h2>
