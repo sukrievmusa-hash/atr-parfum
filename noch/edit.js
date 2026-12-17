@@ -158,11 +158,12 @@ function openPrices(){
 // --- магазин и контакты ---
 function openShop(){
   const s=D.shop,info=D.info.map(x=>({...x}));
-  const read=()=>{const b=body();if(!b.querySelector("#s-phone"))return;s.phone=b.querySelector("#s-phone").value;s.addr=b.querySelector("#s-addr").value;s.ig=b.querySelector("#s-ig").value;s.kaspi=b.querySelector("#s-kaspi").value.trim();s.promo=b.querySelector("#s-promo").checked;$$("#edov [data-ih]").forEach(i=>info[+i.dataset.ih].h=i.value);$$("#edov [data-ip]").forEach(i=>info[+i.dataset.ip].p=i.value)};
+  const read=()=>{const b=body();if(!b.querySelector("#s-phone"))return;s.phone=b.querySelector("#s-phone").value;s.addr=b.querySelector("#s-addr").value;s.ig=b.querySelector("#s-ig").value;s.kaspi=b.querySelector("#s-kaspi").value.trim();s.countText=b.querySelector("#s-count").value.trim();s.promo=b.querySelector("#s-promo").checked;$$("#edov [data-ih]").forEach(i=>info[+i.dataset.ih].h=i.value);$$("#edov [data-ip]").forEach(i=>info[+i.dataset.ip].p=i.value)};
   const view=()=>`<h3>Контакты магазина</h3>
   <label>Телефон (он же WhatsApp для заказов)</label><input type="tel" id="s-phone" value="${esc(s.phone)}">
   <label>Адрес</label><input type="text" id="s-addr" value="${esc(s.addr)}">
   <label>Instagram (ссылка на страницу)</label><input type="text" id="s-ig" value="${esc(s.ig||"")}" placeholder="https://www.instagram.com/имя/" autocapitalize="off">
+  <label>Надпись о количестве ароматов на главной (пусто = считать автоматически)</label><input type="text" id="s-count" value="${esc(s.countText||"")}" placeholder="100+ ароматов">
   <label>Номер Kaspi Gold для оплаты (показывается в корзине, пусто = не показывать)</label><input type="tel" id="s-kaspi" value="${esc(s.kaspi||"")}">
   <label style="display:flex;gap:10px;align-items:center;color:#f4efe6;font-size:16px;margin-top:16px"><input type="checkbox" id="s-promo" ${s.promo?"checked":""} style="width:24px;height:24px"> Акция 2+1 включена (из трёх флаконов одного объёма один бесплатно)</label>
   <h4>Блоки текста в «Контактах»</h4>
@@ -170,9 +171,9 @@ function openShop(){
   <button class="eb sec sm" id="s-add" style="margin-top:10px">+ Добавить блок</button>
   <div class="ed-row" style="margin-top:16px"><button class="eb grow" id="s-ok">Готово</button><button class="eb sec" id="s-x">Отмена</button></div>`;
   // работаем с копией, чтобы «Отмена» ничего не меняла
-  const backup=JSON.stringify({phone:s.phone,addr:s.addr,ig:s.ig,kaspi:s.kaspi,promo:s.promo});
+  const backup=JSON.stringify({phone:s.phone,addr:s.addr,ig:s.ig,kaspi:s.kaspi,promo:s.promo,countText:s.countText});
   const bind=b=>{b.onclick=e=>{const t=e.target.closest("button");if(!t)return;
-    if(t.id==="s-x"){const o=JSON.parse(backup);s.phone=o.phone;s.addr=o.addr;s.ig=o.ig;s.kaspi=o.kaspi;s.promo=o.promo;closeSheet()}
+    if(t.id==="s-x"){const o=JSON.parse(backup);s.phone=o.phone;s.addr=o.addr;s.ig=o.ig;s.kaspi=o.kaspi;s.promo=o.promo;s.countText=o.countText;closeSheet()}
     else if(t.id==="s-add"){read();info.push({h:"Новый блок",p:""});rerender(view(),bind)}
     else if(t.dataset.idel!==undefined){read();info.splice(+t.dataset.idel,1);rerender(view(),bind)}
     else if(t.id==="s-ok"){read();s.wa=String(s.phone||"").replace(/\D/g,"").replace(/^8/,"7");const m=String(s.ig||"").match(/instagram\.com\/([^/?#]+)/i);s.igName=m?m[1]:"";D.info=info;persist();closer&&closer();reload()}}};
