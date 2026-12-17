@@ -109,6 +109,9 @@ a{color:inherit}
 .done h2{font-size:28px}.done p{color:var(--mut);margin-top:6px}
 .btn.ghost2{background:none;border:1px solid var(--line);color:var(--ink);margin-top:10px}
 
+.simc .ph{width:100%;aspect-ratio:3/4;border-radius:8px}
+.ci-art .ph{width:52px;height:66px;aspect-ratio:auto;border-radius:8px}
+
 header{position:sticky;top:0;z-index:20;background:rgba(14,13,11,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{font-family:var(--fhead);font-size:30px;letter-spacing:.06em;text-decoration:none}
@@ -306,7 +309,7 @@ function drawProduct(fresh){
 <div class="buybar"><p class="lbl">Объём</p><div class="vols">${D.shop.prices.map(x=>`<button class="vol${x.ml===curMl?' on':''}" data-ml="${x.ml}" aria-pressed="${x.ml===curMl}"><b>${x.ml} мл</b><span>${fmt(x.price)}</span></button>`).join('')}</div>
 ${D.shop.promo&&curMl===10?`<p class="promo-n">Акция 1 + 1: второй флакон 10 мл в подарок.</p>`:''}
 <button class="btn add" data-addcur>В корзину · ${fmt(PR[curMl])}</button></div>
-${sim.length?`<p class="lbl">Похожие по запаху</p><div class="sim">${sim.map(x=>`<button class="simc" data-p="${x.id}">${bottle(x)}<span>${esc(x.name)}</span></button>`).join('')}</div>`:''}
+${sim.length?`<p class="lbl">Похожие по запаху</p><div class="sim">${sim.map(x=>`<button class="simc" data-p="${x.id}">${art(x)}<span>${esc(x.name)}</span></button>`).join('')}</div>`:''}
 </div></div>`;
   if(fresh)openSheet(html,'psheet');else{overlay.querySelector('.sheet').innerHTML=`<button class="x" data-close aria-label="Закрыть">✕</button>`+html}
 }
@@ -323,7 +326,7 @@ function waText(){
 }
 function drawCart(fresh){
   const t=totals();
-  const html=cart.length?`<h2>Корзина</h2><ul class="cl">${cart.map((x,n)=>{const p=BY[x.id];return `<li class="ci" style="--fc:${FAM[p.fam].color}"><button class="ci-art" data-p="${p.id}" aria-label="Открыть ${esc(p.name)}">${bottle(p)}</button><div class="ci-t"><b>${esc(p.name)}</b><small>${esc(p.brand)} · ${x.ml} мл</small><span>${fmt(PR[x.ml]*x.q)}</span></div><div class="qty"><button data-dec="${n}" aria-label="Меньше">−</button><output>${x.q}</output><button data-inc="${n}" aria-label="Больше">+</button></div></li>`}).join('')}</ul>
+  const html=cart.length?`<h2>Корзина</h2><ul class="cl">${cart.map((x,n)=>{const p=BY[x.id];return `<li class="ci" style="--fc:${FAM[p.fam].color}"><button class="ci-art" data-p="${p.id}" aria-label="Открыть ${esc(p.name)}">${art(p)}</button><div class="ci-t"><b>${esc(p.name)}</b><small>${esc(p.brand)} · ${x.ml} мл</small><span>${fmt(PR[x.ml]*x.q)}</span></div><div class="qty"><button data-dec="${n}" aria-label="Меньше">−</button><output>${x.q}</output><button data-inc="${n}" aria-label="Больше">+</button></div></li>`}).join('')}</ul>
 <div class="sum"><div><span>Товары</span><span>${fmt(t.sum)}</span></div>${t.disc?`<div class="disc"><span>Акция 1 + 1</span><span>−${fmt(t.disc)}</span></div>`:''}<div class="tot"><span>Итого</span><b>${fmt(t.total)}</b></div></div>
 ${D.shop.promo&&t.n10%2===1?`<p class="promo-n">Добавьте ещё один флакон 10 мл, он будет бесплатным.</p>`:''}
 <a class="btn wa" href="https://wa.me/${D.shop.wa}?text=${encodeURIComponent(waText())}" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>
