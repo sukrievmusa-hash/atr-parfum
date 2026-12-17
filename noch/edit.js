@@ -105,13 +105,14 @@ function rerender(html,bind){const b=body();b.innerHTML=html;bind&&bind(b)}
 // --- ароматы ---
 function openProduct(id){
   const isNew=!id;id=id||"p-"+Date.now().toString(36);
-  const x=isNew?[id,"","",D.fam[0].id,[],[]]:D.p.find(p=>p[0]===id);
-  const w={brand:x[1],name:x[2],fam:x[3],notes:(x[5]||[]).join(", "),ph:[...(D.ph[id]||[])],hidden:D.hidden.includes(id)};
-  const read=()=>{const b=body();if(!b.querySelector("#f-name"))return;w.name=b.querySelector("#f-name").value;w.brand=b.querySelector("#f-brand").value;w.fam=b.querySelector("#f-fam").value;w.notes=b.querySelector("#f-notes").value};
+  const x=isNew?[id,"","",D.fam[0].id,[],[],""]:D.p.find(p=>p[0]===id);
+  const w={brand:x[1],name:x[2],fam:x[3],notes:(x[5]||[]).join(", "),desc:x[6]||"",ph:[...(D.ph[id]||[])],hidden:D.hidden.includes(id)};
+  const read=()=>{const b=body();if(!b.querySelector("#f-name"))return;w.name=b.querySelector("#f-name").value;w.brand=b.querySelector("#f-brand").value;w.fam=b.querySelector("#f-fam").value;w.notes=b.querySelector("#f-notes").value;w.desc=b.querySelector("#f-desc").value};
   const view=()=>`<h3>${isNew?"Новый аромат":"Изменить аромат"}</h3>
   <label>Название</label><input type="text" id="f-name" value="${esc(w.name)}">
   <label>Бренд</label><input type="text" id="f-brand" value="${esc(w.brand)}">
   <label>Раздел</label><select id="f-fam">${D.fam.map(f=>`<option value="${f.id}" ${f.id===w.fam?"selected":""}>${esc(f.ru)}</option>`).join("")}</select>
+  <label>Описание аромата (под названием; пусто = общее описание раздела)</label><textarea id="f-desc">${esc(w.desc)}</textarea>
   <label>Ноты через запятую (3–4 слова)</label><input type="text" id="f-notes" value="${esc(w.notes)}" placeholder="ваниль, табак, амбра">
   <label>Фото</label><div class="ed-ph">${w.ph.map((k,i)=>`<div class="p"><img src="${esc(imgSrc(k))}" alt="" ${i?`data-main="${i}"`:""}><button data-phdel="${i}" aria-label="Убрать">✕</button>${i?"":"<i>главное</i>"}</div>`).join("")}<label class="add" style="margin:0"><input type="file" accept="image/*" id="f-file" multiple hidden>+ Фото</label></div>
   <p class="mut">Нажмите на второе или третье фото, чтобы сделать его главным.</p>
@@ -129,7 +130,7 @@ function openProduct(id){
       else if(t.id==="f-ok"){read();
         if(!w.name.trim()||!w.ph.length){$("#shst").className="ed-st err";$("#shst").textContent="Впишите название и добавьте хотя бы одно фото.";return}
         const notes=w.notes.split(",").map(s=>s.trim()).filter(Boolean);
-        if(isNew)D.p.unshift([id,w.brand.trim(),w.name.trim(),w.fam,[],notes]);else{x[1]=w.brand.trim();x[2]=w.name.trim();x[3]=w.fam;x[5]=notes}
+        if(isNew)D.p.unshift([id,w.brand.trim(),w.name.trim(),w.fam,[],notes,w.desc.trim()]);else{x[1]=w.brand.trim();x[2]=w.name.trim();x[3]=w.fam;x[5]=notes;x[6]=w.desc.trim()}
         D.ph[id]=w.ph;const hi=D.hidden.indexOf(id);if(w.hidden&&hi<0)D.hidden.push(id);if(!w.hidden&&hi>=0)D.hidden.splice(hi,1);
         persist();closer&&closer();reload(isNew)}
     };
@@ -158,13 +159,14 @@ function openPrices(){
 // --- магазин и контакты ---
 function openShop(){
   const s=D.shop,info=D.info.map(x=>({...x}));
-  const read=()=>{const b=body();if(!b.querySelector("#s-phone"))return;s.phone=b.querySelector("#s-phone").value;s.addr=b.querySelector("#s-addr").value;s.ig=b.querySelector("#s-ig").value;s.kaspi=b.querySelector("#s-kaspi").value.trim();s.countText=b.querySelector("#s-count").value.trim();s.promo=b.querySelector("#s-promo").checked;$$("#edov [data-ih]").forEach(i=>info[+i.dataset.ih].h=i.value);$$("#edov [data-ip]").forEach(i=>info[+i.dataset.ip].p=i.value)};
+  const read=()=>{const b=body();if(!b.querySelector("#s-phone"))return;s.phone=b.querySelector("#s-phone").value;s.addr=b.querySelector("#s-addr").value;s.ig=b.querySelector("#s-ig").value;s.kaspi=b.querySelector("#s-kaspi").value.trim();s.countText=b.querySelector("#s-count").value.trim();{const v=b.querySelector("#s-pn").value.trim();if(v)D.texts.promo_note=v;else delete D.texts.promo_note}s.promo=b.querySelector("#s-promo").checked;$$("#edov [data-ih]").forEach(i=>info[+i.dataset.ih].h=i.value);$$("#edov [data-ip]").forEach(i=>info[+i.dataset.ip].p=i.value)};
   const view=()=>`<h3>Контакты магазина</h3>
   <label>Телефон (он же WhatsApp для заказов)</label><input type="tel" id="s-phone" value="${esc(s.phone)}">
   <label>Адрес</label><input type="text" id="s-addr" value="${esc(s.addr)}">
   <label>Instagram (ссылка на страницу)</label><input type="text" id="s-ig" value="${esc(s.ig||"")}" placeholder="https://www.instagram.com/имя/" autocapitalize="off">
   <label>Надпись о количестве ароматов на главной (пусто = считать автоматически)</label><input type="text" id="s-count" value="${esc(s.countText||"")}" placeholder="100+ ароматов">
   <label>Номер Kaspi Gold для оплаты (показывается в корзине, пусто = не показывать)</label><input type="tel" id="s-kaspi" value="${esc(s.kaspi||"")}">
+  <label>Подсказка про акцию в окнах заказа</label><textarea id="s-pn">${esc(D.texts.promo_note||"Акция 2+1: из любых трёх флаконов одного объёма один достаётся бесплатно.")}</textarea>
   <label style="display:flex;gap:10px;align-items:center;color:#f4efe6;font-size:16px;margin-top:16px"><input type="checkbox" id="s-promo" ${s.promo?"checked":""} style="width:24px;height:24px"> Акция 2+1 включена (из трёх флаконов одного объёма один бесплатно)</label>
   <h4>Блоки текста в «Контактах»</h4>
   ${info.map((x,i)=>`<div class="ed-blk"><label style="margin-top:0">Заголовок</label><input type="text" data-ih="${i}" value="${esc(x.h)}"><label>Текст</label><textarea data-ip="${i}">${esc(x.p)}</textarea><button class="eb red sm" data-idel="${i}" style="margin-top:10px">Удалить блок</button></div>`).join("")}
@@ -184,12 +186,13 @@ function openShop(){
 function openGift(){
   const S=D.set=D.set||{on:true,title:"Подарочный набор",sub:"Три аромата, один стиль",text:"",ml:10,count:3,price:24000,photos:[]};
   const w={...S,photos:[...S.photos]};
-  const read=()=>{const b=body();if(!b.querySelector("#g-title"))return;w.title=b.querySelector("#g-title").value;w.sub=b.querySelector("#g-sub").value;w.text=b.querySelector("#g-text").value;w.price=+b.querySelector("#g-price").value||0;w.ml=+b.querySelector("#g-ml").value||10;w.count=Math.max(1,Math.min(6,+b.querySelector("#g-count").value||3));w.on=b.querySelector("#g-on").checked};
+  const read=()=>{const b=body();if(!b.querySelector("#g-title"))return;w.title=b.querySelector("#g-title").value;w.sub=b.querySelector("#g-sub").value;w.text=b.querySelector("#g-text").value;w.price=+b.querySelector("#g-price").value||0;w.ml=+b.querySelector("#g-ml").value||10;w.count=Math.max(1,Math.min(6,+b.querySelector("#g-count").value||3));w.on=b.querySelector("#g-on").checked;w.btn=b.querySelector("#g-btn").value.trim()};
   const view=()=>`<h3>Подарочный набор</h3>
   <label style="display:flex;gap:10px;align-items:center;color:#f4efe6;font-size:16px"><input type="checkbox" id="g-on" ${w.on!==false?"checked":""} style="width:24px;height:24px"> Показывать набор на сайте</label>
   <label>Название</label><input type="text" id="g-title" value="${esc(w.title)}">
   <label>Подпись над названием</label><input type="text" id="g-sub" value="${esc(w.sub)}">
   <label>Описание</label><textarea id="g-text">${esc(w.text)}</textarea>
+  <label>Текст кнопки</label><input type="text" id="g-btn" value="${esc(D.texts.gift_btn||"Собрать набор")}">
   <div class="ed-row"><div style="flex:1"><label>Цена набора, ₸</label><input type="number" inputmode="numeric" id="g-price" value="${w.price}"></div><div style="flex:1"><label>Флаконов в наборе</label><input type="number" inputmode="numeric" id="g-count" value="${w.count}"></div><div style="flex:1"><label>Объём каждого, мл</label><input type="number" inputmode="numeric" id="g-ml" value="${w.ml}"></div></div>
   <label>Фото набора</label><div class="ed-ph">${w.photos.slice(0,1).map(k=>`<div class="p"><img src="${esc(imgSrc(k))}" alt=""></div>`).join("")}<label class="add" style="margin:0"><input type="file" accept="image/*" id="g-file" hidden>Заменить фото</label></div>
   <p class="ed-st" id="shst"></p>
@@ -197,17 +200,25 @@ function openGift(){
   const bind=b=>{
     b.onclick=e=>{const t=e.target.closest("button");if(!t)return;
       if(t.id==="g-x")closeSheet();
-      else if(t.id==="g-ok"){read();if(!w.title.trim()||!w.photos.length){$("#shst").className="ed-st err";$("#shst").textContent="Нужны название и фото.";return}Object.assign(S,w);persist();closer&&closer();reload()}};
+      else if(t.id==="g-ok"){read();if(!w.title.trim()||!w.photos.length){$("#shst").className="ed-st err";$("#shst").textContent="Нужны название и фото.";return}const btn=w.btn;delete w.btn;Object.assign(S,w);if(btn&&btn!=="Собрать набор")D.texts.gift_btn=btn;else delete D.texts.gift_btn;persist();closer&&closer();reload()}};
     const f=b.querySelector("#g-file");
     if(f)f.onchange=async()=>{read();const s=$("#shst");try{s.className="ed-st";s.textContent="Загружаю фото…";w.photos=[await upload(f.files[0])]}catch(er){s.className="ed-st err";s.textContent=er.message;return}rerender(view(),bind)};
   };
   sheet(view(),bind);
 }
 
+// --- раздел каталога ---
+function openFam(id){
+  const f=D.fam.find(x=>x.id===id);if(!f)return;
+  sheet(`<h3>Раздел «${esc(f.ru)}»</h3><label>Название раздела</label><input type="text" id="r-ru" value="${esc(f.ru)}"><label>Короткое название (на кнопке-фильтре)</label><input type="text" id="r-short" value="${esc(f.short_ru)}"><label>Описание (под названием раздела и на странице аромата)</label><textarea id="r-desc">${esc(f.desc_ru)}</textarea>
+  <div class="ed-row" style="margin-top:16px"><button class="eb grow" id="r-ok">Готово</button><button class="eb sec" id="r-x">Отмена</button></div>`,b=>{b.onclick=e=>{const t=e.target.closest("button");if(!t)return;
+    if(t.id==="r-x")closeSheet();
+    else if(t.id==="r-ok"){f.ru=$("#r-ru").value.trim()||f.ru;f.short_ru=$("#r-short").value.trim()||f.ru;f.desc_ru=$("#r-desc").value.trim();persist();closer&&closer();reload()}}});
+}
 // --- тексты ---
-const TEXT_NAMES={kicker:"Строка над заголовком",h1:"Главный заголовок",cat_h:"Заголовок каталога",cat_lead:"Подпись под каталогом",pick_h:"Заголовок рекомендаций",pick_lead:"Подпись рекомендаций",info_h:"Заголовок контактов",legal:"Мелкий текст внизу"};
+const TEXT_NAMES={kicker:"Строка над заголовком",h1:"Главный заголовок",cat_h:"Заголовок каталога",cat_lead:"Подпись под каталогом",pick_h:"Заголовок рекомендаций",pick_lead:"Подпись рекомендаций",info_h:"Заголовок контактов",legal:"Мелкий текст внизу",promo:"Полоса акции",nav_cat:"Меню: каталог",nav_gift:"Меню: набор",nav_pick:"Меню: подбор",nav_info:"Меню: контакты",cta1:"Кнопка на главной (первая)",cta2:"Кнопка на главной (вторая)",wa_btn:"Кнопка WhatsApp в контактах",search_ph:"Подсказка в строке поиска",gift_btn:"Кнопка в блоке набора",promo_note:"Подсказка про акцию 2+1 (в окнах заказа)"};
 function openText(key,el){
-  const cur=D.texts[key]!=null&&D.texts[key]!==""?D.texts[key]:el.innerHTML.replace(/<em>(.*?)<\/em>/g,"*$1*").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");
+  const cur=D.texts[key]!=null&&D.texts[key]!==""?D.texts[key]:key==="search_ph"?el.querySelector("input").placeholder:el.innerHTML.replace(/<em>(.*?)<\/em>/g,"*$1*").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");
   sheet(`<h3>${esc(TEXT_NAMES[key]||"Текст")}</h3><label>Текст</label><textarea id="t-v">${esc(cur)}</textarea>${key==="h1"?'<p class="mut">Слова между звёздочками будут выделены золотым: *по запаху*.</p>':""}
   <div class="ed-row" style="margin-top:16px"><button class="eb grow" id="t-ok">Готово</button><button class="eb sec" id="t-x">Отмена</button></div>
   <div class="ed-row" style="margin-top:10px"><button class="eb sec sm grow" id="t-reset">Вернуть как было</button></div>`,b=>{
@@ -263,7 +274,9 @@ function openHelp(){
   <li><b>Акция 2+1</b>: включается в «Контактах» (нажмите на блок контактов внизу).</li>
   <li><b>Цены</b>: нажмите на любую кнопку с ценой на карточке. Цены общие для всех ароматов.</li>
   <li><b>Телефон, адрес, Instagram</b>: нажмите на блок «Контакты» внизу страницы.</li>
-  <li><b>Заголовки и подписи</b>: нажмите на сам текст.</li></ul>
+  <li><b>Заголовки, кнопки и подписи</b> (меню, кнопки на главной, строка поиска, полоса акции): нажмите на сам текст.</li>
+  <li><b>Название и описание раздела</b> (Женский, Мужской и т.д.): нажмите на заголовок раздела в каталоге.</li>
+  <li><b>Описание аромата</b>: нажмите на карточку, поле «Описание аромата». Оно показывается на странице аромата.</li></ul>
   <h4>Если что-то пошло не так</h4><ul><li>Кнопка «⋯» внизу, «Отменить все правки» вернёт сайт к сохранённой версии.</li><li>Если пишет, что ключ не подошёл, выберите «Выйти из админки» и войдите снова.</li></ul></div>
   <div class="ed-row" style="margin-top:14px"><button class="eb grow" id="h-ok">Понятно</button></div>`,b=>{b.onclick=e=>{if(e.target.id==="h-ok")closeSheet()}});
 }
@@ -292,6 +305,8 @@ document.addEventListener("click",e=>{
   if(t.closest("[data-qadd]")){stop();openPrices();return}
   if(t.closest("#gift")){stop();openGift();return}
   const c=t.closest("[data-p]");if(c){stop();openProduct(c.dataset.p);return}
+  const gh=t.closest(".gh[data-fam]");if(gh){stop();openFam(gh.dataset.fam);return}
+  if(t.closest(".search")){stop();openText("search_ph",t.closest(".search"));return}
   const tx=t.closest("[data-t]");if(tx){stop();openText(tx.dataset.t,tx);return}
   if(t.closest("#info,[data-wa],.phone,.fine")){stop();openShop();return}
   if(t.closest("[data-cart],[data-quick],.cartb,.bar"))stop();

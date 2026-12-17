@@ -194,14 +194,14 @@ h1,h2,h3,h4,em{font-style:normal}
 @media(min-width:760px){.gift{grid-template-columns:1fr 1fr;padding:26px;gap:36px}}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#top">ATR<small>PERFUME</small></a>
-<nav><a href="#catalog" data-jump="catalog">Каталог</a><a href="#gift" data-jump="gift">Набор</a><a href="#pick" data-jump="pick">Подбор</a><a href="#info-s" data-jump="info-s">Контакты</a></nav>
+<nav><a href="#catalog" data-jump="catalog" data-t="nav_cat">Каталог</a><a href="#gift" data-jump="gift" data-t="nav_gift">Набор</a><a href="#pick" data-jump="pick" data-t="nav_pick">Подбор</a><a href="#info-s" data-jump="info-s" data-t="nav_info">Контакты</a></nav>
 <button class="cartb" data-cart aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Корзина <span class="cc" hidden>0</span></button></div></header>
 <main id="top">
 <section class="hero"><div class="wrap">
 <p class="kicker" data-t="kicker">Парфюмерия на разлив · Астана</p>
 <h1 data-t="h1">Выберите парфюм <em>по запаху</em></h1>
 <p class="sub"><span class="pcount">74 аромата</span> в четырёх разделах: женский, мужской, унисекс и арабский.</p>
-<div class="cta"><a class="btn" href="#catalog" data-jump="catalog">Смотреть каталог</a><a class="btn ghost" href="#pick" data-jump="pick">Помочь выбрать</a></div></div></section>
+<div class="cta"><a class="btn" href="#catalog" data-jump="catalog" data-t="cta1">Смотреть каталог</a><a class="btn ghost" href="#pick" data-jump="pick" data-t="cta2">Помочь выбрать</a></div></div></section>
 <p class="promo" data-t="promo">2 + 1: <em>купите два флакона, третий в подарок</em></p>
 <section class="blk" id="catalog" style="padding-top:0"><div class="wrap"><h2 class="h2" data-t="cat_h">Каталог</h2><p class="lead" data-t="cat_lead">Выберите раздел: женский, мужской, унисекс или арабский.</p>
 <div class="tools"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Название, бренд или нота: ваниль, уд…" aria-label="Поиск"></label><div class="chips" id="chips"></div></div>
@@ -209,7 +209,7 @@ h1,h2,h3,h4,em{font-style:normal}
 <section class="blk" id="gift" style="position:relative"></section>
 <section class="blk when smoke" id="pick" style="--sm:rgba(14,13,11,.86)"><div class="wrap"><h2 class="h2" data-t="pick_h">Наши рекомендации</h2><p class="lead" data-t="pick_lead">Выберите повод, и мы подскажем три аромата.</p><div id="when"></div></div></section>
 <section class="blk" id="info-s"><div class="wrap"><h2 class="h2" data-t="info_h">Контакты и адрес</h2><div id="info"></div>
-<a class="btn wa" data-wa style="max-width:360px;margin-top:28px">Написать в WhatsApp</a><p class="fine">Номер: <span class="phone"></span></p></div></section>
+<a class="btn wa" data-wa data-t="wa_btn" style="max-width:360px;margin-top:28px">Написать в WhatsApp</a><p class="fine">Номер: <span class="phone"></span></p></div></section>
 </main>
 <footer><div class="wrap"><p class="logo" style="font-size:40px">ATR</p><p class="legal" data-t="legal">Названия брендов принадлежат их правообладателям.</p></div></footer>
 <div class="bar"><a class="btn ghost" href="#catalog" data-jump="catalog">Каталог</a><button class="btn" data-cart>Корзина <span class="cc" hidden>0</span><span class="ctot"></span></button></div>
@@ -225,7 +225,7 @@ else window.__ERR=x.status}
 else{x=new XMLHttpRequest();x.open("GET","data.json?t="+Math.floor(Date.now()/30000),false);x.send();if(x.status===200){var j2=JSON.parse(x.responseText);if(j2&&j2.p&&j2.ph){window.__D=j2;window.__PH=j2.ph}}}}catch(e){window.__ERR=window.__ERR||"net"}})()</script>
 <script>window.THEME={key:'noch',group:true,
 bottle:{cap:'#d8b46a',cap2:'#6e5524',glass:'rgba(255,255,255,.10)',edge:'rgba(216,180,106,.55)',label:'#0e0d0b',ink:'#d8b46a'},
-groupHead:(f,n,c)=>`<div class="gh"><span class="n"></span><h3>${f.ru}</h3><p>${f.desc_ru} · ${c} шт.</p></div>`,
+groupHead:(f,n,c)=>`<div class="gh" data-fam="${f.id}"><span class="n"></span><h3>${f.ru}</h3><p>${f.desc_ru} · ${c} шт.</p></div>`,
 card:p=>`<article class="card" data-p="${p.id}" style="--fc:${FAM[p.fam].color}"><div class="art">${art(p)}</div><h4>${esc(p.name)}</h4><small>${esc(p.brand)}</small><div class="qrow">${THEME.D.shop.prices.map(x=>`<button class="qb" data-qadd="${p.id}" data-qml="${x.ml}"><span>${x.ml} мл</span><b>${fmt(x.price)}</b></button>`).join('')}</div></article>`};
 </script>
 <script>{
@@ -234,12 +234,13 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₸';
 const FAM0=Object.fromEntries(D.fam.map(f=>[f.id,f]));
-const FAM=FAM0;const P=D.p.filter(x=>PH[x[0]]).map(([id,brand,name,fam,also,notes])=>({id,brand,name,fam,also,notes}));
+const FAM=FAM0;const P=D.p.filter(x=>PH[x[0]]).map(([id,brand,name,fam,also,notes,desc])=>({id,brand,name,fam,also,notes,desc:desc||''}));
 const usedF=new Set(P.flatMap(p=>[p.fam]));D.fam=D.fam.filter(f=>usedF.has(f.id));D.when.forEach(w=>w.items=w.items.filter(i=>PH[i]));D.when=D.when.filter(w=>w.items.length);
 {const TX=D.texts||{};document.querySelectorAll('[data-t]').forEach(e=>{const v=TX[e.dataset.t];if(v)e.innerHTML=String(v).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])).replace(/\*(.+?)\*/g,'<em>$1</em>')})}
+if(D.texts&&D.texts.search_ph){const q=document.querySelector('#q');if(q)q.placeholder=D.texts.search_ph}
 const BY=Object.fromEntries(P.map(p=>[p.id,p]));{const n=P.length,m=n%10,h=n%100;const w=m===1&&h!==11?'аромат':(m>=2&&m<=4&&(h<12||h>14))?'аромата':'ароматов';document.querySelectorAll('.pcount').forEach(e=>e.textContent=(D.shop.countText&&!window.__EDIT)?D.shop.countText:n+' '+w)}
 const PR=Object.fromEntries(D.shop.prices.map(x=>[x.ml,x.price]));
-const T=window.THEME||{};T.D=D;const SET=D.set||null;const PN='Акция 2+1: из любых трёх флаконов одного объёма один достаётся бесплатно.';
+const T=window.THEME||{};T.D=D;const SET=D.set||null;const PN=(D.texts&&D.texts.promo_note)||'Акция 2+1: из любых трёх флаконов одного объёма один достаётся бесплатно.';
 let uid=0;
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 /* drawn bottle: shape chosen from the name, liquid colour from the scent group */
@@ -324,7 +325,7 @@ function drawProduct(fresh){
   const sim=P.filter(x=>x.id!==p.id&&(x.fam===p.fam)).sort((a,b)=>b.notes.filter(n=>p.notes.includes(n)).length-a.notes.filter(n=>p.notes.includes(n)).length).slice(0,4);
   const html=`<div class="pd" style="--fc:${f.color};--fbg:${f.bg}"><div class="pd-art">${PH[p.id]?art(p):bottle(p,T.heroBottle)}${(PH[p.id]||[]).length>1?`<div class="thumbs">${PH[p.id].map((f,i)=>`<button data-ph="${i}" aria-label="Фото ${i+1}"><img src="img/${f}" alt=""></button>`).join('')}</div>`:''}</div><div class="pd-body">
 <p class="pd-fam"><i></i>${esc(f.ru)}</p><h2>${esc(p.name)}</h2><p class="pd-brand">${esc(p.brand)}</p>
-<p class="pd-desc">${esc(f.desc_ru)}</p>
+<p class="pd-desc">${esc(p.desc||f.desc_ru)}</p>
 <ul class="notes">${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
 <div class="buybar"><p class="lbl">Объём</p><div class="vols">${D.shop.prices.map(x=>`<button class="vol${x.ml===curMl?' on':''}" data-ml="${x.ml}" aria-pressed="${x.ml===curMl}"><b>${x.ml} мл</b><span>${fmt(x.price)}</span></button>`).join('')}</div>
 ${D.shop.promo?`<p class="promo-n">${PN}</p>`:''}
@@ -360,7 +361,7 @@ function renderGift(){
   const s=$('#gift');if(!s)return;
   if(!SET||(SET.on===false&&!window.__EDIT)){s.remove();document.querySelectorAll('[data-jump=gift]').forEach(a=>a.remove());return}
   s.classList.toggle('ed-off',SET.on===false);
-  s.innerHTML=`<div class="wrap"><div class="gift"><div class="gimg"><img class="ph" src="img/${esc(SET.photos[0])}" alt="${esc(SET.title)}" loading="lazy"></div><div class="gtx"><p class="kicker">${esc(SET.sub)}</p><h2 class="h2">${esc(SET.title)}</h2><p class="lead">${esc(SET.text)}</p><p class="gprice">${fmt(SET.price)} <small>${SET.count} × ${SET.ml} мл в подарочной коробке</small></p><button class="btn" data-gset>Собрать набор</button></div></div></div>`;
+  s.innerHTML=`<div class="wrap"><div class="gift"><div class="gimg"><img class="ph" src="img/${esc(SET.photos[0])}" alt="${esc(SET.title)}" loading="lazy"></div><div class="gtx"><p class="kicker">${esc(SET.sub)}</p><h2 class="h2">${esc(SET.title)}</h2><p class="lead">${esc(SET.text)}</p><p class="gprice">${fmt(SET.price)} <small>${SET.count} × ${SET.ml} мл в подарочной коробке</small></p><button class="btn" data-gset>${esc((D.texts&&D.texts.gift_btn)||'Собрать набор')}</button></div></div></div>`;
 }
 function gsets(){const o=['<option value="">Выберу в чате</option>'].concat(P.slice().sort((a,b)=>(a.brand+a.name).localeCompare(b.brand+b.name,'ru')).map(p=>`<option value="${p.id}">${esc(p.brand+' '+p.name)}</option>`)).join('');return Array.from({length:SET.count},(_,i)=>`<label class="gl">Аромат ${i+1}<select class="gs">${o}</select></label>`).join('')}
 function gbuild(){openSheet(`<div class="qk"><div class="qk-h"><img class="ph" src="img/${esc(SET.photos[0])}" alt=""><div><b>${esc(SET.title)}</b><small>${SET.count} × ${SET.ml} мл · ${fmt(SET.price)}</small></div></div><p class="lbl">Выберите ${SET.count} аромата для набора</p>${gsets()}<button class="btn" data-gadd>В корзину · ${fmt(SET.price)}</button></div>`,'qsheet')}
