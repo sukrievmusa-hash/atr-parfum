@@ -108,7 +108,7 @@ function openProduct(id){
   const view=()=>`<h3>${isNew?"Новый аромат":"Изменить аромат"}</h3>
   <label>Название</label><input type="text" id="f-name" value="${esc(w.name)}">
   <label>Бренд</label><input type="text" id="f-brand" value="${esc(w.brand)}">
-  <label>Группа</label><select id="f-fam">${D.fam.map(f=>`<option value="${f.id}" ${f.id===w.fam?"selected":""}>${esc(f.ru)}</option>`).join("")}</select>
+  <label>Раздел</label><select id="f-fam">${D.fam.map(f=>`<option value="${f.id}" ${f.id===w.fam?"selected":""}>${esc(f.ru)}</option>`).join("")}</select>
   <label>Ноты через запятую (3–4 слова)</label><input type="text" id="f-notes" value="${esc(w.notes)}" placeholder="ваниль, табак, амбра">
   <label>Фото</label><div class="ed-ph">${w.ph.map((k,i)=>`<div class="p"><img src="${esc(imgSrc(k))}" alt="" ${i?`data-main="${i}"`:""}><button data-phdel="${i}" aria-label="Убрать">✕</button>${i?"":"<i>главное</i>"}</div>`).join("")}<label class="add" style="margin:0"><input type="file" accept="image/*" id="f-file" multiple hidden>+ Фото</label></div>
   <p class="mut">Нажмите на второе или третье фото, чтобы сделать его главным.</p>
@@ -225,7 +225,7 @@ function openHelp(){
   <p>Это сам магазин. Всё, что обведено пунктиром, можно нажать и изменить.</p>
   <ol><li>Нажмите на то, что хотите поменять, и внесите правку в окне.</li><li>Нажмите «Готово». Правка появится на странице, но пока только у вас.</li><li>Внизу нажмите «Сохранить на сайт». Через 1–2 минуты обновите сайт, и клиенты увидят новое.</li></ol>
   <h4>Что где менять</h4><ul>
-  <li><b>Аромат</b> (название, бренд, группа, ноты, фото): нажмите на карточку.</li>
+  <li><b>Аромат</b> (название, бренд, раздел, ноты, фото): нажмите на карточку.</li>
   <li><b>Скрыть или показать аромат</b>: кнопка-глаз на фото карточки. Скрытый аромат клиенты не видят, например когда он закончился.</li>
   <li><b>Новый аромат</b>: кнопка «+ Аромат» внизу. Нужны название и хотя бы одно фото.</li>
   <li><b>Удалить аромат</b>: нажмите на карточку, затем «Удалить аромат».</li>
