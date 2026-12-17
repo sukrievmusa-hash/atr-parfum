@@ -65,77 +65,16 @@ textarea{min-height:80px;resize:vertical}
 </head>
 <body>
 <div id="root"></div>
-<div class="bar" id="bar" hidden><div class="in"><div id="st"></div><button class="btn" id="bsave">Сохранить на сайт</button></div></div>
 <script>
-// Админка без сервера: изменения сохраняются в репозиторий GitHub (noch/data.json и noch/img/u/),
-// GitHub Pages сам обновляет сайт примерно за 1–2 минуты.
 const $=s=>document.querySelector(s),root=$("#root");
-const LS={get(k,d){try{return JSON.parse(localStorage.getItem("shop_"+k))??d}catch{return d}},set(k,v){localStorage.setItem("shop_"+k,JSON.stringify(v))}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const FILE="noch/data.json";
-let cfg=LS.get("gh",null),D=null,sha=null,dirty=false,tab="p",edit=null,q="",isNew=false;
-const localImg={};
-
+let cfg=null;try{cfg=JSON.parse(localStorage.getItem("shop_gh"))}catch{}
 function guessRepo(){const h=location.hostname,seg=location.pathname.split("/").filter(Boolean)[0];if(h.endsWith(".github.io"))return{owner:h.split(".")[0],repo:seg&&!seg.endsWith(".html")?seg:h};return{owner:"",repo:""}}
-const status=(t)=>{const e=$("#st");if(e)e.innerHTML=t};
-const mark=()=>{dirty=true;status("Есть несохранённые изменения. Нажмите «Сохранить на сайт».")};
-window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
-
-const api=(path,opt={})=>fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`,{...opt,headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json",...(opt.body?{"Content-Type":"application/json"}:{})}});
-const b64=bytes=>{let s="";for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s)};
-const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
-async function load(){
-  const r=await api(`contents/${FILE}?ref=${cfg.branch}&t=${Date.now()}`,{cache:"no-store"});
-  if(!r.ok)throw new Error(r.status===401?"Неверный ключ доступа":r.status===404?"Не найден репозиторий или файл данных":"Ошибка GitHub "+r.status);
-  const j=await r.json();sha=j.sha;D=JSON.parse(unb64(j.content));D.hidden=D.hidden||[];dirty=false;
-}
-async function putFile(path,base64,message,fileSha){
-  const r=await api(`contents/${path}`,{method:"PUT",body:JSON.stringify({message,content:base64,branch:cfg.branch,...(fileSha?{sha:fileSha}:{})})});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok){const e=new Error(j.message||"Ошибка "+r.status);e.status=r.status;throw e}
-  return j;
-}
-async function save(){
-  const btn=$("#bsave");btn.disabled=true;status("Сохраняю…");
-  D.shop.wa=String(D.shop.phone||"").replace(/\D/g,"").replace(/^8/,"7");
-  try{
-    const j=await putFile(FILE,b64(new TextEncoder().encode(JSON.stringify(D))),"Админка: изменения на сайте",sha);
-    sha=j.content.sha;dirty=false;
-    status('<span class="ok">Сохранено. Сайт обновится через 1–2 минуты, потом обновите страницу сайта.</span>');
-  }catch(e){
-    if(e.status===409||e.status===422)status('<span class="err">Данные изменились в другом месте. Обновите эту страницу и внесите правки снова.</span>');
-    else status(`<span class="err">Не сохранилось: ${esc(e.message)}</span>`);
-  }
-  btn.disabled=false;
-}
-function shrink(file,max){
-  return new Promise((res,rej)=>{
-    const img=new Image();img.onerror=()=>rej(new Error("Не удалось открыть фото"));
-    img.onload=()=>{
-      const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");
-      c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
-      const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
-      c.toBlob(b=>b?res(b):rej(new Error("Не удалось сжать фото")),"image/jpeg",.85);URL.revokeObjectURL(img.src);
-    };
-    img.src=URL.createObjectURL(file);
-  });
-}
-async function upload(file){
-  status("Загружаю фото…");
-  const blob=await shrink(file,1000),name=`${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}.jpg`;
-  await putFile(`noch/img/u/${name}`,b64(new Uint8Array(await blob.arrayBuffer())),"Админка: новое фото");
-  const key="u/"+name;localImg[key]=URL.createObjectURL(blob);
-  status('<span class="ok">Фото загружено. Не забудьте «Сохранить на сайт».</span>');
-  return key;
-}
-const imgSrc=k=>localImg[k]||"img/"+k;
-const famName=id=>(D.fam.find(f=>f.id===id)||{}).ru||id;
-
-// ---------- вход ----------
+const go=()=>location.replace("./#admin");
 function loginView(err=""){
-  $("#bar").hidden=true;
   const g=cfg||{...guessRepo(),branch:"main",token:""};
-  root.innerHTML=`<div class="wrap"><h2>Вход в админку</h2>
+  root.innerHTML=`<div class="wrap"><h2>Вход в редактор сайта</h2>
+  <p class="mut" style="margin-top:6px">После входа откроется сам магазин, где всё меняется нажатием.</p>
   <div class="box"><label>Ключ доступа GitHub (токен)</label><input id="tok" type="password" autocomplete="off" value="${esc(g.token)}" placeholder="github_pat_…">
   <div class="two"><div><label>Владелец (логин GitHub)</label><input id="own" type="text" value="${esc(g.owner)}" autocapitalize="off"></div><div><label>Репозиторий</label><input id="rep" type="text" value="${esc(g.repo)}" autocapitalize="off"></div></div>
   <p class="err" style="margin-top:10px">${esc(err)}</p>
@@ -147,111 +86,16 @@ function loginView(err=""){
   <li>Permissions → Repository permissions → «Contents»: «Read and write».</li>
   <li>Нажмите «Generate token», скопируйте ключ и вставьте сюда. Ключ хранится только на этом телефоне.</li></ol></div></div>`;
   $("#go").onclick=async()=>{
-    cfg={token:$("#tok").value.trim(),owner:$("#own").value.trim(),repo:$("#rep").value.trim(),branch:"main"};
+    const c={token:$("#tok").value.trim(),owner:$("#own").value.trim(),repo:$("#rep").value.trim(),branch:"main"};
     $("#go").disabled=true;$("#go").textContent="Проверяю…";
-    try{await load();LS.set("gh",cfg);draw()}catch(e){loginView(e.message)}
+    try{
+      const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/noch/data.json?ref=main`,{headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json"}});
+      if(!r.ok)throw new Error(r.status===401?"Неверный ключ доступа":r.status===404?"Не найден репозиторий или файл данных":"Ошибка GitHub "+r.status);
+      localStorage.setItem("shop_gh",JSON.stringify(c));go();
+    }catch(e){cfg=c;loginView(e.message)}
   };
 }
-
-// ---------- экраны ----------
-function draw(){
-  $("#bar").hidden=false;
-  if(edit!==null){return drawEdit()}
-  const tabs=[["p","Ароматы"],["s","Магазин"],["h","Как пользоваться"]];
-  let body="";
-  if(tab==="p")body=viewProducts();else if(tab==="s")body=viewShop();else body=viewHelp();
-  root.innerHTML=`<header><div class="wrap"><h1>Админка ATR</h1><a href="./" target="_blank">Открыть сайт</a></div></header>
-  <div class="tabs">${tabs.map(([k,n])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${n}</button>`).join("")}</div><div class="wrap">${body}</div>`;
-}
-function viewProducts(){
-  const ql=q.toLowerCase();
-  const list=D.p.map((x,i)=>({x,i})).filter(({x})=>!ql||(x[1]+" "+x[2]).toLowerCase().includes(ql));
-  const shown=D.p.filter(x=>!D.hidden.includes(x[0])).length;
-  return `<p class="mut" style="margin-top:6px">Всего: ${D.p.length}. На сайте показано: ${shown}. Выключатель справа скрывает аромат с сайта (например, если закончился).</p>
-  <div class="row" style="margin-top:10px"><input type="search" id="q" placeholder="Поиск по названию" value="${esc(q)}"><button class="btn" data-new style="flex:none">+ Добавить</button></div>
-  <div class="list">${list.map(({x,i})=>{const off=D.hidden.includes(x[0]);const ph=(D.ph[x[0]]||[])[0];return `<div class="item ${off?"off":""}" data-open="${i}"><img src="${ph?esc(imgSrc(ph)):""}" alt=""><div class="tx"><b>${esc(x[2])}</b><small>${esc(x[1])} · ${esc(famName(x[3]))}</small></div><button class="sw ${off?"":"on"}" data-vis="${i}" aria-label="Показывать на сайте"></button></div>`}).join("")||'<p class="mut">Ничего не найдено</p>'}</div>`;
-}
-function viewShop(){
-  const s=D.shop;
-  return `<h2>Данные магазина</h2><div class="box">
-  <label>Телефон (он же WhatsApp)</label><input type="tel" data-s="phone" value="${esc(s.phone)}" placeholder="+7 708 508 0399">
-  <label>Адрес</label><input type="text" data-s="addr" value="${esc(s.addr)}">
-  <label>Instagram (ссылка на страницу)</label><input type="text" data-s="ig" value="${esc(s.ig||"")}" placeholder="https://www.instagram.com/имя/" autocapitalize="off"></div>
-  <h3>Цены</h3><div class="box">${s.prices.map((p,i)=>`<div class="pr"><div><label>Объём, мл</label><input type="number" inputmode="numeric" data-pr="${i}.ml" value="${p.ml}"></div><div><label>Цена, ₸</label><input type="number" inputmode="numeric" data-pr="${i}.price" value="${p.price}"></div><button data-prdel="${i}" aria-label="Удалить">✕</button></div>`).join("")}
-  <button class="btn sec sm" data-pradd style="margin-top:12px">+ Добавить объём</button></div>
-  <h3>Тексты в разделе «Контакты»</h3>${D.info.map((x,i)=>`<div class="box"><label>Заголовок</label><input type="text" data-in="${i}.h" value="${esc(x.h)}"><label>Текст</label><textarea data-in="${i}.p">${esc(x.p)}</textarea><button class="btn red sm" data-indel="${i}" style="margin-top:10px">Удалить блок</button></div>`).join("")}
-  <button class="btn sec sm" data-inadd>+ Добавить блок</button>`;
-}
-function viewHelp(){
-  return `<h2>Как пользоваться</h2><div class="box help">
-  <h3>Главное</h3><ol>
-  <li>Внесите правки на нужной вкладке.</li>
-  <li>Внизу нажмите «Сохранить на сайт». Пока не нажали, на сайте ничего не меняется.</li>
-  <li>Подождите 1–2 минуты и обновите страницу сайта. Новое появится у всех клиентов.</li></ol>
-  <h3>Скрыть или показать аромат</h3><p>Вкладка «Ароматы». У каждого аромата справа выключатель: зелёный значит виден на сайте, серый значит скрыт. Подходит, если аромат закончился. Потом включите обратно.</p>
-  <h3>Изменить аромат</h3><p>Нажмите на аромат в списке. Можно поменять название, бренд, группу, ноты и фото. Первое фото в списке показывается в каталоге. Чтобы сделать другое фото главным, нажмите на него и выберите «Сделать главным».</p>
-  <h3>Добавить новый аромат</h3><ol><li>Вкладка «Ароматы», кнопка «+ Добавить».</li><li>Впишите название и бренд, выберите группу, добавьте хотя бы одно фото.</li><li>Нажмите «Готово», затем «Сохранить на сайт».</li></ol>
-  <h3>Изменить цены, телефон, адрес</h3><p>Вкладка «Магазин». Цены задаются по объёму флакона и действуют на все ароматы. Номер WhatsApp берётся из поля «Телефон», отдельно его вводить не нужно.</p>
-  <h3>Заказы</h3><p>Клиент собирает корзину и нажимает «Отправить заказ в WhatsApp». К вам приходит готовое сообщение со списком, объёмами и суммой. Целые флаконы клиенты заказывают в личных сообщениях.</p>
-  <h3>Если что-то не получается</h3><ul><li>«Неверный ключ доступа»: ключ скопирован не полностью или устарел. Создайте новый (инструкция на странице входа).</li><li>«Данные изменились в другом месте»: обновите страницу админки и повторите правку.</li><li>Фото не видно на сайте сразу: подождите 1–2 минуты.</li></ul>
-  <p><button class="btn red sm" data-logout>Выйти из админки</button></p></div>`;
-}
-function drawEdit(){
-  const x=D.p[edit],id=x[0],ph=D.ph[id]=D.ph[id]||[];
-  root.innerHTML=`<header><div class="wrap"><h1>${isNew?"Новый аромат":"Изменить аромат"}</h1></div></header><div class="wrap">
-  <div class="box"><label>Название</label><input type="text" data-e="2" value="${esc(x[2])}">
-  <label>Бренд</label><input type="text" data-e="1" value="${esc(x[1])}">
-  <label>Группа</label><select data-e="3">${D.fam.map(f=>`<option value="${f.id}" ${f.id===x[3]?"selected":""}>${esc(f.ru)}</option>`).join("")}</select>
-  <label>Ноты через запятую (3–4 слова)</label><input type="text" data-e="5" value="${esc((x[5]||[]).join(", "))}" placeholder="ваниль, табак, амбра"></div>
-  <h3>Фото</h3><div class="photos">${ph.map((k,i)=>`<div class="ph"><img src="${esc(imgSrc(k))}" alt="" ${i?`data-main="${i}"`:""}><button data-phdel="${i}" aria-label="Убрать фото">✕</button>${i?"":"<i>главное</i>"}</div>`).join("")}<label class="add"><input type="file" accept="image/*" hidden id="file" multiple>+ Фото</label></div>
-  <p class="mut" style="margin-top:6px">Нажмите на второе или третье фото, чтобы сделать его главным.</p>
-  <div class="row" style="margin-top:18px"><button class="btn" data-done style="flex:1">Готово</button>${isNew?'<button class="btn sec" data-cancel>Отмена</button>':'<button class="btn red" data-del>Удалить</button>'}</div></div>`;
-}
-
-// ---------- события ----------
-document.addEventListener("input",e=>{
-  const t=e.target,d=t.dataset;
-  if(t.id==="q"){q=t.value;const p=t.selectionStart;draw();const n=$("#q");n.focus();n.setSelectionRange(p,p);return}
-  if(d.s){D.shop[d.s]=t.value;mark()}
-  else if(d.pr){const[i,k]=d.pr.split(".");D.shop.prices[+i][k]=+t.value||0;mark()}
-  else if(d.in){const[i,k]=d.in.split(".");D.info[+i][k]=t.value;mark()}
-  else if(d.e&&edit!==null){const x=D.p[edit],k=+d.e;x[k]=k===5?t.value.split(",").map(s=>s.trim()).filter(Boolean):t.value;mark()}
-  if(d.s==="ig"){const m=t.value.match(/instagram\.com\/([^/?#]+)/i);D.shop.igName=m?m[1]:""}
-});
-document.addEventListener("change",async e=>{
-  const t=e.target;
-  if(t.id==="file"&&edit!==null){
-    const id=D.p[edit][0];
-    for(const f of t.files){try{(D.ph[id]=D.ph[id]||[]).push(await upload(f));mark()}catch(er){status(`<span class="err">${esc(er.message)}</span>`)}}
-    drawEdit();
-  }
-  if(t.dataset.e==="3"&&edit!==null){D.p[edit][3]=t.value;mark()}
-});
-document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-tab],[data-vis],[data-open],[data-new],[data-done],[data-cancel],[data-del],[data-phdel],[data-main],[data-pradd],[data-prdel],[data-inadd],[data-indel],[data-logout],.add");if(!t||!D)return;
-  const d=t.dataset;
-  if(d.tab){tab=d.tab;draw();scrollTo(0,0)}
-  else if(d.vis!==undefined){e.stopPropagation();const id=D.p[+d.vis][0],i=D.hidden.indexOf(id);i<0?D.hidden.push(id):D.hidden.splice(i,1);mark();draw()}
-  else if(d.open!==undefined){edit=+d.open;isNew=false;draw();scrollTo(0,0)}
-  else if("new" in d){const id="p-"+Date.now().toString(36);D.p.unshift([id,"","",D.fam[0].id,[],[]]);D.ph[id]=[];edit=0;isNew=true;draw();scrollTo(0,0)}
-  else if("done" in d){const x=D.p[edit];if(!x[2].trim()||!(D.ph[x[0]]||[]).length){status('<span class="err">Впишите название и добавьте хотя бы одно фото.</span>');return}edit=null;isNew=false;mark();draw()}
-  else if("cancel" in d){const id=D.p[edit][0];D.p.splice(edit,1);delete D.ph[id];edit=null;isNew=false;draw()}
-  else if("del" in d){if(t.dataset.sure){const id=D.p[edit][0];D.p.splice(edit,1);delete D.ph[id];D.hidden=D.hidden.filter(h=>h!==id);D.when.forEach(w=>w.items=w.items.filter(i=>i!==id));edit=null;mark();draw()}else{t.dataset.sure=1;t.textContent="Точно удалить?"}}
-  else if(d.phdel!==undefined){const id=D.p[edit][0];if(D.ph[id].length<2&&!isNew){status('<span class="err">У аромата должно остаться хотя бы одно фото.</span>');return}D.ph[id].splice(+d.phdel,1);mark();drawEdit()}
-  else if(d.main!==undefined){const id=D.p[edit][0],a=D.ph[id],[k]=a.splice(+d.main,1);a.unshift(k);mark();drawEdit()}
-  else if("pradd" in d){D.shop.prices.push({ml:30,price:0});mark();draw()}
-  else if(d.prdel!==undefined){D.shop.prices.splice(+d.prdel,1);mark();draw()}
-  else if("inadd" in d){D.info.push({h:"Новый блок",p:""});mark();draw()}
-  else if(d.indel!==undefined){D.info.splice(+d.indel,1);mark();draw()}
-  else if("logout" in d){localStorage.removeItem("shop_gh");location.reload()}
-  else if(t.classList.contains("add")){/* открывает выбор файла сам */}
-});
-$("#bsave").onclick=save;
-(async()=>{
-  if(!cfg||!cfg.token)return loginView();
-  root.innerHTML='<div class="wrap"><p class="mut" style="margin-top:30px">Загружаю…</p></div>';
-  try{await load();draw()}catch(e){loginView(e.message)}
-})();
+if(cfg&&cfg.token)go();else loginView();
 </script>
 </body>
 </html>
