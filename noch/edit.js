@@ -71,6 +71,9 @@ const refreshSt=()=>{if(dirty)status("Есть несохранённые изм
 function persist(){dirty=true;try{localStorage.setItem("noch_draft",JSON.stringify({D,sha:SHA,local:LOCAL,dirty:true}))}catch(e){status("Не хватает места для черновика. Сохраните на сайт.","err")}refreshSt()}
 function reload(toCatalog){try{sessionStorage.setItem("ed_scroll",toCatalog?"c":String(scrollY))}catch(e){}location.reload()}
 refreshSt();
+// защита от устаревших черновиков (если страница открыта из старого кеша)
+if(window.__DIRTY){fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/${FILE}?ref=${CFG.branch}&t=${Date.now()}`,{headers:{Authorization:"Bearer "+CFG.token,Accept:"application/vnd.github+json"},cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.sha&&j.sha!==SHA){localStorage.removeItem("noch_draft");location.replace(location.pathname+"?r="+Date.now()+"#admin")}}).catch(()=>{})}
+if(window.__RESET)status("Сайт был обновлён, поэтому ваши прежние несохранённые правки сброшены. Показана свежая версия.","ok");
 // возврат позиции после перезагрузки
 try{const v=sessionStorage.getItem("ed_scroll");sessionStorage.removeItem("ed_scroll");if(v)setTimeout(()=>{if(v==="c"){const c=$("#catalog");c&&c.scrollIntoView()}else scrollTo(0,+v)},60)}catch(e){}
 
@@ -240,11 +243,13 @@ function openMenu(){
   <button class="eb sec" id="m-help">Как пользоваться</button>
   <a class="eb" href="tools.html" id="m-dl" style="text-decoration:none;min-height:56px">Скачать админку на телефон</a>
   <a class="eb sec" href="./" id="m-site" style="text-decoration:none">Открыть сайт как видят клиенты</a>
+  <button class="eb sec" id="m-refresh">Обновить админку (если вижу старое)</button>
   <button class="eb red" id="m-reset">Отменить все правки</button>
   <button class="eb red" id="m-out">Выйти из админки</button>
   <button class="eb sec" id="m-x">Закрыть</button></div>`,b=>{b.onclick=e=>{const t=e.target.closest("button");if(!t)return;
     if(t.id==="m-help"){closer&&closer();openHelp()}
     else if(t.id==="m-x")closeSheet();
+    else if(t.id==="m-refresh"){t.textContent="Обновляю…";(async()=>{try{localStorage.removeItem("noch_draft");const rs=await navigator.serviceWorker?.getRegistrations();for(const r of rs||[])await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.replace(location.pathname+"?r="+Date.now()+"#admin")})()}
     else if(t.id==="m-reset"){if(t.dataset.sure){localStorage.removeItem("noch_draft");closer&&closer();location.reload()}else{t.dataset.sure=1;t.textContent="Точно отменить? Нажмите ещё раз"}}
     else if(t.id==="m-out"){localStorage.removeItem("shop_gh");localStorage.removeItem("noch_draft");location.href="admin.html"}}});
 }

@@ -207,9 +207,11 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line)}
 <script>(function(){var ED=location.hash==="#admin",cfg=null,x;try{cfg=JSON.parse(localStorage.getItem("shop_gh"))}catch(e){}
 if(ED&&!(cfg&&cfg.token)){location.replace("admin.html");return}
 try{if(ED){window.__EDIT=true;window.__CFG=cfg;var dr=null;try{dr=JSON.parse(localStorage.getItem("noch_draft"))}catch(e){}
-if(dr&&dr.D&&dr.sha){window.__D=dr.D;window.__PH=dr.D.ph;window.__SHA=dr.sha;window.__LOCAL=dr.local||{};window.__DIRTY=true}
-else{x=new XMLHttpRequest();x.open("GET","https://api.github.com/repos/"+cfg.owner+"/"+cfg.repo+"/contents/noch/data.json?ref="+cfg.branch+"&t="+Date.now(),false);x.setRequestHeader("Authorization","Bearer "+cfg.token);x.setRequestHeader("Accept","application/vnd.github+json");x.send();
-if(x.status===200){var r=JSON.parse(x.responseText),j=JSON.parse(decodeURIComponent(escape(atob(r.content.replace(/\n/g,"")))));j.hidden=j.hidden||[];window.__SHA=r.sha;window.__D=j;window.__PH=j.ph}else window.__ERR=x.status}}
+x=new XMLHttpRequest();x.open("GET","https://api.github.com/repos/"+cfg.owner+"/"+cfg.repo+"/contents/noch/data.json?ref="+cfg.branch+"&t="+Date.now(),false);x.setRequestHeader("Authorization","Bearer "+cfg.token);x.setRequestHeader("Accept","application/vnd.github+json");x.send();
+if(x.status===200){var r=JSON.parse(x.responseText);
+if(dr&&dr.D&&dr.sha===r.sha){window.__D=dr.D;window.__PH=dr.D.ph;window.__SHA=r.sha;window.__LOCAL=dr.local||{};window.__DIRTY=true}
+else{if(dr){localStorage.removeItem("noch_draft");window.__RESET=true}var j=JSON.parse(decodeURIComponent(escape(atob(r.content.replace(/\n/g,"")))));j.hidden=j.hidden||[];window.__SHA=r.sha;window.__D=j;window.__PH=j.ph}}
+else window.__ERR=x.status}
 else{x=new XMLHttpRequest();x.open("GET","data.json?t="+Math.floor(Date.now()/30000),false);x.send();if(x.status===200){var j2=JSON.parse(x.responseText);if(j2&&j2.p&&j2.ph){window.__D=j2;window.__PH=j2.ph}}}}catch(e){window.__ERR=window.__ERR||"net"}})()</script>
 <script>window.THEME={key:'noch',group:true,
 bottle:{cap:'#d8b46a',cap2:'#6e5524',glass:'rgba(255,255,255,.10)',edge:'rgba(216,180,106,.55)',label:'#0e0d0b',ink:'#d8b46a'},
