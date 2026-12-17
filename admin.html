@@ -233,7 +233,8 @@ function shop() {
   <label>Название во вкладке браузера</label><input type="text" id="bt" value="${esc(B.title)}">
   <label>Логотип картинкой (необязательно, вместо текста)</label><div class="photo"><div class="th" style="width:90px;height:90px">${B.logo ? `<img src="${esc(imgSrc(B.logo))}" style="object-fit:contain">` : "нет"}</div><div style="display:grid;gap:8px"><span class="btn sec file sm">Загрузить логотип<input type="file" accept="image/*" id="lf"></span>${B.logo ? '<button class="btn red sm" id="ldel">Убрать</button>' : ""}</div></div>
   <label>Картинка флакона магазина (адрес-шаблон, {family} и {vol} подставятся сами; пусто = рисованный флакон)</label><input type="text" id="bb" value="${esc(B.bottle || "")}" autocapitalize="off"></div>
-  <h3>Фон сайта</h3><div class="box"><div class="photo"><div class="th"><img src="${esc(imgSrc(C.background))}"></div><span class="btn sec file">Заменить фон<input type="file" accept="image/*" id="bgf"></span></div></div>
+  <h3>Фон сайта</h3><div class="box"><div class="photo"><div class="th"><img src="${esc(imgSrc(C.background))}"></div><span class="btn sec file">Заменить фон<input type="file" accept="image/*" id="bgf"></span></div>
+  <label class="chk" style="margin-top:12px"><input type="checkbox" id="scon" ${C.scene?.on ? "checked" : ""}> 3D-анимация флаконов при прокрутке (первый экран остаётся с вашим фоном)</label></div>
   <h3>Контакты</h3><div class="box">
   <label>Телефон (как показывать)</label><input type="tel" id="ph" value="${esc(S.phone)}" placeholder="+7 700 123 45 67">
   <label>Номер WhatsApp для заказов (только цифры, с 7)</label><input type="tel" id="wa" value="${esc(S.wa)}" placeholder="77001234567">
@@ -250,6 +251,7 @@ function shop() {
   document.querySelectorAll("[data-prdel]").forEach(b => b.onclick = () => { if (S.prices.length < 2) return; S.prices.splice(+b.dataset.prdel, 1); mark(); draw() });
   $("#pradd").onclick = () => { S.prices.push({ ml: 50, price: 45000 }); mark(); draw() };
   $("#promo").onchange = e => { S.promo11 = e.target.checked; mark() };
+  $("#scon").onchange = e => { C.scene = C.scene || { url: "", frames: 99, step: 14 }; C.scene.on = e.target.checked; mark() };
   document.querySelectorAll("[data-idel]").forEach(b => b.onclick = () => { C.info.splice(+b.dataset.idel, 1); mark(); draw() });
   $("#iadd").onclick = () => { C.info.push({ h: { ru: "Новый блок", kk: "" }, p: { ru: "", kk: "" } }); mark(); draw() };
   const up = (sel, name, max, fn) => $(sel).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { fn(await upload(f, name, max)); mark(); draw() } catch (x) { status(`<span class="err">${esc(x.message)}</span>`) } };

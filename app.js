@@ -133,13 +133,52 @@
     $("#foot").innerHTML = `<div class="in"><a href="#home" class="logo">${logoHTML()}</a><div>${ph}${waNum() ? `<a target="_blank" rel="noopener" href="${wa("")}"><u>WhatsApp</u></a>` : ""}</div><div><span>${esc(C.shop.address?.[L] || C.shop.address?.ru || "")}</span><span>${u().deliv}: ${tx("deliveryShort").toLowerCase().replace("казахстан", "Казахстан").replace("қазақстан", "Қазақстан")}</span></div><small>${tx("legal")}</small></div>`;
   }
 
-  // фон: картинка из админки, лёгкое приближение при прокрутке
+  // фон: картинка из админки + 3D-анимация флаконов (кадры одного проезда камеры).
+  // Кадр 0 — общий план; каждые step кадров остановка у следующей группы запаха.
   const bgimg = $("#bgimg"); bgimg.src = C.background || "img/bg.jpg";
   const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const SC = C.scene || {};
+  const scene = (() => {
+    const cv = $("#seq"), g = cv.getContext("2d"), N = SC.frames || 99, S = SC.step || 14, on = SC.on && SC.url;
+    let im = [], set = "", cur = 0, to = 0, raf = 0, t0 = 0, mode = 0;
+    if (!on) { cv.remove(); return { scroll() {}, route() {} } }
+    const ok = i => im[i]?.complete && im[i].naturalWidth;
+    const near = i => { for (let d = 0; d < N; d++) { if (ok(i - d)) return i - d; if (ok(i + d)) return i + d } return -1 };
+    const get = i => im[i] ? Promise.resolve() : new Promise(r => { const x = im[i] = new Image; x.onload = () => { if (Math.abs(i - cur) < S) draw(); r() }; x.onerror = r; x.src = fill(SC.url, { set, n: String(i).padStart(3, "0") }) });
+    async function load() {
+      const me = set; await get(Math.round(to / S) * S);
+      await Promise.all([...Array(Math.ceil(N / S)).keys()].map(k => get(k * S)));
+      if (still) return;
+      for (const st of [7, 2, 1]) for (let i = 0; i < N; i += st * 4) { if (me !== set) return; await Promise.all([0, 1, 2, 3].map(k => i + k * st).filter(x => x < N).map(get)) }
+    }
+    function paint(i, a) { const x = im[i], s = Math.max(cv.width / x.naturalWidth, cv.height / x.naturalHeight), w = x.naturalWidth * s, h = x.naturalHeight * s; g.globalAlpha = a; g.drawImage(x, (cv.width - w) * (set === "d" ? .72 : .5), (cv.height - h) * .5, w, h) }
+    function draw() {
+      const a = Math.floor(cur), f = cur - a, n = near(Math.round(cur));
+      // на главной первый экран — ваш фон, дальше плавно появляются флаконы
+      cv.style.opacity = mode === 0 ? Math.min(1, cur / (S * .7)) : 1;
+      if (n < 0) return;
+      g.globalAlpha = 1; g.clearRect(0, 0, cv.width, cv.height);
+      if (f > .02 && ok(a) && ok(a + 1)) { paint(a, 1); paint(a + 1, f) } else paint(n, 1);
+    }
+    function tick(now) { const d = Math.min(50, now - t0); t0 = now; cur += (to - cur) * (1 - Math.exp(-d / 130)); if (Math.abs(to - cur) < .03) cur = to; draw(); raf = cur === to ? 0 : requestAnimationFrame(tick) }
+    const go = x => { to = Math.max(0, Math.min(N - 1, x)); if (still) { cur = to; return draw() } if (!raf && to !== cur) { t0 = performance.now(); raf = requestAnimationFrame(tick) } };
+    function size() { const r = Math.min(devicePixelRatio || 1, 1.5); cv.width = innerWidth * r; cv.height = innerHeight * r; const s = innerWidth / innerHeight < .9 ? "m" : "d"; if (s !== set) { set = s; im = []; load() } draw() }
+    function scroll() {
+      if (mode !== 0) return;
+      const c = innerHeight / 2, m = [...document.querySelectorAll(".stop")].map(e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2 });
+      if (!m.length) return;
+      let i = 0; while (i < m.length - 1 && m[i + 1] <= c) i++;
+      const f = i < m.length - 1 ? Math.min(1, Math.max(0, ((c - m[i]) / (m[i + 1] - m[i]) - .2) / .6)) : 0, e = f * f * (3 - 2 * f);
+      let x = (i + e) * S; if (still) x = Math.round(x / S) * S; go(x);
+    }
+    addEventListener("scroll", scroll, { passive: true });
+    addEventListener("resize", () => { size(); scroll() });
+    return { scroll, route(f) { mode = f; if (f !== 0) go(f ? (FKEYS.indexOf(f) + 1) * S : 0); if (!set) { cur = to; size() } else draw() } };
+  })();
   function bgScroll() {
     if (still) return;
-    const k = Math.min(1, scrollY / Math.max(1, document.body.scrollHeight - innerHeight));
-    bgimg.style.transform = `scale(${1.06 + k * .16}) translateY(${-k * 3}%)`;
+    const k = Math.min(1, scrollY / Math.max(1, innerHeight));
+    bgimg.style.transform = `scale(${1.06 + k * .08})`;
   }
   addEventListener("scroll", bgScroll, { passive: true });
 
@@ -150,9 +189,10 @@
     app.innerHTML = p ? product(p) : FAM[h] ? catalog(h) : h === "catalog" ? catalog() : h === "cart" ? cartV() : h === "favorites" ? favV() : h === "info" ? `<section class="in lead"><h1>${tx("navInfo")}</h1></section><div class="solid">${info()}</div>` : home();
     document.body.className = "pg " + (h === "home" || !h ? "home" : p ? "dim" : FAM[h] || h === "catalog" ? "cat" : "dim");
     document.title = p ? `${p.brand} ${p.name} — ${C.brand.title || C.brand.name}` : (C.brand.title || C.brand.name);
+    scene.route(p ? p.family : FAM[h] ? h : h === "home" ? 0 : "");
     shell(h); last = h;
     if (!keep) scrollTo(0, 0);
-    bgScroll();
+    bgScroll(); scene.scroll();
   }
 
   let tm;

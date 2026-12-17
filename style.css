@@ -216,3 +216,6 @@ dialog>div{display:grid;gap:14px}
 .pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8%}
 .pic.ph img{mix-blend-mode:multiply}
 .prod>.pic>img{padding:6%}
+#seq{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+#bg::after{z-index:1}
+body.home #bg::after{background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.15) 60%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,rgba(0,0,0,.5))}
