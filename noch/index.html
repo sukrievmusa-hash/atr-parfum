@@ -6,6 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0e0d0b;--ink:#efe8da;--mut:#a59c8a;--acc:#c9a45c;--onacc:#14110c;--line:rgba(239,232,218,.14);--sheet:#17150f;--field:rgba(239,232,218,.06);--fhead:'Cormorant Garamond',Georgia,serif;--fbody:Manrope,system-ui,sans-serif;--hw:500;--rb:2px;--r:2px}
+*{-webkit-tap-highlight-color:transparent}html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}::selection{background:transparent}input::selection{background:rgba(201,164,92,.35)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fbody);overflow-x:clip}
@@ -336,6 +337,7 @@ function badge(){const c=totals().cnt;$$('.cc').forEach(e=>{e.textContent=c;e.hi
 let tt;function toast(m){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.append(e)}e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 function add(id,ml){const x=cart.find(c=>c.id===id&&c.ml===ml);x?x.q++:cart.push({id,ml,q:1});save();badge();const b=$$('[data-cart]');b.forEach(e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')});}
 function flash(el,id,ml,wide){const q=(cart.find(c=>c.id===id&&c.ml===ml)||{}).q||1;if(!el._h)el._h=el.innerHTML;el.classList.add('fl');el.innerHTML=wide?`✓ Добавлено${q>1?' · '+q+' шт':''}`:`<span>✓ ${ml} мл</span><b>${q>1?q+' шт':'Добавлено'}</b>`;clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('fl');el.innerHTML=el._h;el._h=null},1100)}
+document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea"))e.preventDefault()});document.addEventListener("dragstart",e=>e.preventDefault());document.addEventListener("selectstart",e=>{const el=e.target.nodeType===3?e.target.parentElement:e.target;if(!(el&&el.closest&&el.closest("input,textarea")))e.preventDefault()});
 /* events */
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-close],[data-chip],[data-when],[data-quick],[data-p],[data-cart],[data-ml],[data-addcur],[data-qadd],[data-ph],[data-inc],[data-dec],[data-jump]');if(!t)return;
