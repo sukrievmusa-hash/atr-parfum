@@ -77,7 +77,7 @@ refreshSt();
 if(window.__DIRTY){fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/${FILE}?ref=${CFG.branch}&t=${Date.now()}`,{headers:{Authorization:"Bearer "+CFG.token,Accept:"application/vnd.github+json"},cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.sha&&j.sha!==SHA){localStorage.removeItem("noch_draft");location.replace(location.pathname+"?admin=1&r="+Date.now())}}).catch(()=>{})}
 if(window.__RESET)status("Сайт был обновлён, поэтому ваши прежние несохранённые правки сброшены. Показана свежая версия.","ok");
 // возврат позиции после перезагрузки
-try{const v=sessionStorage.getItem("ed_scroll");sessionStorage.removeItem("ed_scroll");if(v)setTimeout(()=>{if(v==="c"){const c=$("#catalog");c&&c.scrollIntoView()}else scrollTo(0,+v)},60)}catch(e){}
+try{history.scrollRestoration="manual";const v=sessionStorage.getItem("ed_scroll");sessionStorage.removeItem("ed_scroll");if(v){let n=0;const go=()=>{n++;if(v==="c"){const c=$("#catalog");c&&c.scrollIntoView();return}const y=+v;scrollTo(0,y);if(Math.abs(scrollY-y)>3&&n<40)setTimeout(go,100)};go();addEventListener("load",()=>{if(v!=="c"&&Math.abs(scrollY-(+v))>3)scrollTo(0,+v)})}}catch(e){}
 
 // ---------- пометки на карточках ----------
 function decorate(){
