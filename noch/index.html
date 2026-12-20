@@ -156,7 +156,7 @@ section.blk{padding:64px 0}
 @media(min-width:1000px){.items{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .items.flat{padding-top:28px}
 .card{cursor:pointer}
-.lg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}.lg i{display:flex;gap:4px}.lg b{width:20px;height:5px;border-radius:3px;background:rgba(239,232,218,.16)}.lg b.on{background:var(--acc)}
+.lg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}.lg i{flex:1;height:5px;border-radius:3px;background:rgba(239,232,218,.16);overflow:hidden}.lg b{display:block;height:100%;background:var(--acc)}.lg em{font-style:normal;color:var(--ink);min-width:34px;text-align:right}
 .pd .lg{max-width:320px;margin:12px 0 14px;border-top:0;padding-top:0;font-size:14px}.witems .card .lg{display:none}
 .card .art{position:relative;aspect-ratio:4/5;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 60%,color-mix(in srgb,var(--fc) 30%,transparent),transparent 70%),#15130f;border:1px solid var(--line)}
 .card .art .btl{width:48%;transition:transform .4s}
@@ -296,7 +296,7 @@ function bottle(p,o={}){
 <text x="50" y="${k==1?111:115}" text-anchor="middle" font-size="10" font-family="Georgia,serif" fill="${st.ink}" letter-spacing="1">${esc(ini)}</text></svg>`;
 }
 const art=p=>{const a=PH[p.id];return a?`<img class="ph" src="img/${a[0]}" alt="${esc(p.brand+' '+p.name)}" loading="lazy" width="640" height="800">`:bottle(p)};
-window.lgOf=id=>Math.max(1,Math.min(5,Math.round(+((D.lg||{})[id])||4)));window.lgBar=id=>`<div class="lg" title="Стойкость: ${lgOf(id)} из 5"><span>Стойкость</span><i>${[1,2,3,4,5].map(n=>`<b${n<=lgOf(id)?' class="on"':''}></b>`).join('')}</i></div>`;window.art=art;window.bottle=bottle;window.FAM=FAM;window.esc=esc;window.fmt=fmt;
+window.lgOf=id=>Math.max(5,Math.min(100,Math.round(+((D.lg||{})[id])||80)));window.lgBar=id=>`<div class="lg" title="Стойкость: ${lgOf(id)}%"><span>Стойкость</span><i><b style="width:${lgOf(id)}%"></b></i><em>${lgOf(id)}%</em></div>`;window.art=art;window.bottle=bottle;window.FAM=FAM;window.esc=esc;window.fmt=fmt;
 /* state */
 const KEY='bey-cart-'+(T.key||'x');
 let cart=[];try{cart=JSON.parse(localStorage.getItem(KEY)||'[]').filter(x=>x.set?(SET&&Array.isArray(x.ids)):(BY[x.id]&&PR[x.ml]))}catch(e){}

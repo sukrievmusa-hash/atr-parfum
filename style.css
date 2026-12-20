@@ -193,6 +193,6 @@ dialog>div{display:grid;gap:18px}
 .noscene #bg:before{content:"";position:absolute;inset:0;z-index:1;background:#050505b8}
 
 .lg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
-.lg i{display:flex;gap:4px;font-style:normal}
-.lg b{width:20px;height:5px;border-radius:3px;background:rgba(255,255,255,.14)}
-.lg b.on{background:var(--gold)}
+.lg i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;font-style:normal}
+.lg b{display:block;height:100%;border-radius:3px;background:var(--gold)}
+.lg em{font-style:normal;color:var(--ink);min-width:34px;text-align:right}

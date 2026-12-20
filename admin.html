@@ -210,7 +210,7 @@ function productEdit() {
   <label>Основная группа запаха</label><select id="pfam">${C.families.map(f => `<option value="${f.id}" ${f.id === p.family ? "selected" : ""}>${esc(f.ru)}</option>`).join("")}</select>
   <label>Также звучит (необязательно)</label><div class="chips">${C.families.filter(f => f.id !== p.family).map(f => `<label><input type="checkbox" data-also="${f.id}" ${p.also.includes(f.id) ? "checked" : ""}>${esc(f.short_ru || f.ru)}</label>`).join("")}</div>
   <label>Ноты через запятую</label><input type="text" id="pnotes" value="${esc(p.notes.join(", "))}" placeholder="ананас, берёза, мускус">
-  <label>Стойкость: <b id="lgv">${p.longevity || 3}</b> из 5</label><input type="range" id="plg" min="1" max="5" step="1" value="${p.longevity || 3}">
+  <label>Стойкость: <b id="lgv">${p.longevity || 80}</b>%</label><input type="range" id="plg" min="10" max="100" step="5" value="${p.longevity || 80}">
   <label class="chk"><input type="checkbox" id="phid" ${p.hidden ? "checked" : ""}> Скрыть с сайта (нет в наличии)</label></div>
   ${T2("Описание (необязательно)", p.desc, true)}
   <button class="btn red" id="pdel" style="width:100%;margin:10px 0 20px">Удалить товар</button>`;
