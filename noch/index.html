@@ -296,7 +296,7 @@ function bottle(p,o={}){
 <text x="50" y="${k==1?111:115}" text-anchor="middle" font-size="10" font-family="Georgia,serif" fill="${st.ink}" letter-spacing="1">${esc(ini)}</text></svg>`;
 }
 const art=p=>{const a=PH[p.id];return a?`<img class="ph" src="img/${a[0]}" alt="${esc(p.brand+' '+p.name)}" loading="lazy" width="640" height="800">`:bottle(p)};
-window.lgOf=id=>Math.max(5,Math.min(100,Math.round(+((D.lg||{})[id])||80)));window.lgBar=id=>`<div class="lg" title="Стойкость: ${lgOf(id)}%"><span>Стойкость</span><i><b style="width:${lgOf(id)}%"></b></i><em>${lgOf(id)}% · ${Math.round(lgOf(id)/10)} ч</em></div>`;window.art=art;window.bottle=bottle;window.FAM=FAM;window.esc=esc;window.fmt=fmt;
+window.lgOf=id=>Math.max(5,Math.min(100,Math.round(+((D.lg||{})[id])||80)));window.lgBar=id=>`<div class="lg" title="Стойкость: ${lgOf(id)}%"><span>Стойкость</span><i><b style="width:${lgOf(id)}%"></b></i><em>${lgOf(id)}%</em></div>`;window.art=art;window.bottle=bottle;window.FAM=FAM;window.esc=esc;window.fmt=fmt;
 /* state */
 const KEY='bey-cart-'+(T.key||'x');
 let cart=[];try{cart=JSON.parse(localStorage.getItem(KEY)||'[]').filter(x=>x.set?(SET&&Array.isArray(x.ids)):(BY[x.id]&&PR[x.ml]))}catch(e){}

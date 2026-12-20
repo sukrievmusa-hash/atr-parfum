@@ -66,7 +66,7 @@
   const one = (p, v) => wa([raw("hello"), `${p.brand} ${p.name}, ${v} ${u().ml}: ${plain(PR[v])}`, ...(promo() && v === 10 ? [raw("promoChat")] : [])].join("\n"));
   const buyB = (p, v) => `<a class="btn now" target="_blank" rel="noopener" href="${one(p, v)}">${tx("orderNow")}</a>`;
   const lgv = p => { let v = Math.round(+p.longevity || 80); return Math.max(5, Math.min(100, v)) };
-  const lg = p => `<div class="lg" title="${u().lg}: ${lgv(p)}%"><span>${u().lg}</span><i><b style="width:${lgv(p)}%"></b></i><em>${lgv(p)}% · ${Math.round(lgv(p) / 10)} ${L === "kk" ? "сағ" : "ч"}</em></div>`;
+  const lg = p => `<div class="lg" title="${u().lg}: ${lgv(p)}%"><span>${u().lg}</span><i><b style="width:${lgv(p)}%"></b></i><em>${lgv(p)}%</em></div>`;
   const card = p => `<article class="card" style="${famS(p.family)}"><a href="#${p.id}">${pic(p)}<div class="t"><div class="b">${esc(p.brand)}</div><div>${esc(p.name)}</div><div class="fm"><i class="dot"></i>${fName(FAM[p.family])}</div></div></a>${heart(p.id)}<div class="row"><span>${u().from(money(minPrice()))}</span><button class="add" data-quick="${p.id}">${u().choose}</button></div>${lg(p)}</article>`;
   const volB = (v, on) => `<button type="button" data-vol="${v}" class="${v === on ? "on" : ""}" aria-pressed="${v === on}">${v} ${u().ml}<small>${plain(PR[v])}</small></button>`;
   const order = p => (p.photo ? 0 : 1);

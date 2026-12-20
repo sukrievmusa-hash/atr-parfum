@@ -210,7 +210,7 @@ function productEdit() {
   <label>Основная группа запаха</label><select id="pfam">${C.families.map(f => `<option value="${f.id}" ${f.id === p.family ? "selected" : ""}>${esc(f.ru)}</option>`).join("")}</select>
   <label>Также звучит (необязательно)</label><div class="chips">${C.families.filter(f => f.id !== p.family).map(f => `<label><input type="checkbox" data-also="${f.id}" ${p.also.includes(f.id) ? "checked" : ""}>${esc(f.short_ru || f.ru)}</label>`).join("")}</div>
   <label>Ноты через запятую</label><input type="text" id="pnotes" value="${esc(p.notes.join(", "))}" placeholder="ананас, берёза, мускус">
-  <label>Стойкость: <b id="lgv">${p.longevity || 80}</b>% · <b id="lgh">${Math.round((p.longevity || 80) / 10)}</b> ч</label><input type="range" id="plg" min="10" max="100" step="5" value="${p.longevity || 80}">
+  <label>Стойкость: <b id="lgv">${p.longevity || 80}</b>%</label><input type="range" id="plg" min="10" max="100" step="5" value="${p.longevity || 80}">
   <label class="chk"><input type="checkbox" id="phid" ${p.hidden ? "checked" : ""}> Скрыть с сайта (нет в наличии)</label></div>
   ${T2("Описание (необязательно)", p.desc, true)}
   <button class="btn red" id="pdel" style="width:100%;margin:10px 0 20px">Удалить товар</button>`;
@@ -221,7 +221,7 @@ function productEdit() {
   $("#pfam").onchange = e => { set("family", e.target.value); p.also = p.also.filter(x => x !== p.family); draw() };
   document.querySelectorAll("[data-also]").forEach(c => c.onchange = () => set("also", [...document.querySelectorAll("[data-also]:checked")].map(x => x.dataset.also)));
   $("#pnotes").oninput = e => set("notes", e.target.value.split(",").map(s => s.trim().toLowerCase()).filter(Boolean));
-  $("#plg").oninput = e => { $("#lgv").textContent = e.target.value; $("#lgh").textContent = Math.round(e.target.value / 10); set("longevity", +e.target.value) };
+  $("#plg").oninput = e => { $("#lgv").textContent = e.target.value; set("longevity", +e.target.value) };
   $("#phid").onchange = e => set("hidden", e.target.checked);
   $("#pf").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { set("photo", await upload(f, p.id.replace(/^p-/, ""))); draw() } catch (x) { status(`<span class="err">${esc(x.message)}</span>`) } };
   $("#pdelph") && ($("#pdelph").onclick = () => { set("photo", ""); draw() });
