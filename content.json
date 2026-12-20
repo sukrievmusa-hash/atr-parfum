@@ -367,7 +367,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-louis-vuitton-l-immensite",
@@ -387,7 +388,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-ex-nihilo-blue-talisman",
@@ -408,7 +410,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-creed-silver-mountain-water",
@@ -428,7 +431,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-roja-isola-blu",
@@ -446,7 +450,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-xerjoff-torino-21",
@@ -465,7 +470,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-antonio-banderas-blue",
@@ -481,7 +487,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-yves-saint-laurent-y",
@@ -501,7 +508,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-orto-parisi-megamare",
@@ -520,7 +528,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-parfums-de-marly-greenley",
@@ -541,7 +550,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-louis-vuitton-afternoon-swim",
@@ -561,7 +571,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 2
   },
   {
    "id": "p-louis-vuitton-meteore",
@@ -582,7 +593,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 2
   },
   {
    "id": "p-louis-vuitton-imagination",
@@ -602,7 +614,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 2
   },
   {
    "id": "p-louis-vuitton-symphony",
@@ -622,7 +635,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 2
   },
   {
    "id": "p-bvlgari-tygar",
@@ -642,7 +656,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 2
   },
   {
    "id": "p-roja-elysium",
@@ -663,7 +678,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 2
   },
   {
    "id": "p-roja-burlington",
@@ -679,7 +695,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 2
   },
   {
    "id": "p-clinique-happy-for-men",
@@ -698,7 +715,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 2
   },
   {
    "id": "p-mancera-cedrat-boise",
@@ -719,7 +737,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 2
   },
   {
    "id": "p-boadicea-the-victorious-tiger",
@@ -736,7 +755,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 2
   },
   {
    "id": "p-creed-aventus",
@@ -757,7 +777,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-nishane-hacivat",
@@ -778,7 +799,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 3
   },
   {
    "id": "p-jean-paul-gaultier-le-beau-paradise-garden",
@@ -799,7 +821,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-maison-crivelli-hibiscus-mahajad",
@@ -820,7 +843,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-vilhelm-parfumerie-mango-skin",
@@ -838,7 +862,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-memo-paris-madurai",
@@ -858,7 +883,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-trussardi-donna",
@@ -877,7 +903,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 3
   },
   {
    "id": "p-nishane-ani",
@@ -897,7 +924,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 4
   },
   {
    "id": "p-giorgio-armani-stronger-with-you-absolutely",
@@ -917,7 +945,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-parfums-de-marly-althair",
@@ -937,7 +966,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-parfums-de-marly-layton",
@@ -957,7 +987,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-mancera-instant-crush",
@@ -977,7 +1008,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-tom-ford-black-orchid",
@@ -997,7 +1029,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 4
   },
   {
    "id": "p-carolina-herrera-ch",
@@ -1013,7 +1046,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-clive-christian-hedonistic",
@@ -1029,7 +1063,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-essential-parfums-bois-imperial",
@@ -1049,7 +1084,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 4
   },
   {
    "id": "p-marc-antoine-barrois-ganymede",
@@ -1069,7 +1105,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-creed-absolu-aventus",
@@ -1085,7 +1122,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-creed-wild-vetiver",
@@ -1103,7 +1141,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-escentric-molecules-molecule-02",
@@ -1121,7 +1160,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-roja-oligarch",
@@ -1137,7 +1177,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-byredo-absolu",
@@ -1151,7 +1192,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-tom-ford-ombre-leather",
@@ -1171,7 +1213,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 4
   },
   {
    "id": "p-memo-paris-irish-leather",
@@ -1191,7 +1234,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-ormonde-jayne-montabaco",
@@ -1211,7 +1255,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 4
   },
   {
    "id": "p-initio-oud-for-greatness",
@@ -1231,7 +1276,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 5
   },
   {
    "id": "p-louis-vuitton-ombre-nomade",
@@ -1251,7 +1297,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 5
   },
   {
    "id": "p-nasomatto-black-afgano",
@@ -1272,7 +1319,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 5
   },
   {
    "id": "p-maison-crivelli-oud-maracuja",
@@ -1293,7 +1341,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 5
   },
   {
    "id": "p-montale-arabians-tonka",
@@ -1313,7 +1362,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 5
   },
   {
    "id": "p-clive-christian-blonde-amber",
@@ -1332,7 +1382,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": true
+   "hidden": true,
+   "longevity": 5
   },
   {
    "id": "p-tom-ford-tobacco-vanille",
@@ -1352,7 +1403,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 4
   },
   {
    "id": "p-jo-malone-wood-sage-sea-salt",
@@ -1371,7 +1423,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 3
   },
   {
    "id": "p-hugo-boss-bottled",
@@ -1389,7 +1442,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 4
   },
   {
    "id": "p-attar-musk-kashmir",
@@ -1407,7 +1461,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 4
   },
   {
    "id": "p-tom-ford-oud-wood",
@@ -1427,7 +1482,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 5
   },
   {
    "id": "p-byredo-bal-d-afrique",
@@ -1447,7 +1503,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 4
   },
   {
    "id": "p-zielinski-rozen-black-pepper-amber",
@@ -1464,7 +1521,8 @@
     "ru": "",
     "kk": ""
    },
-   "hidden": false
+   "hidden": false,
+   "longevity": 5
   }
  ],
  "scene": {
