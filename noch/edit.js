@@ -109,8 +109,8 @@ function rerender(html,bind){const b=body();b.innerHTML=html;bind&&bind(b)}
 function openProduct(id){
   const isNew=!id;id=id||"p-"+Date.now().toString(36);
   const x=isNew?[id,"","",D.fam[0].id,[],[],""]:D.p.find(p=>p[0]===id);
-  const w={brand:x[1],name:x[2],fam:x[3],also:[...(x[4]||[])],notes:(x[5]||[]).join(", "),desc:x[6]||"",ph:[...(D.ph[id]||[])],hidden:D.hidden.includes(id),top:(D.top||[]).includes(id)};
-  const read=()=>{const b=body();if(!b.querySelector("#f-name"))return;w.name=b.querySelector("#f-name").value;w.brand=b.querySelector("#f-brand").value;w.fam=b.querySelector("#f-fam").value;w.also=[...b.querySelectorAll("[data-also]")].filter(i=>i.checked).map(i=>i.dataset.also);w.notes=b.querySelector("#f-notes").value;w.desc=b.querySelector("#f-desc").value;w.top=b.querySelector("#f-top").checked};
+  const w={brand:x[1],name:x[2],fam:x[3],also:[...(x[4]||[])],notes:(x[5]||[]).join(", "),desc:x[6]||"",ph:[...(D.ph[id]||[])],hidden:D.hidden.includes(id),top:(D.top||[]).includes(id),lg:+((D.lg||{})[id])||4};
+  const read=()=>{const b=body();if(!b.querySelector("#f-name"))return;w.name=b.querySelector("#f-name").value;w.brand=b.querySelector("#f-brand").value;w.fam=b.querySelector("#f-fam").value;w.also=[...b.querySelectorAll("[data-also]")].filter(i=>i.checked).map(i=>i.dataset.also);w.notes=b.querySelector("#f-notes").value;w.desc=b.querySelector("#f-desc").value;w.top=b.querySelector("#f-top").checked;w.lg=+b.querySelector("#f-lg").value||4};
   const view=()=>`<h3>${isNew?"Новый аромат":"Изменить аромат"}</h3>
   <label>Название</label><input type="text" id="f-name" value="${esc(w.name)}">
   <label>Бренд</label><input type="text" id="f-brand" value="${esc(w.brand)}">
@@ -118,6 +118,7 @@ function openProduct(id){
   <label>Показывать ещё в разделах</label><div class="ed-also" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 8px">${D.fam.map(f=>`<label style="display:flex;gap:8px;align-items:center;color:#f4efe6;font-size:16px;margin:0"><input type="checkbox" data-also="${f.id}" ${w.also.includes(f.id)?"checked":""} style="width:22px;height:22px"> ${esc(f.ru)}</label>`).join("")}</div>
   <label>Описание аромата (под названием; пусто = общее описание раздела)</label><textarea id="f-desc">${esc(w.desc)}</textarea>
   <label>Ноты через запятую (3–4 слова)</label><input type="text" id="f-notes" value="${esc(w.notes)}" placeholder="ваниль, табак, амбра">
+  <label>Стойкость: <b id="f-lgv">${w.lg}</b> из 5</label><input type="range" id="f-lg" min="1" max="5" step="1" value="${w.lg}" oninput="document.getElementById('f-lgv').textContent=this.value">
   <label>Фото</label><div class="ed-ph">${w.ph.map((k,i)=>`<div class="p"><img src="${esc(imgSrc(k))}" alt="" ${i?`data-main="${i}"`:""}><button data-phdel="${i}" aria-label="Убрать">✕</button>${i?"":"<i>главное</i>"}</div>`).join("")}<label class="add" style="margin:0"><input type="file" accept="image/*" id="f-file" multiple hidden>+ Фото</label></div>
   <p class="mut">Нажмите на второе или третье фото, чтобы сделать его главным.</p>
   <label style="display:flex;gap:10px;align-items:center;color:#f4efe6;font-size:16px;margin-top:14px"><input type="checkbox" id="f-top" ${w.top?"checked":""} style="width:24px;height:24px"> ТОП: показывать первым в своём разделе</label>
@@ -136,7 +137,7 @@ function openProduct(id){
         if(!w.name.trim()||!w.ph.length){$("#shst").className="ed-st err";$("#shst").textContent="Впишите название и добавьте хотя бы одно фото.";return}
         const notes=w.notes.split(",").map(s=>s.trim()).filter(Boolean);
         if(isNew)D.p.unshift([id,w.brand.trim(),w.name.trim(),w.fam,w.also.filter(a=>a!==w.fam),notes,w.desc.trim()]);else{x[1]=w.brand.trim();x[2]=w.name.trim();x[3]=w.fam;x[4]=w.also.filter(a=>a!==w.fam);x[5]=notes;x[6]=w.desc.trim()}
-        D.top=D.top||[];{const ti=D.top.indexOf(id);if(w.top&&ti<0)D.top.unshift(id);if(!w.top&&ti>=0)D.top.splice(ti,1)}
+        D.lg=D.lg||{};D.lg[id]=w.lg;D.top=D.top||[];{const ti=D.top.indexOf(id);if(w.top&&ti<0)D.top.unshift(id);if(!w.top&&ti>=0)D.top.splice(ti,1)}
         D.ph[id]=w.ph;const hi=D.hidden.indexOf(id);if(w.hidden&&hi<0)D.hidden.push(id);if(!w.hidden&&hi>=0)D.hidden.splice(hi,1);
         persist();closer&&closer();reload(isNew)}
     };
